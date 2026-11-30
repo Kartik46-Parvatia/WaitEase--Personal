@@ -207,6 +207,55 @@ function initSchema() {
       timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
     );
 
+    -- 12. Caregiver Shares (Feature 2)
+    CREATE TABLE IF NOT EXISTS caregiver_shares (
+      id TEXT PRIMARY KEY,
+      consultation_id TEXT NOT NULL,
+      patient_id INTEGER NOT NULL,
+      caregiver_name TEXT DEFAULT '',
+      caregiver_phone TEXT DEFAULT '',
+      access_token TEXT UNIQUE NOT NULL,
+      whatsapp_opt_in INTEGER DEFAULT 0,
+      whatsapp_status TEXT DEFAULT 'delivered',
+      last_event_notified TEXT DEFAULT '',
+      expires_at INTEGER NOT NULL,
+      revoked INTEGER DEFAULT 0,
+      revoked_at DATETIME DEFAULT NULL,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (consultation_id) REFERENCES consultations(id) ON DELETE CASCADE,
+      FOREIGN KEY (patient_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+
+    -- 13. WhatsApp Notifications Log (Feature 2)
+    CREATE TABLE IF NOT EXISTS whatsapp_messages_log (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      recipient_phone TEXT NOT NULL,
+      consultation_id TEXT NOT NULL,
+      event_type TEXT NOT NULL,
+      idempotency_key TEXT UNIQUE NOT NULL,
+      message_body TEXT NOT NULL,
+      provider TEXT DEFAULT 'whatsapp_business_sandbox',
+      status TEXT DEFAULT 'delivered',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- 14. ABDM Scan & Queue Logs (Feature 5)
+    CREATE TABLE IF NOT EXISTS abdm_scan_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      hospital_id TEXT NOT NULL,
+      abha_address TEXT NOT NULL,
+      abha_number TEXT DEFAULT '',
+      patient_name TEXT NOT NULL,
+      gender TEXT NOT NULL,
+      year_of_birth INTEGER NOT NULL,
+      mobile TEXT NOT NULL,
+      consultation_id TEXT NOT NULL,
+      queue_token TEXT NOT NULL,
+      scan_idempotency_key TEXT UNIQUE NOT NULL,
+      matched_existing INTEGER DEFAULT 0,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
     -- Indexes for high-speed lookup
     CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
     CREATE INDEX IF NOT EXISTS idx_users_phone ON users(phone);
@@ -215,7 +264,41 @@ function initSchema() {
     CREATE INDEX IF NOT EXISTS idx_consultations_patient ON consultations(patient_id);
     CREATE INDEX IF NOT EXISTS idx_consultations_hosp_doc ON consultations(hospital_id, doctor_id, slot_date, slot_time);
     CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, read);
+    CREATE INDEX IF NOT EXISTS idx_caregiver_token ON caregiver_shares(access_token);
+    CREATE INDEX IF NOT EXISTS idx_abdm_idempotency ON abdm_scan_logs(scan_idempotency_key);
   `);
+
+  // Run dynamic column additions for existing installations
+  ensureColumn('users', 'preferred_language', "TEXT DEFAULT 'en'");
+  ensureColumn('hospitals', 'triage_buffer_min', "INTEGER DEFAULT 20");
+  ensureColumn('hospitals', 'campus_zones', "TEXT DEFAULT '[{\"id\":\"cafeteria\",\"name\":\"Cafeteria / Food Court\",\"walk_min\":5},{\"id\":\"pharmacy\",\"name\":\"Ground Floor Pharmacy\",\"walk_min\":3},{\"id\":\"parking\",\"name\":\"Main Parking Area\",\"walk_min\":7},{\"id\":\"radiology\",\"name\":\"1st Floor Diagnostic Wing\",\"walk_min\":4}]'");
+  ensureColumn('hospitals', 'abdm_facility_id', "TEXT DEFAULT 'IN240001'");
+  ensureColumn('hospitals', 'abdm_counter_id', "TEXT DEFAULT 'COUNTER-01'");
+  ensureColumn('departments', 'triage_buffer_min', "INTEGER DEFAULT 20");
+  ensureColumn('consultations', 'patient_travel_time_min', "INTEGER DEFAULT NULL");
+  ensureColumn('consultations', 'patient_departure_lat', "REAL DEFAULT NULL");
+  ensureColumn('consultations', 'patient_departure_lng', "REAL DEFAULT NULL");
+  ensureColumn('consultations', 'patient_departure_address', "TEXT DEFAULT NULL");
+  ensureColumn('consultations', 'recommended_departure_time', "TEXT DEFAULT NULL");
+  ensureColumn('consultations', 'departure_timing_basis', "TEXT DEFAULT NULL");
+  ensureColumn('consultations', 'departure_alert_sent', "INTEGER DEFAULT 0");
+  ensureColumn('consultations', 'selected_campus_zone', "TEXT DEFAULT NULL");
+  ensureColumn('consultations', 'walk_back_min', "INTEGER DEFAULT 0");
+  ensureColumn('consultations', 'dynamic_safe_window_min', "INTEGER DEFAULT 20");
+  ensureColumn('consultations', 'safe_window_status', "TEXT DEFAULT 'normal'");
+  ensureColumn('consultations', 'abdm_abha_address', "TEXT DEFAULT NULL");
+  ensureColumn('consultations', 'abdm_scan_id', "INTEGER DEFAULT NULL");
+}
+
+function ensureColumn(table, column, definition) {
+  try {
+    const info = db.prepare(`PRAGMA table_info(${table})`).all();
+    if (!info.some(c => c.name === column)) {
+      db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+    }
+  } catch (e) {
+    console.warn(`Could not add column ${column} to ${table}:`, e.message);
+  }
 }
 
 initSchema();

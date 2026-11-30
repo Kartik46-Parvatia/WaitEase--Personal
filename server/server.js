@@ -19,6 +19,7 @@ const { handleConsultationRoutes } = require('./routes/consultationRoutes');
 const { handleNotificationRoutes } = require('./routes/notificationRoutes');
 const { handleStaffRoutes } = require('./routes/staffRoutes');
 const { handleAdminRoutes } = require('./routes/adminRoutes');
+const { handleFeatureRoutes } = require('./routes/featureRoutes');
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.resolve(__dirname, '..');
@@ -63,6 +64,7 @@ const server = http.createServer((req, res) => {
     if (handleAuthRoutes(req, res, pathname, query)) return;
     if (handleUserRoutes(req, res, pathname, query)) return;
     if (handleHospitalRoutes(req, res, pathname, query)) return;
+    if (handleFeatureRoutes(req, res, pathname, query)) return;
     if (handleConsultationRoutes(req, res, pathname, query)) return;
     if (handleNotificationRoutes(req, res, pathname, query)) return;
     if (handleStaffRoutes(req, res, pathname, query)) return;

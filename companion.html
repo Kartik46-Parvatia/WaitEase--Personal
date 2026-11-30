@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caregiver Live Visit Tracker — WaitEase</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .companion-container {
+      max-width: 680px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    .companion-card {
+      background: #ffffff;
+      border: 1.5px solid var(--cream-border, #e2e8f0);
+      border-radius: var(--radius-xl, 16px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .companion-header {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+    }
+    .companion-body {
+      padding: 24px 28px;
+    }
+    .token-large {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #0f766e;
+      line-height: 1;
+      font-family: var(--font-display, inherit);
+      margin: 8px 0;
+    }
+    .privacy-notice {
+      background: #f8fafc;
+      border-left: 4px solid #0d9488;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 20px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      flex: 1;
+      min-width: 140px;
+    }
+  </style>
+</head>
+<body style="background:var(--cream-bg, #fbfbfa); color:var(--ink-900, #0f172a); min-height:100vh; display:flex; flex-direction:column;">
+
+  <!-- Header -->
+  <header style="background:#ffffff; border-bottom:1px solid #e2e8f0; padding:14px 24px;">
+    <div style="max-width:680px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit;">
+        <img src="assets/logo-icon.png" alt="WaitEase Logo" style="height:28px;">
+        <strong style="font-size:1.1rem; color:#0f766e;">WaitEase</strong>
+        <span style="font-size:11px; background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:12px; font-weight:700;">Caregiver Companion</span>
+      </a>
+      <span id="livePulseBadge" style="font-size:12px; color:#059669; font-weight:600; display:flex; align-items:center; gap:6px;">
+        <span class="dot dot-pulse" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
+        Live Polling Active
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Companion View -->
+  <main class="companion-container">
+    <div id="companionCardContent">
+      <div style="text-align:center; padding:60px 20px; color:#64748b;">
+        <div style="font-size:2rem; animation:spin 1s linear infinite; display:inline-block;">⏳</div>
+        <h3 style="margin-top:12px;">Connecting to Live Clinic Queue...</h3>
+        <p style="font-size:13px;">Verifying caregiver access token and hospital connection</p>
+      </div>
+    </div>
+  </main>
+
+  <footer style="margin-top:auto; text-align:center; padding:24px; font-size:12px; color:#64748b; border-top:1px solid #e2e8f0; background:#ffffff;">
+    <p>WaitEase Caregiver Mirror · End-to-end patient privacy preserved · No diagnoses or medical records shared</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    let pollInterval = null;
+    let audioAlertEnabled = true;
+    let turnAlertSpoken = false;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get("token");
+
+      if (!token) {
+        renderError("No caregiver companion token provided in the URL.");
+        return;
+      }
+
+      fetchCompanionStatus(token);
+      pollInterval = setInterval(() => fetchCompanionStatus(token), 10000);
+    });
+
+    async function fetchCompanionStatus(token) {
+      try {
+        const res = await API.getCompanionView(token);
+        if (res && res.companion_view) {
+          renderCompanionView(res.companion_view, token);
+        } else {
+          renderError("Unable to retrieve live visit tracking data.");
+        }
+      } catch (err) {
+        clearInterval(pollInterval);
+        renderError(err.message || "This caregiver companion link is invalid, expired, or was revoked by the patient.");
+      }
+    }
+
+    function renderError(message) {
+      const container = document.getElementById("companionCardContent");
+      document.getElementById("livePulseBadge").style.display = "none";
+      container.innerHTML = `
+        <div class="companion-card" style="padding:40px 28px; text-align:center;">
+          <div style="font-size:3rem; margin-bottom:12px;">🔒</div>
+          <h2 style="color:#b91c1c; font-size:1.4rem;">Companion Link Inaccessible</h2>
+          <p style="color:#475569; font-size:14px; max-width:440px; margin:8px auto 20px; line-height:1.5;">
+            ${message}
+          </p>
+          <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:12px; font-size:12.5px; color:#991b1b; max-width:420px; margin:0 auto 20px;">
+            For patient privacy and security, links expire after their scheduled visit window or immediately upon patient revocation.
+          </div>
+          <a class="btn btn-secondary" href="index.html" style="padding:8px 18px; text-decoration:none;">Go to WaitEase Home &rarr;</a>
+        </div>
+      `;
+    }
+
+    function renderCompanionView(v, token) {
+      const container = document.getElementById("companionCardContent");
+      const isCheckedIn = v.visit_status === 'CheckedIn';
+      const isInConsult = v.visit_status === 'InConsultation';
+      const isCompleted = v.visit_status === 'Completed';
+
+      // Check approaching turn audio alert
+      if (v.people_ahead !== null && v.people_ahead <= 2 && !turnAlertSpoken && audioAlertEnabled && isCheckedIn) {
+        turnAlertSpoken = true;
+        playQueueChime();
+      }
+
+      let statusBadge = `<span style="background:rgba(255,255,255,0.25); color:#ffffff; padding:4px 10px; border-radius:12px; font-size:12px; font-weight:700;">${v.visit_status}</span>`;
+      if (isCheckedIn || isInConsult) {
+        statusBadge = `<span style="background:#10b981; color:#ffffff; padding:4px 10px; border-radius:12px; font-size:12px; font-weight:700;">● Active in Queue</span>`;
+      }
+
+      container.innerHTML = `
+        <div class="companion-card">
+          <div class="companion-header">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.9;">Accompanying Caregiver View</span>
+                <h2 style="margin:2px 0 0; font-size:1.4rem;">${v.patient_name}'s Visit</h2>
+              </div>
+              ${statusBadge}
+            </div>
+            <p style="margin:6px 0 0; font-size:13px; opacity:0.95;">
+              🏥 ${v.hospital_name} · ${v.department_name}
+            </p>
+          </div>
+
+          <div class="companion-body">
+            <!-- Approaching Turn Alert Banner -->
+            ${v.people_ahead <= 2 && isCheckedIn ? `
+              <div style="background:#fef3c7; border:1.5px solid #f59e0b; border-radius:10px; padding:14px; margin-bottom:18px; display:flex; align-items:center; gap:12px;">
+                <span style="font-size:24px;">🔔</span>
+                <div>
+                  <strong style="color:#92400e; font-size:14px;">Turn Approaching! Only ${v.people_ahead} patient${v.people_ahead === 1 ? '' : 's'} ahead.</strong>
+                  <p style="margin:2px 0 0; font-size:12.5px; color:#b45309;">Please return to ${v.doctor_room || 'Room 101'} immediately.</p>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Stepped out Banner -->
+            ${v.stepped_out ? `
+              <div style="background:#ede9fe; border:1.5px solid #8b5cf6; border-radius:10px; padding:14px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong style="color:#5b21b6; font-size:13.5px;">⏳ Patient is Stepped Out on Campus</strong>
+                  <p style="margin:2px 0 0; font-size:12.5px; color:#6d28d9;">Return-by time: <strong>${v.step_out_return_by || 'Soon'}</strong></p>
+                </div>
+                <span style="font-size:11.5px; background:#ffffff; color:#5b21b6; padding:4px 8px; border-radius:6px; font-weight:700;">Spot Protected</span>
+              </div>
+            ` : ''}
+
+            <!-- Token & Doctor Section -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; border-bottom:1px solid #f1f5f9; padding-bottom:18px;">
+              <div>
+                <small style="font-size:11.5px; color:#64748b; font-weight:700; text-transform:uppercase;">Queue Token Number</small>
+                <div class="token-large">${v.queue_token || 'Awaiting Check-in'}</div>
+                <strong style="font-size:1.15rem; color:#1e293b;">${v.doctor_name}</strong>
+                <div style="font-size:13px; color:#64748b; margin-top:2px;">
+                  Room: <strong>${v.doctor_room || 'OPD'}</strong> · Status: <span style="color:#0f766e; font-weight:700;">${v.doctor_status}</span>
+                </div>
+              </div>
+
+              <!-- Audio Chime Toggle -->
+              <div style="text-align:right;">
+                <button type="button" class="btn btn-secondary" id="toggleAudioBtn" style="padding:6px 12px; font-size:12px;">
+                  ${audioAlertEnabled ? '🔊 Audio Chime: ON' : '🔇 Audio Chime: OFF'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Real-time Stats Grid -->
+            <div style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap;">
+              <div class="stat-box">
+                <span style="font-size:1.6rem; font-weight:800; color:#0f766e;">${isCheckedIn ? v.people_ahead : '--'}</span>
+                <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-top:2px;">Patients Ahead</div>
+              </div>
+              <div class="stat-box">
+                <span style="font-size:1.6rem; font-weight:800; color:#0f766e;">${isCheckedIn ? v.estimated_wait : '15–25 min'}</span>
+                <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-top:2px;">Estimated Wait</div>
+              </div>
+              <div class="stat-box">
+                <span style="font-size:1.6rem; font-weight:800; color:#0f766e;">${v.department_floor || 'Floor 1'}</span>
+                <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-top:2px;">Floor Location</div>
+              </div>
+            </div>
+
+            ${v.delay_reason ? `
+              <div style="margin-top:16px; background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:10px 14px; font-size:12.5px; color:#9f1239;">
+                📢 <strong>Clinic Delay Notice:</strong> ${v.delay_reason}
+              </div>
+            ` : ''}
+
+            <!-- Privacy Guarantee Note -->
+            <div class="privacy-notice">
+              🔒 <strong>Patient Privacy Shield:</strong> Diagnoses, symptoms, medications, and billing history are omitted from this caregiver tracker view.
+            </div>
+
+            <!-- Last Refreshed -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; font-size:11.5px; color:#94a3b8;">
+              <span>Updated automatically every 10s</span>
+              <span>Last checked: ${v.refreshed_at}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("toggleAudioBtn")?.addEventListener("click", function() {
+        audioAlertEnabled = !audioAlertEnabled;
+        this.textContent = audioAlertEnabled ? '🔊 Audio Chime: ON' : '🔇 Audio Chime: OFF';
+      });
+    }
+
+    function playQueueChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15); // A5
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>

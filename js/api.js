@@ -242,6 +242,13 @@ const API = (function() {
       });
     },
 
+    async updateDepartmentTriageBuffer(departmentId, triage_buffer_min) {
+      return request(`/api/staff/departments/${encodeURIComponent(departmentId)}/triage-buffer`, {
+        method: 'PATCH',
+        body: JSON.stringify({ triage_buffer_min })
+      });
+    },
+
     async broadcastDelay(payload) {
       return request('/api/staff/broadcast-delay', {
         method: 'POST',
@@ -270,6 +277,72 @@ const API = (function() {
       return request('/api/admin/import', {
         method: 'POST'
       });
+    },
+
+    // 8. Feature Extensions (Departure Planner, Caregiver Companion, Dynamic Step-Out, ABDM & Lite View)
+    async getDeparturePlan(consultationId) {
+      return request(`/api/consultations/${encodeURIComponent(consultationId)}/departure-plan`);
+    },
+
+    async saveDeparturePlan(consultationId, planData) {
+      return request(`/api/consultations/${encodeURIComponent(consultationId)}/departure-plan`, {
+        method: 'POST',
+        body: JSON.stringify(planData)
+      });
+    },
+
+    async createCaregiverShare(consultationId, shareData) {
+      return request(`/api/consultations/${encodeURIComponent(consultationId)}/caregiver-share`, {
+        method: 'POST',
+        body: JSON.stringify(shareData)
+      });
+    },
+
+    async getCaregiverShares(consultationId) {
+      return request(`/api/consultations/${encodeURIComponent(consultationId)}/caregiver-shares`);
+    },
+
+    async revokeCaregiverShare(consultationId, shareId) {
+      return request(`/api/consultations/${encodeURIComponent(consultationId)}/caregiver-share/${encodeURIComponent(shareId)}`, {
+        method: 'DELETE'
+      });
+    },
+
+    async getCompanionView(accessToken) {
+      return request(`/api/caregiver-shares/${encodeURIComponent(accessToken)}`);
+    },
+
+    async getSafeWindow(consultationId) {
+      return request(`/api/consultations/${encodeURIComponent(consultationId)}/safe-window`);
+    },
+
+    async dynamicStepOut(consultationId, campusData) {
+      return request(`/api/consultations/${encodeURIComponent(consultationId)}/dynamic-step-out`, {
+        method: 'POST',
+        body: JSON.stringify(campusData)
+      });
+    },
+
+    async getAbdmFacilityQr(hospitalId) {
+      return request(`/api/abdm/facility-qr/${encodeURIComponent(hospitalId)}`);
+    },
+
+    async scanAndQueueAbdm(scanData) {
+      return request('/api/abdm/scan-and-queue', {
+        method: 'POST',
+        body: JSON.stringify(scanData)
+      });
+    },
+
+    async setUserLanguage(language) {
+      return request('/api/user/language', {
+        method: 'PUT',
+        body: JSON.stringify({ language })
+      });
+    },
+
+    async getLiteView(consultationId) {
+      return request(`/api/consultations/${encodeURIComponent(consultationId)}/lite`);
     }
   };
 })();

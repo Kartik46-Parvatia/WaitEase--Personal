@@ -167,7 +167,7 @@ async function runTestSuite() {
       headers: patientHeaders,
       body: {
         hospital_id: 'zydus-ahmedabad',
-        department_id: 'dept-zydus-1',
+        department_id: 'dept-zydus-cardio',
         doctor_id: docId,
         slot_date: slotDate,
         slot_time: slotTime,
@@ -380,8 +380,187 @@ async function runTestSuite() {
     assert(fastMumbai.data.hospitals.length === 2, `Concurrent Mumbai returned 2 hospitals`);
     assert(fastDelhi.data.hospitals.length === 2, `Concurrent New Delhi returned 2 hospitals`);
 
+    // -------------------------------------------------------------
+    // TEST 10: Feature 1 — “Leave Now” Departure Planner & Triage Buffer
+    // -------------------------------------------------------------
+    console.log('\n▶ TEST 10: Feature 1 — Departure Planner & Triage Buffer');
+    const depPlanInit = await request(`/api/consultations/${visitId}/departure-plan`, {
+      headers: patientHeaders
+    });
+    assert(depPlanInit.status === 200, `Departure plan retrieved (HTTP 200)`);
+    assert(depPlanInit.data.departure_plan.consultation_id === visitId, `Plan corresponds to consultation ${visitId}`);
+    assert(typeof depPlanInit.data.departure_plan.triage_buffer_min === 'number', `Intake triage buffer included: ${depPlanInit.data.departure_plan.triage_buffer_min} mins`);
+
+    // Save customized departure assumptions (25 min travel from Satellite area)
+    const saveDepRes = await request(`/api/consultations/${visitId}/departure-plan`, {
+      method: 'POST',
+      headers: patientHeaders,
+      body: {
+        custom_travel_min: 25,
+        departure_lat: 23.0304,
+        departure_lng: 72.5178,
+        departure_address: 'Satellite, Ahmedabad'
+      }
+    });
+    assert(saveDepRes.status === 200, `Saved customized departure inputs`);
+    assert(saveDepRes.data.departure_plan.travel_time_min === 25, `Stored travel time of 25 min`);
+    assert(saveDepRes.data.departure_plan.recommended_departure_time, `Calculated departure time: ${saveDepRes.data.departure_plan.recommended_departure_time}`);
+
+    // Staff updates department triage buffer
+    const bufferUpdateRes = await request(`/api/staff/departments/dept-zydus-cardio/triage-buffer`, {
+      method: 'PATCH',
+      headers: staffHeaders,
+      body: { triage_buffer_min: 20 }
+    });
+    assert(bufferUpdateRes.status === 200, `Staff updated department triage buffer to 20m`);
+    assert(bufferUpdateRes.data.triage_buffer_min === 20, `Triage buffer confirmed at 20 min`);
+
+    // Re-verify departure plan reflects updated buffer and clinical delay offset
+    const depPlanUpdated = await request(`/api/consultations/${visitId}/departure-plan`, {
+      headers: patientHeaders
+    });
+    assert(depPlanUpdated.data.departure_plan.triage_buffer_min === 20, `Updated triage buffer reflected in patient departure plan`);
+    assert(depPlanUpdated.data.departure_plan.delay_adjustment_min >= 0, `Clinical delay offset accounted for in timing basis`);
+
+    // -------------------------------------------------------------
+    // TEST 11: Feature 2 — Caregiver Companion Link & WhatsApp Queue Mirror
+    // -------------------------------------------------------------
+    console.log('\n▶ TEST 11: Feature 2 — Caregiver Companion Link & WhatsApp Updates');
+    const createShareRes = await request(`/api/consultations/${visitId}/caregiver-share`, {
+      method: 'POST',
+      headers: patientHeaders,
+      body: {
+        caregiver_name: 'Anjali Mehta',
+        caregiver_phone: '+919876543210',
+        whatsapp_opt_in: true,
+        duration_hours: 6
+      }
+    });
+    assert(createShareRes.status === 201, `Caregiver companion link created`);
+    assert(createShareRes.data.access_token, `Secure token generated: ${createShareRes.data.access_token}`);
+    assert(createShareRes.data.companion_url.includes('companion.html?token='), `Companion URL formatted correctly`);
+    const accessToken = createShareRes.data.access_token;
+    const shareId = createShareRes.data.share_id;
+
+    // Public access to companion view without authorization header
+    const companionViewRes = await request(`/api/caregiver-shares/${accessToken}`);
+    assert(companionViewRes.status === 200, `Companion view accessible publicly with valid token`);
+    assert(companionViewRes.data.companion_view.queue_token, `Token displayed: ${companionViewRes.data.companion_view.queue_token}`);
+    assert(companionViewRes.data.companion_view.hospital_name, `Hospital name displayed: ${companionViewRes.data.companion_view.hospital_name}`);
+    // Strict privacy shield verification
+    assert(companionViewRes.data.companion_view.symptoms === undefined, `Patient symptoms strictly omitted from companion view`);
+    assert(companionViewRes.data.companion_view.diagnosis === undefined, `Medical diagnosis strictly omitted from companion view`);
+    assert(companionViewRes.data.companion_view.confidential_records === undefined, `Confidential records strictly omitted`);
+
+    // Caregiver revocation
+    const revokeRes = await request(`/api/consultations/${visitId}/caregiver-share/${shareId}`, {
+      method: 'DELETE',
+      headers: patientHeaders
+    });
+    assert(revokeRes.status === 200, `Caregiver companion share revoked`);
+
+    // Public access after revocation must be denied
+    const postRevokeRes = await request(`/api/caregiver-shares/${accessToken}`);
+    assert(postRevokeRes.status === 410, `Revoked companion view rejected (HTTP ${postRevokeRes.status})`);
+
+    // -------------------------------------------------------------
+    // TEST 12: Feature 3 — Dynamic Step-Out “Safe Window” & Velocity Alerts
+    // -------------------------------------------------------------
+    console.log('\n▶ TEST 12: Feature 3 — Dynamic Step-Out & Campus Velocity Alerts');
+    const safeWindowRes = await request(`/api/consultations/${visitId}/safe-window`, {
+      headers: patientHeaders
+    });
+    assert(safeWindowRes.status === 200, `Dynamic safe window calculated`);
+    assert(typeof safeWindowRes.data.safe_window_min === 'number', `Safe window minutes: ${safeWindowRes.data.safe_window_min}m`);
+    assert(['normal', 'warning_return_soon', 'urgent_return_now'].includes(safeWindowRes.data.safe_window_status), `Status categorized properly: ${safeWindowRes.data.safe_window_status}`);
+    assert(Array.isArray(safeWindowRes.data.campus_zones), `Campus zones available with walk-back estimates`);
+
+    // Dynamic step-out to hospital cafeteria (5 min walk back buffer)
+    const stepOutCafeteria = await request(`/api/consultations/${visitId}/dynamic-step-out`, {
+      method: 'POST',
+      headers: patientHeaders,
+      body: {
+        campus_zone_id: 'Hospital Cafeteria (Ground Floor)',
+        walk_min: 5
+      }
+    });
+    assert(stepOutCafeteria.status === 200, `Dynamic step-out to cafeteria registered`);
+    assert(stepOutCafeteria.data.campus_zone === 'Hospital Cafeteria (Ground Floor)', `Zone registered: ${stepOutCafeteria.data.campus_zone}`);
+    assert(stepOutCafeteria.data.walk_back_min === 5, `Walk-back buffer set to 5m`);
+
+    // -------------------------------------------------------------
+    // TEST 13: Feature 5 — ABDM “Scan & Queue” Fast-Track Registration
+    // -------------------------------------------------------------
+    console.log('\n▶ TEST 13: Feature 5 — ABDM Fast-Track Scan & Queue Integration');
+    const abdmQrRes = await request(`/api/abdm/facility-qr/zydus-ahmedabad`);
+    assert(abdmQrRes.status === 200, `ABDM facility QR payload retrieved`);
+    assert(abdmQrRes.data.abdm_facility.abdm_facility_id, `ABDM facility ID verified: ${abdmQrRes.data.abdm_facility.abdm_facility_id}`);
+    assert(abdmQrRes.data.abdm_facility.standard.includes('ABDM'), `ABDM M2 standard QR protocol payload verified`);
+
+    const scanKey = `scan_test_${Date.now()}`;
+    const scanData = {
+      hospital_id: 'zydus-ahmedabad',
+      counter_id: 'OPD-COUNTER-01',
+      department_id: 'dept-zydus-cardio',
+      doctor_id: docId,
+      abha_id: '91-1234-5678-9012',
+      abha_address: 'priyanshu.mehta@abdm',
+      patient_name: 'Priyanshu Mehta',
+      gender: 'M',
+      year_of_birth: 1994,
+      mobile: testPhone,
+      scan_idempotency_key: scanKey
+    };
+
+    const firstScan = await request('/api/abdm/scan-and-queue', {
+      method: 'POST',
+      headers: patientHeaders,
+      body: scanData
+    });
+    assert(firstScan.status === 200 || firstScan.status === 201, `ABDM Scan & Queue processed`);
+    assert(firstScan.data.queue_token, `Token generated via ABDM profile: ${firstScan.data.queue_token}`);
+    assert(firstScan.data.idempotent_replay === undefined || firstScan.data.idempotent_replay === false, `Flagged as fresh scan`);
+    const abdmConsultId = firstScan.data.consultation_id;
+
+    // Idempotent Repeat Scan (simulate patient scanning QR twice in lobby)
+    const repeatScan = await request('/api/abdm/scan-and-queue', {
+      method: 'POST',
+      headers: patientHeaders,
+      body: scanData
+    });
+    assert(repeatScan.status === 200, `Repeat scan handled gracefully without error`);
+    assert(repeatScan.data.idempotent_replay === true, `Identified as repeat scan via idempotency key`);
+    assert(repeatScan.data.consultation_id === abdmConsultId, `Reused existing consultation ID: ${abdmConsultId} (0 duplicate rows)`);
+
+    // -------------------------------------------------------------
+    // TEST 14: Feature 7 — Multilingual Low-Bandwidth Lite View & Audio Chime
+    // -------------------------------------------------------------
+    console.log('\n▶ TEST 14: Feature 7 — Multilingual Lite View & Audio Calls');
+    
+    // Set user language to Hindi ('hi')
+    const langHiRes = await request('/api/user/language', {
+      method: 'PUT',
+      headers: patientHeaders,
+      body: { language: 'hi' }
+    });
+    assert(langHiRes.status === 200, `Updated user preferred language to Hindi`);
+    assert(langHiRes.data.preferred_language === 'hi', `Language preference persisted as 'hi'`);
+
+    // Fetch Lite View payload
+    const liteRes = await request(`/api/consultations/${visitId}/lite`);
+    assert(liteRes.status === 200, `Lite View payload fetched`);
+    assert(liteRes.data.token, `Queue token present in lite view`);
+    assert(liteRes.data.audio_phrases.hi.approaching.includes('टोकन'), `Audio announcement contains Hindi token prompt`);
+    assert(liteRes.data.audio_phrases.gu.approaching.includes('ટોકન'), `Audio announcement contains Gujarati token prompt`);
+    // Verify audio privacy: does not say patient's private diagnosis
+    assert(!liteRes.data.audio_phrases.hi.approaching.includes('cough'), `Audio announcement omits symptoms/diagnosis`);
+
+    // Check payload compactness (< 20 KB)
+    const payloadSize = Buffer.byteLength(JSON.stringify(liteRes.data), 'utf8');
+    assert(payloadSize < 20480, `Lite View response is lightweight: ${payloadSize} bytes (< 20 KB limit)`);
+
     console.log('\n===============================================================');
-    console.log('  🎉 ALL 9 TEST SUITES PASSED: Full-Stack Platform Verified!   ');
+    console.log('  🎉 ALL 14 TEST SUITES PASSED: Full-Stack Platform & 5 Advanced Features Verified!   ');
     console.log('===============================================================\n');
 
   } catch (error) {

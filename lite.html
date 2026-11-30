@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaitEase Lite — Low-Bandwidth Queue View</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --border: #cbd5e1;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 12px;
+    }
+    .lite-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .lang-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .token-display {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-align: center;
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stat-tile {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .banner-warn {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .action-btn {
+      display: block;
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .action-btn-sec {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .conn-status {
+      font-size: 11.5px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="lite-wrap">
+    <!-- Top Bar with Language Selector -->
+    <div class="top-bar">
+      <div>
+        <strong style="color:var(--primary); font-size:1.1rem;">WaitEase ⚡ Lite</strong>
+      </div>
+      <div>
+        <button type="button" class="lang-btn active" id="btnEn" onclick="setLanguage('en')">EN</button>
+        <button type="button" class="lang-btn" id="btnHi" onclick="setLanguage('hi')">हिंदी</button>
+        <button type="button" class="lang-btn" id="btnGu" onclick="setLanguage('gu')">ગુજરાતી</button>
+      </div>
+    </div>
+
+    <!-- Offline / Stale Banner (If connection weak) -->
+    <div id="offlineNotice" class="banner-warn" style="display:none;">
+      ⚠️ <span id="offlineNoticeText">Weak connection · Displaying last cached queue data</span>
+    </div>
+
+    <!-- Main Live Queue Card -->
+    <div id="liteCardArea">
+      <div class="card" style="text-align:center; padding:30px;">
+        <p>Loading live queue...</p>
+      </div>
+    </div>
+
+    <!-- Navigation links -->
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <a class="action-btn action-btn-sec" href="my-visit.html" style="font-size:12px; padding:8px;">← Standard Patient Portal</a>
+      <a class="action-btn action-btn-sec" href="index.html" style="font-size:12px; padding:8px;">Home</a>
+    </div>
+
+    <!-- Connection & refresh timestamp -->
+    <div class="conn-status" id="refreshStatus">
+      Connecting to clinic server...
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    // Multilingual Dictionary
+    const I18N = {
+      en: {
+        token_title: "YOUR QUEUE TOKEN",
+        ahead: "Patients Ahead",
+        wait: "Est. Wait",
+        room: "Cabin / Room",
+        status: "Doctor Status",
+        next_action: "Next Step",
+        waiting_action: "Please wait in the clinic lounge area.",
+        approaching_action: "Your turn is approaching! Move to the doctor cabin door now.",
+        stepped_out_action: "You are stepped out. Spot held until: ",
+        in_consult_action: "You are currently inside with the clinician.",
+        completed_action: "Consultation complete. Proceed to pharmacy or diagnostics if prescribed.",
+        speak_btn: "🔊 Speak Queue Announcement (Voice)",
+        speech_unsupported: "Speech audio not available on this browser.",
+        audio_alert: "Queue voice alert enabled",
+        return_warning: "Return immediately to room: ",
+        offline_msg: "Weak connection · Displaying last cached queue data",
+        last_updated: "Last checked at "
+      },
+      hi: {
+        token_title: "आपका कतार टोकન",
+        ahead: "आगे मरीज",
+        wait: "अनुमानित समय",
+        room: "कमरा नंबर",
+        status: "डॉक्टर स्थिति",
+        next_action: "अगला कदम",
+        waiting_action: "कृपया क्लिनिक प्रतीक्षा क्षेत्र में बैठें।",
+        approaching_action: "आपकी बारी नजदीक है! कृपया तुरंत डॉक्टर के कमरे के पास पहुंचे।",
+        stepped_out_action: "आप बाहर गए हैं। आपका स्थान सुरक्षित है: ",
+        in_consult_action: "आप वर्तमान में डॉक्टर के केबिन के अंदर हैं।",
+        completed_action: "परामर्श पूरा हुआ। यदि दवाएं लिखी हैं तो फार्मेसी जाएं।",
+        speak_btn: "🔊 टोकन आवाज में सुनें (हिंदी)",
+        speech_unsupported: "इस ब्राउज़र पर आवाज उपलब्ध नहीं है।",
+        audio_alert: "कतार आवाज सूचना सक्रिय",
+        return_warning: "कृपया तुरंत कमरे पर लौटें: ",
+        offline_msg: "कमजोर इंटरनेट कनेक्शन · पिछला कतार विवरण दिखाया जा रहा है",
+        last_updated: "अंतिम जांच समय: "
+      },
+      gu: {
+        token_title: "તમારો કતાર ટોકન",
+        ahead: "આગળ દર્દીઓ",
+        wait: "અંદાજિત સમય",
+        room: "રૂમ નંબર",
+        status: "ડૉક્ટર સ્થિતિ",
+        next_action: "આગળનું પગલું",
+        waiting_action: "કૃપા કરીને ક્લિનિક પ્રતીક્ષા વિસ્તારમાં બેસો.",
+        approaching_action: "તમારો વારો નજીક છે! કૃપા કરીને તરત જ ડૉક્ટરના રૂમ પાસે પહોંચો.",
+        stepped_out_action: "તમે બહાર ગયા છો. તમારું સ્થાન સુરક્ષિત છે: ",
+        in_consult_action: "તમે હાલમાં ડૉક્ટરની કેબિનમાં છો.",
+        completed_action: "તપાસ પૂર્ણ થઈ. સૂચવ્યા મુજબ ફાર્મસી અથવા લેબમાં જાઓ.",
+        speak_btn: "🔊 ટોકન અવાજમાં સાંભળો (ગુજરાતી)",
+        speech_unsupported: "આ બ્રાઉઝર પર અવાજ સપોર્ટ નથી.",
+        audio_alert: "ટોકન ઓડિયો એલર્ટ સક્રિય",
+        return_warning: "કૃપા કરીને તરત રૂમ પર પાછા ફરો: ",
+        offline_msg: "નબળું ઇન્ટરનેટ કનેક્શન · અગાઉની સ્થિતિ દર્શાવી રહ્યું છે",
+        last_updated: "છેલ્લું અપડેટ: "
+      }
+    };
+
+    let currentLang = localStorage.getItem('waitease_lang') || 'en';
+    let activeConsultationId = null;
+    let pollInterval = null;
+    let cachedData = null;
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      setLanguage(currentLang, false);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      activeConsultationId = urlParams.get("id");
+
+      if (!activeConsultationId) {
+        try {
+          const myVisits = await API.getMyConsultations();
+          if (myVisits && myVisits.consultations && myVisits.consultations.length > 0) {
+            const active = myVisits.consultations.find(v => v.status !== 'Completed' && v.status !== 'Cancelled') || myVisits.consultations[0];
+            activeConsultationId = active.id;
+          }
+        } catch (e) {}
+      }
+
+      if (!activeConsultationId) {
+        renderNoVisit();
+        return;
+      }
+
+      fetchLiteStatus();
+      pollInterval = setInterval(fetchLiteStatus, 8000);
+
+      window.addEventListener('offline', () => toggleOfflineBanner(true));
+      window.addEventListener('online', () => toggleOfflineBanner(false));
+    });
+
+    function setLanguage(lang, triggerApi = true) {
+      currentLang = lang;
+      localStorage.setItem('waitease_lang', lang);
+
+      document.getElementById('btnEn').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+      document.getElementById('btnHi').className = 'lang-btn' + (lang === 'hi' ? ' active' : '');
+      document.getElementById('btnGu').className = 'lang-btn' + (lang === 'gu' ? ' active' : '');
+
+      if (triggerApi) {
+        API.setUserLanguage(lang).catch(() => {});
+      }
+
+      if (cachedData) {
+        renderLiteCard(cachedData);
+      }
+    }
+
+    async function fetchLiteStatus() {
+      if (!activeConsultationId) return;
+
+      try {
+        const res = await API.getLiteView(activeConsultationId);
+        if (res && res.token !== undefined) {
+          cachedData = res;
+          toggleOfflineBanner(false);
+          renderLiteCard(res);
+          document.getElementById('refreshStatus').textContent = I18N[currentLang].last_updated + res.time_str;
+        }
+      } catch (err) {
+        toggleOfflineBanner(true);
+        if (cachedData) {
+          renderLiteCard(cachedData);
+        }
+      }
+    }
+
+    function toggleOfflineBanner(isOffline) {
+      const banner = document.getElementById('offlineNotice');
+      if (banner) {
+        banner.style.display = isOffline ? 'block' : 'none';
+        document.getElementById('offlineNoticeText').textContent = I18N[currentLang].offline_msg;
+      }
+    }
+
+    function renderNoVisit() {
+      const area = document.getElementById('liteCardArea');
+      area.innerHTML = `
+        <div class="card" style="text-align:center; padding:30px;">
+          <h3>No Active Visit Found</h3>
+          <p style="color:var(--muted); font-size:13px; margin:8px 0 16px;">Please sign in or select an appointment from your patient portal.</p>
+          <a class="action-btn" href="my-visit.html">Go to My Visit Portal</a>
+        </div>
+      `;
+    }
+
+    function renderLiteCard(v) {
+      const area = document.getElementById('liteCardArea');
+      const t = I18N[currentLang];
+
+      const isCheckedIn = v.status === 'CheckedIn';
+      const isApproaching = isCheckedIn && v.ahead !== null && v.ahead <= 2;
+      const isSteppedOut = v.stepped_out;
+
+      let nextActionText = t.waiting_action;
+      if (isApproaching) nextActionText = t.approaching_action;
+      if (isSteppedOut) nextActionText = t.stepped_out_action + (v.return_by || 'Soon');
+      if (v.status === 'InConsultation') nextActionText = t.in_consult_action;
+      if (v.status === 'Completed') nextActionText = t.completed_action;
+
+      area.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted);">
+            <strong>🏥 ${v.hospital}</strong>
+            <span>${v.status}</span>
+          </div>
+
+          <div style="text-align:center; margin-top:10px;">
+            <span class="stat-lbl">${t.token_title}</span>
+            <div class="token-display">${v.token || '--'}</div>
+            <strong style="font-size:1.1rem;">${v.doctor}</strong>
+            <div style="font-size:13px; color:var(--muted);">Room: <strong>${v.room || '101'}</strong></div>
+          </div>
+
+          ${isApproaching ? `
+            <div class="banner-warn" style="margin-top:12px; font-weight:700;">
+              ⚠️ ${t.approaching_action}
+            </div>
+          ` : ''}
+
+          <div class="grid-2">
+            <div class="stat-tile">
+              <div class="stat-val">${isCheckedIn ? v.ahead : '--'}</div>
+              <div class="stat-lbl">${t.ahead}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">${isCheckedIn ? v.wait : '15-25m'}</div>
+              <div class="stat-lbl">${t.wait}</div>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; font-size:13px; margin-top:8px;">
+            <strong>${t.next_action}:</strong>
+            <p style="margin-top:2px; color:var(--muted);">${nextActionText}</p>
+          </div>
+
+          <!-- Web Speech API Regional Audio Callout -->
+          <button type="button" class="action-btn" onclick="speakAnnouncement()">
+            ${t.speak_btn}
+          </button>
+        </div>
+      `;
+    }
+
+    function speakAnnouncement() {
+      if (!cachedData || !cachedData.audio_phrases) return;
+      if (!('speechSynthesis' in window)) {
+        alert(I18N[currentLang].speech_unsupported);
+        return;
+      }
+
+      window.speechSynthesis.cancel(); // Stop any pending speech
+
+      const phrases = cachedData.audio_phrases[currentLang] || cachedData.audio_phrases['en'];
+      const textToSpeak = cachedData.ahead <= 2 ? phrases.approaching : phrases.return_now;
+
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      utterance.rate = 0.9; // clear, comfortable pace for hospital acoustics
+      
+      const langCodes = { en: 'en-IN', hi: 'hi-IN', gu: 'gu-IN' };
+      utterance.lang = langCodes[currentLang] || 'en-IN';
+
+      window.speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>

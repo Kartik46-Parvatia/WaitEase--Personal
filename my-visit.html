@@ -72,12 +72,28 @@
         </div>
       </div>
 
+      <!-- Visit Quick Access Bar (Lite Mode, Caregiver, ABDM) -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+        <a class="btn btn-sand" id="btnOpenLiteView" href="lite.html" style="font-size:12.5px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px">
+          ⚡ Open Multilingual Lite View (English / हिंदी / ગુજરાતી)
+        </a>
+        <button type="button" class="btn btn-secondary" id="btnOpenAbdmModal" onclick="openAbdmModal()" style="font-size:12.5px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px">
+          🧪 ABDM Scan &amp; Queue (ABHA QR Check-In)
+        </button>
+      </div>
+
       <!-- Main Visit Content Area -->
       <div id="visitContentArea">
         <div style="text-align:center;padding:40px;color:var(--muted)">
           Loading your consultation and queue details...
         </div>
       </div>
+
+      <!-- Departure Planner Card Placeholder -->
+      <div id="departurePlannerArea" style="margin-top:20px"></div>
+
+      <!-- Caregiver Companion Sharing Card Placeholder -->
+      <div id="caregiverSharingArea" style="margin-top:20px"></div>
 
       <!-- Recent Visits List -->
       <section style="margin-top:32px" id="otherVisitsSection">
@@ -292,6 +308,625 @@
       `;
     }
 
+    <!-- Modals for Feature Extensions -->
+
+    <!-- 1. Departure Planner Modal -->
+    <div id="departureModal" class="modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#ffffff;border-radius:var(--radius-xl);max-width:520px;width:100%;padding:26px;box-shadow:var(--shadow-lg);position:relative;">
+        <button type="button" onclick="closeModal('departureModal')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
+        <span class="kicker kicker-green">Feature 1 · Departure Planner</span>
+        <h3 style="margin-top:6px;font-size:1.25rem;">Customize Travel &amp; Departure Estimate</h3>
+        <p class="slate" style="font-size:13px;margin:6px 0 16px;">
+          Set your expected transit time or detect from current location. WaitEase adds the required hospital intake buffer for registration and vitals triage.
+        </p>
+        <form id="departurePlanForm" onsubmit="submitDeparturePlan(event)">
+          <div style="margin-bottom:14px;">
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Estimated Travel Time (Minutes):</label>
+            <input type="number" id="inputCustomTravelMin" min="5" max="180" value="25" style="width:100%;padding:10px;border:1.5px solid var(--cream-border);border-radius:8px;font-size:14px;">
+            <small class="muted" style="font-size:11.5px;display:block;margin-top:4px;">Will be labeled: Patient-entered estimate</small>
+          </div>
+          <div style="margin-bottom:16px;">
+            <button type="button" class="btn btn-secondary" onclick="detectGpsForDeparture()" style="font-size:12.5px;padding:8px 14px;width:100%;text-align:center;">
+              📍 Detect Transit from My Current Location
+            </button>
+            <div id="departureGpsStatus" style="font-size:11.5px;color:var(--muted);margin-top:4px;text-align:center;"></div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;font-size:12px;color:#475569;margin-bottom:16px;">
+            🔒 <strong>Intake Policy:</strong> Intake buffer covers front-desk verification and nursing vitals triage. Clinical triage and priority remain strictly with hospital staff.
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="closeModal('departureModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Update Departure Plan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. Caregiver Sharing Modal -->
+    <div id="caregiverModal" class="modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#ffffff;border-radius:var(--radius-xl);max-width:540px;width:100%;padding:26px;box-shadow:var(--shadow-lg);position:relative;max-height:90vh;overflow-y:auto;">
+        <button type="button" onclick="closeModal('caregiverModal')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
+        <span class="kicker kicker-green">Feature 2 · Caregiver Companion</span>
+        <h3 style="margin-top:6px;font-size:1.25rem;">Share Live Visit Tracker with Caregiver</h3>
+        <p class="slate" style="font-size:13px;margin:6px 0 16px;">
+          Generate a private, read-only link for a family member or caregiver to monitor your queue position, approaching turn, and step-out times without signing in.
+        </p>
+
+        <!-- Preview of what caregiver sees -->
+        <div style="background:#f0fdfa;border:1.5px dashed #0d9488;border-radius:10px;padding:14px;margin-bottom:16px;">
+          <span style="font-size:11px;font-weight:700;color:#0f766e;text-transform:uppercase;">What Your Caregiver Will See:</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <div>
+              <strong style="color:#134e4a;font-size:14px;" id="previewHospitalName">Hospital OPD</strong>
+              <div style="font-size:12px;color:#0f766e;" id="previewDocName">Doctor · Room 101</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-primary" id="previewTokenBadge">Token A-11</span>
+              <div style="font-size:11px;color:#0f766e;margin-top:2px;">2 Ahead · Est 15-25m</div>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:#0f766e;margin-top:8px;border-top:1px dashed #99f6e4;padding-top:6px;">
+            🔒 <strong>Strict Privacy Shield:</strong> Symptoms, medical notes, health profile, and billing info are strictly excluded.
+          </div>
+        </div>
+
+        <form id="caregiverShareForm" onsubmit="submitCaregiverShare(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Caregiver Name:</label>
+              <input type="text" id="inputCaregiverName" placeholder="e.g. Anjali Mehta (Sister)" style="width:100%;padding:9px;border:1.5px solid var(--cream-border);border-radius:8px;font-size:13px;">
+            </div>
+            <div>
+              <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Mobile (For WhatsApp):</label>
+              <input type="tel" id="inputCaregiverPhone" placeholder="e.g. 9825001122" style="width:100%;padding:9px;border:1.5px solid var(--cream-border);border-radius:8px;font-size:13px;">
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Link Expiration Time:</label>
+            <select id="selectShareDuration" style="width:100%;padding:9px;border:1.5px solid var(--cream-border);border-radius:8px;font-size:13px;">
+              <option value="12">12 Hours (Standard Visit)</option>
+              <option value="24" selected>24 Hours (Full Day)</option>
+              <option value="48">48 Hours (Multi-Day Follow-Up)</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" id="chkWhatsAppOptIn" checked>
+              <span>Send live WhatsApp updates for approaching turn &amp; delays</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="closeModal('caregiverModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Generate Companion Link</button>
+          </div>
+        </form>
+
+        <!-- Active links table -->
+        <div style="margin-top:22px;border-top:1px solid #e2e8f0;padding-top:16px;">
+          <h4 style="font-size:13px;margin-bottom:10px;">Active Companion Links:</h4>
+          <div id="activeSharesList" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+            <p class="muted">No companion links created yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Dynamic Step-Out Modal -->
+    <div id="stepOutModal" class="modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#ffffff;border-radius:var(--radius-xl);max-width:520px;width:100%;padding:26px;box-shadow:var(--shadow-lg);position:relative;">
+        <button type="button" onclick="closeModal('stepOutModal')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
+        <span class="kicker kicker-green">Feature 3 · Campus Safe Window</span>
+        <h3 style="margin-top:6px;font-size:1.25rem;">Smart Campus Step-Out</h3>
+        <p class="slate" style="font-size:13px;margin:6px 0 16px;">
+          WaitEase monitors live queue velocity and your selected campus location to compute a safe step-out window.
+        </p>
+
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Queue Movement Speed:</span>
+              <div style="font-size:14px;font-weight:800;color:var(--ink-900);" id="stepOutDoctorVelocity">~12 min / patient</div>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Safe Window Available:</span>
+              <div style="font-size:1.4rem;font-weight:800;color:#0d9488;" id="stepOutSafeWindowDisplay">~25 min</div>
+            </div>
+          </div>
+        </div>
+
+        <form id="stepOutForm" onsubmit="submitDynamicStepOut(event)">
+          <div style="margin-bottom:16px;">
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">Select Where You Are Heading On-Campus:</label>
+            <div style="display:flex;flex-direction:column;gap:8px;" id="campusZoneRadioGroup">
+              <label style="display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--cream-border);border-radius:8px;cursor:pointer;">
+                <input type="radio" name="campusZone" value="cafeteria" data-walk="5" checked>
+                <div>
+                  <strong>☕ Cafeteria / Food Court</strong>
+                  <span class="muted" style="font-size:11.5px;display:block;">~5 min walk back to clinic</span>
+                </div>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--cream-border);border-radius:8px;cursor:pointer;">
+                <input type="radio" name="campusZone" value="pharmacy" data-walk="3">
+                <div>
+                  <strong>💊 Ground Floor Pharmacy</strong>
+                  <span class="muted" style="font-size:11.5px;display:block;">~3 min walk back to clinic</span>
+                </div>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--cream-border);border-radius:8px;cursor:pointer;">
+                <input type="radio" name="campusZone" value="parking" data-walk="7">
+                <div>
+                  <strong>🚗 Main Parking Lot</strong>
+                  <span class="muted" style="font-size:11.5px;display:block;">~7 min walk back to clinic</span>
+                </div>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--cream-border);border-radius:8px;cursor:pointer;">
+                <input type="radio" name="campusZone" value="radiology" data-walk="4">
+                <div>
+                  <strong>🏥 1st Floor Diagnostic Wing</strong>
+                  <span class="muted" style="font-size:11.5px;display:block;">~4 min walk back to clinic</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;font-size:12px;color:#92400e;margin-bottom:16px;">
+            ⏳ <strong>Hold Rule:</strong> Your position is protected while stepped out. Return by the specified time to ensure seamless consultation.
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="closeModal('stepOutModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Confirm Campus Step-Out</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 4. ABDM Scan & Queue Modal -->
+    <div id="abdmModal" class="modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#ffffff;border-radius:var(--radius-xl);max-width:540px;width:100%;padding:26px;box-shadow:var(--shadow-lg);position:relative;">
+        <button type="button" onclick="closeModal('abdmModal')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="badge badge-ok">🧪 ABDM M2 Sandbox Mode</span>
+          <span class="kicker">Scan &amp; Share Protocol</span>
+        </div>
+        <h3 style="margin-top:6px;font-size:1.25rem;">ABDM "Scan &amp; Queue" Quick Check-In</h3>
+        <p class="slate" style="font-size:13px;margin:6px 0 16px;">
+          Scan the facility QR code using your ABHA app or simulate sharing your verified ABHA demographic profile for instant OPD queue token allocation.
+        </p>
+
+        <!-- Simulated ABDM Facility QR Container -->
+        <div style="background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;margin-bottom:16px;">
+          <div style="display:inline-block;background:#ffffff;padding:12px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:8px;">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=ABDM_HIP_IN240001_COUNTER_01" alt="ABDM Facility QR Code" style="width:120px;height:120px;display:block;">
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink-900);" id="abdmFacilityLabel">Zydus Hospital · Counter OPD-01</div>
+          <div style="font-size:11px;color:var(--muted);">National Health Authority (NHA) Facility ID: IN240001</div>
+        </div>
+
+        <form id="abdmScanForm" onsubmit="submitAbdmScan(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:2px;">ABHA Address:</label>
+              <input type="text" id="inputAbhaAddress" value="patient.mehta@abdm" style="width:100%;padding:8px;border:1.5px solid var(--cream-border);border-radius:6px;font-size:13px;">
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:2px;">ABHA Number:</label>
+              <input type="text" id="inputAbhaNumber" value="91-9825-0123-4567" style="width:100%;padding:8px;border:1.5px solid var(--cream-border);border-radius:6px;font-size:13px;">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:2px;">Verified Name:</label>
+              <input type="text" id="inputAbhaName" value="Priyanshu Mehta" style="width:100%;padding:8px;border:1.5px solid var(--cream-border);border-radius:6px;font-size:13px;">
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:2px;">Gender:</label>
+              <select id="inputAbhaGender" style="width:100%;padding:8px;border:1.5px solid var(--cream-border);border-radius:6px;font-size:13px;">
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="O">Other</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:2px;">Year of Birth:</label>
+              <input type="number" id="inputAbhaYob" value="1990" style="width:100%;padding:8px;border:1.5px solid var(--cream-border);border-radius:6px;font-size:13px;">
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#475569;cursor:pointer;">
+              <input type="checkbox" id="chkAbdmConsent" checked required>
+              <span>I consent to share my verified ABHA demographic details for OPD token allocation.</span>
+            </label>
+          </div>
+
+          <div id="abdmResultNotice" style="display:none;padding:10px;border-radius:6px;font-size:12.5px;margin-bottom:12px;"></div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="closeModal('abdmModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitAbdm">Confirm ABDM Scan &amp; Share</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    let currentActiveVisit = null;
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const user = await API.getMe();
+      if (!user) {
+        window.location.href = "login.html?returnTo=my-visit.html";
+        return;
+      }
+
+      document.getElementById("headerPatientName").textContent = user.name.split(' ')[0];
+      document.getElementById("userDisplayName").textContent = user.name;
+      document.getElementById("userAvatarText").textContent = user.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+      document.getElementById("logoutBtn").addEventListener("click", () => API.logout());
+
+      // Fetch unread notifications
+      try {
+        const notifRes = await API.getNotifications();
+        if (notifRes && notifRes.unread_count > 0) {
+          const badge = document.getElementById("sidebarNotifBadge");
+          badge.textContent = notifRes.unread_count;
+          badge.style.display = "inline-block";
+        }
+      } catch (e) {}
+
+      await loadVisits();
+    });
+
+    async function loadVisits() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetVisitId = urlParams.get("id");
+
+      try {
+        const res = await API.getMyConsultations();
+        const visits = res.consultations || [];
+
+        if (visits.length === 0) {
+          renderEmptyState();
+          return;
+        }
+
+        let activeVisit = targetVisitId ? visits.find(v => v.id === targetVisitId) : null;
+        if (!activeVisit) {
+          activeVisit = visits.find(v => v.status !== 'Completed' && v.status !== 'Cancelled') || visits[0];
+        }
+
+        currentActiveVisit = activeVisit;
+        renderActiveVisit(activeVisit);
+        renderOtherVisits(visits, activeVisit.id);
+
+        // Load Departure Plan & Caregiver controls
+        loadDeparturePlanner(activeVisit);
+        loadCaregiverSharing(activeVisit);
+      } catch (err) {
+        document.getElementById("visitContentArea").innerHTML = `
+          <div class="empty-state-card">
+            <h3>Unable to load visits</h3>
+            <p class="slate">${err.message || 'Server error'}</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderEmptyState() {
+      document.getElementById("visitContentArea").innerHTML = `
+        <div class="empty-state-card" style="padding:40px 20px;text-align:center">
+          <div class="empty-icon" style="font-size:3rem">🏥</div>
+          <h2 style="margin-top:12px">No Active Consultations</h2>
+          <p class="slate" style="max-width:480px;margin:8px auto 20px">
+            You don't have any pending appointments yet. Find accredited hospitals nearby and request a transparent consultation.
+          </p>
+          <a class="btn btn-primary btn-lg" href="index.html#hospitals">
+            Find Hospitals &amp; Book &rarr;
+          </a>
+        </div>
+      `;
+      document.getElementById("otherVisitsSection").style.display = "none";
+      document.getElementById("departurePlannerArea").innerHTML = "";
+      document.getElementById("caregiverSharingArea").innerHTML = "";
+    }
+
+    function renderActiveVisit(v) {
+      document.getElementById("headerHospitalKicker").textContent = `Visit · ${v.hospital_name}`;
+      document.getElementById("userTokenStatus").textContent = v.queue_token ? `Token ${v.queue_token}` : v.status;
+      document.getElementById("btnOpenLiteView").href = `lite.html?id=${encodeURIComponent(v.id)}`;
+
+      // Handle Step-Out Notice
+      const stepOutBox = document.getElementById("activeStepOutNotice");
+      if (v.stepped_out === 1) {
+        stepOutBox.style.display = "block";
+        document.getElementById("stepOutReturnTimer").textContent = `Return by ${v.step_out_return_by || '20 min'}`;
+        document.getElementById("rejoinQueueBtn").onclick = async () => {
+          await API.rejoinQueue(v.id);
+          loadVisits();
+        };
+      } else {
+        stepOutBox.style.display = "none";
+      }
+
+      const isCheckedIn = v.status === 'CheckedIn';
+      const isRequested = v.status === 'Requested';
+      const isConfirmed = v.status === 'Confirmed';
+      const isInConsult = v.status === 'InConsultation';
+      const isCompleted = v.status === 'Completed';
+
+      let statusBadge = `<span class="badge badge-wait">${v.status}</span>`;
+      if (isCheckedIn || isInConsult) statusBadge = `<span class="badge badge-ok"><span class="dot dot-pulse"></span> ${v.status}</span>`;
+      if (isConfirmed) statusBadge = `<span class="badge badge-ok">Confirmed Slot</span>`;
+
+      // Dynamic Action Buttons
+      let actionBtns = '';
+      if (isRequested || isConfirmed) {
+        actionBtns = `
+          <button type="button" class="btn btn-primary btn-lg" onclick="doCheckIn('${v.id}')">
+            📍 Check In Now (Arrived at Hospital) &rarr;
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openCaregiverModal('${v.id}')">
+            📲 Share Live Tracker with Family
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="doCancel('${v.id}')">Cancel Appointment</button>
+        `;
+      } else if (isCheckedIn) {
+        actionBtns = `
+          <a class="btn btn-primary" href="queue.html">Track Live Queue Board &rarr;</a>
+          <button type="button" class="btn btn-secondary" onclick="openStepOutModal('${v.id}')">
+            ⏳ Campus Step-Out (Safe Window)
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openCaregiverModal('${v.id}')">
+            📲 Share Live Tracker with Family
+          </button>
+        `;
+      } else if (isInConsult) {
+        actionBtns = `
+          <div class="badge badge-ok" style="font-size:14px;padding:8px 16px">
+            🩺 Currently inside Doctor's Cabin
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="openCaregiverModal('${v.id}')">
+            📲 Share Live Tracker with Family
+          </button>
+        `;
+      } else {
+        actionBtns = `
+          <a class="btn btn-primary" href="index.html#hospitals">Book Another Consultation &rarr;</a>
+        `;
+      }
+
+      document.getElementById("visitContentArea").innerHTML = `
+        <section class="visit-hero">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+              <span class="kicker">Visit ID: ${v.id}</span>
+              ${statusBadge}
+            </div>
+
+            <div class="token" style="font-size:4rem;margin-top:6px">
+              ${v.queue_token || '--'}
+            </div>
+            <h2 style="font-size:1.6rem;margin-top:4px">${v.doctor_name || 'Assigned Clinician'}</h2>
+            <p style="color:var(--ink-700);font-weight:600;font-size:13.5px">
+              ${v.department_name || 'Outpatient Department'} · Room ${v.doctor_room || 'OPD Desk'}
+            </p>
+
+            <div style="margin-top:8px">
+              <span class="badge badge-wait">${v.doctor_status || 'Doctor Available'}</span>
+              <span class="badge badge-ok" style="margin-left:6px">${v.slot_date} at ${v.slot_time}</span>
+              ${v.abdm_abha_address ? `<span class="badge badge-primary" style="margin-left:6px">✓ ABHA Linked</span>` : ''}
+            </div>
+
+            <div class="stat-row">
+              <div class="stat">
+                <strong>${isCheckedIn ? (v.people_ahead || 0) : '--'}</strong>
+                <small>${isCheckedIn ? 'Patients ahead' : 'Check in to see queue position'}</small>
+              </div>
+              <div class="stat">
+                <strong>${isCheckedIn ? (v.estimated_wait_min || 15) + ' min' : '15–25 min'}</strong>
+                <small>Estimated wait range</small>
+              </div>
+              <div class="stat">
+                <strong>${v.hospital_name}</strong>
+                <small>Floor OPD · ${v.hospital_address}</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;background:#ffffff;border:1px solid var(--cream-border);padding:22px">
+            <span class="kicker kicker-green">Consultation Controls</span>
+            <h3 style="margin-top:8px;font-size:1.15rem">${v.consultation_type || 'In-Person OPD Visit'}</h3>
+            <p class="muted" style="margin-top:6px;font-size:13px;line-height:1.5">
+              ${isCheckedIn 
+                ? 'You are active in the live queue. When you need to leave the waiting room, tap Campus Step-Out to preserve your spot.' 
+                : 'Arrive on your scheduled date and tap Check In to receive your queue token, or plan departure below.'}
+            </p>
+
+            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+              ${actionBtns}
+            </div>
+          </div>
+        </section>
+
+        <!-- Journey Stages Timeline -->
+        <section style="margin-top:24px">
+          <h2 style="font-size:1.25rem;margin-bottom:12px">Visit Progression</h2>
+          <div class="timeline">
+            <div class="tl ${isCheckedIn || isInConsult || isCompleted ? 'done' : 'now'}">
+              1. Booked<br><small style="font-weight:500;font-size:11px;color:var(--muted)">${v.slot_date}</small>
+            </div>
+            <div class="tl ${isCheckedIn || isInConsult || isCompleted ? 'done' : ''}">
+              2. Checked In<br><small style="font-weight:500;font-size:11px;color:var(--muted)">${v.queue_token || 'At Arrival'}</small>
+            </div>
+            <div class="tl ${isCheckedIn ? 'now' : isInConsult || isCompleted ? 'done' : ''}">
+              3. Waiting in Line<br><small style="font-weight:600;font-size:11px;color:var(--lavender-800)">${isCheckedIn ? v.people_ahead + ' ahead' : 'Standby'}</small>
+            </div>
+            <div class="tl ${isInConsult ? 'now' : isCompleted ? 'done' : ''}">
+              4. In Consultation<br><small style="font-weight:500;font-size:11px;color:var(--muted)">Room ${v.doctor_room || 'OPD'}</small>
+            </div>
+            <div class="tl ${isCompleted ? 'done' : ''}">
+              5. Completed<br><small style="font-weight:500;font-size:11px;color:var(--muted)">Discharge</small>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------
+    // FEATURE 1: Load Departure Planner
+    // -------------------------------------------------------------
+    async function loadDeparturePlanner(v) {
+      const container = document.getElementById("departurePlannerArea");
+      if (!v || v.status === 'Completed' || v.status === 'Cancelled') {
+        container.innerHTML = "";
+        return;
+      }
+
+      try {
+        const res = await API.getDeparturePlan(v.id);
+        const plan = res.departure_plan;
+
+        let badgeClass = "badge-ok";
+        let statusText = "SCHEDULED";
+        if (plan.departure_status === 'LEAVE_NOW') {
+          badgeClass = "badge-wait";
+          statusText = "🚨 LEAVE NOW (Time to Head Out)";
+        } else if (plan.departure_status === 'LEAVING_SOON') {
+          badgeClass = "badge-wait";
+          statusText = "⏳ LEAVING SOON";
+        }
+
+        container.innerHTML = `
+          <div class="card" style="padding:22px;background:#ffffff;border:1.5px solid var(--lavender-200);box-shadow:var(--shadow-xs);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <span class="kicker kicker-green">Feature 1 · Visit Departure Planner</span>
+                <h3 style="margin:4px 0 0;font-size:1.25rem;">Recommended Departure Time</h3>
+              </div>
+              <span class="badge ${badgeClass}" style="font-size:13px;padding:6px 14px;">${statusText}</span>
+            </div>
+
+            <div style="display:flex;align-items:flex-end;gap:16px;margin:14px 0;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:2.8rem;font-weight:900;color:var(--lavender-900);line-height:1;">
+                  ${plan.recommended_departure_time}
+                </div>
+                <div style="font-size:13px;color:var(--muted);margin-top:4px;">
+                  Leave by this time to arrive at <strong>${plan.required_arrival_time}</strong> for pre-consultation vitals.
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="openDepartureModal()" style="margin-left:auto;font-size:12.5px;padding:6px 14px;">
+                ⏱️ Customize Travel Estimate
+              </button>
+            </div>
+
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-top:10px;">
+              <strong style="font-size:12px;color:var(--ink-800);text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:6px;">
+                Assumptions Behind Your Departure Plan:
+              </strong>
+              <ul style="margin:0;padding-left:18px;font-size:12.5px;color:#475569;line-height:1.6;">
+                ${plan.assumptions.map(a => `<li>${a}</li>`).join('')}
+              </ul>
+            </div>
+
+            <p class="muted" style="font-size:11.5px;margin-top:10px;line-height:1.4;">
+              * Note: The intake buffer accommodates hospital check-in queues and nurse vitals recording. Clinical triage and priority decisions remain strictly with hospital staff.
+            </p>
+          </div>
+        `;
+      } catch (err) {
+        console.warn('Could not load departure plan:', err);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // FEATURE 2: Load Caregiver Sharing Panel
+    // -------------------------------------------------------------
+    async function loadCaregiverSharing(v) {
+      const container = document.getElementById("caregiverSharingArea");
+      if (!v) {
+        container.innerHTML = "";
+        return;
+      }
+
+      try {
+        const res = await API.getCaregiverShares(v.id);
+        const shares = res.shares || [];
+
+        container.innerHTML = `
+          <div class="card" style="padding:22px;background:#ffffff;border:1.5px solid var(--cream-border);box-shadow:var(--shadow-xs);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <span class="kicker kicker-green">Feature 2 · Caregiver Companion</span>
+                <h3 style="margin:4px 0 0;font-size:1.25rem;">Family &amp; Caregiver Live Status Access</h3>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="openCaregiverModal('${v.id}')" style="font-size:12.5px;padding:6px 14px;">
+                🔗 Create New Caregiver Link
+              </button>
+            </div>
+            <p class="slate" style="font-size:13px;margin:8px 0 14px;line-height:1.5;">
+              Allow family members to track your queue status remotely or from the hospital parking lot without sharing your account password.
+            </p>
+
+            ${shares.length === 0 ? `
+              <div style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:14px;text-align:center;font-size:13px;color:var(--muted);">
+                No active caregiver links. Tap "Create New Caregiver Link" to share your live token.
+              </div>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${shares.map(s => {
+                  const isExpired = Date.now() > s.expires_at;
+                  const isRevoked = s.revoked === 1;
+                  const companionUrl = `${window.location.origin}/companion.html?token=${s.access_token}`;
+
+                  return `
+                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                      <div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <strong>${s.caregiver_name || 'Caregiver'}</strong>
+                          ${isRevoked 
+                            ? '<span class="badge" style="background:#fee2e2;color:#991b1b">Revoked</span>' 
+                            : isExpired 
+                              ? '<span class="badge" style="background:#f1f5f9;color:#64748b">Expired</span>' 
+                              : '<span class="badge badge-ok">Active Link</span>'}
+                          ${s.whatsapp_opt_in ? '<span style="font-size:11px;background:#dcfce7;color:#166534;padding:2px 6px;border-radius:4px;">WhatsApp On</span>' : ''}
+                        </div>
+                        <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+                          Phone: ${s.caregiver_phone || 'Unspecified'} · Expires: ${new Date(s.expires_at).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' })}
+                        </div>
+                      </div>
+
+                      <div style="display:flex;gap:8px;align-items:center;">
+                        ${!isRevoked && !isExpired ? `
+                          <button type="button" class="btn btn-secondary" onclick="copyToClipboard('${companionUrl}')" style="font-size:11.5px;padding:5px 10px;">
+                            📋 Copy Link
+                          </button>
+                          <a class="btn btn-secondary" href="https://wa.me/${(s.caregiver_phone||'').replace(/[^0-9]/g,'')}?text=${encodeURIComponent(`WaitEase Live Tracker for ${v.patient_name}: ${companionUrl}`)}" target="_blank" rel="noopener" style="font-size:11.5px;padding:5px 10px;">
+                            📲 WhatsApp
+                          </a>
+                          <button type="button" class="btn btn-ghost" onclick="revokeCaregiverLink('${v.id}', '${s.id}')" style="font-size:11.5px;padding:5px 10px;color:#dc2626;">
+                            Revoke
+                          </button>
+                        ` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      } catch (e) {
+        console.warn('Could not load caregiver shares:', e);
+      }
+    }
+
     function renderOtherVisits(visits, activeId) {
       const container = document.getElementById("allVisitsList");
       container.innerHTML = visits.map(v => {
@@ -316,6 +951,200 @@
       }).join('');
     }
 
+    // Modal helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "flex";
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    }
+
+    // Departure Plan actions
+    function openDepartureModal() {
+      if (currentActiveVisit && currentActiveVisit.patient_travel_time_min) {
+        document.getElementById("inputCustomTravelMin").value = currentActiveVisit.patient_travel_time_min;
+      }
+      openModal("departureModal");
+    }
+
+    async function detectGpsForDeparture() {
+      const status = document.getElementById("departureGpsStatus");
+      status.textContent = "Detecting current coordinates...";
+      if (!navigator.geolocation) {
+        status.textContent = "Geolocation not supported by browser.";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        async function (pos) {
+          status.textContent = `Location active: (${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)})`;
+          try {
+            const res = await API.saveDeparturePlan(currentActiveVisit.id, {
+              departure_lat: pos.coords.latitude,
+              departure_lng: pos.coords.longitude
+            });
+            closeModal("departureModal");
+            loadVisits();
+          } catch (e) {
+            status.textContent = "Calculation error: " + e.message;
+          }
+        },
+        function (err) {
+          status.textContent = "Location permission denied: " + err.message;
+        }
+      );
+    }
+
+    async function submitDeparturePlan(e) {
+      e.preventDefault();
+      const customMin = parseInt(document.getElementById("inputCustomTravelMin").value, 10);
+      try {
+        await API.saveDeparturePlan(currentActiveVisit.id, {
+          custom_travel_min: customMin
+        });
+        closeModal("departureModal");
+        loadVisits();
+      } catch (err) {
+        alert("Failed to save departure plan: " + err.message);
+      }
+    }
+
+    // Caregiver actions
+    function openCaregiverModal(vId) {
+      if (currentActiveVisit) {
+        document.getElementById("previewHospitalName").textContent = currentActiveVisit.hospital_name;
+        document.getElementById("previewDocName").textContent = `${currentActiveVisit.doctor_name || 'Assigned Clinician'} · Room ${currentActiveVisit.doctor_room || '101'}`;
+        document.getElementById("previewTokenBadge").textContent = currentActiveVisit.queue_token ? `Token ${currentActiveVisit.queue_token}` : 'Awaiting Check-in';
+      }
+      openModal("caregiverModal");
+    }
+
+    async function submitCaregiverShare(e) {
+      e.preventDefault();
+      const caregiverName = document.getElementById("inputCaregiverName").value.trim();
+      const caregiverPhone = document.getElementById("inputCaregiverPhone").value.trim();
+      const durationHours = parseInt(document.getElementById("selectShareDuration").value, 10);
+      const whatsappOptIn = document.getElementById("chkWhatsAppOptIn").checked;
+
+      try {
+        const res = await API.createCaregiverShare(currentActiveVisit.id, {
+          caregiver_name: caregiverName,
+          caregiver_phone: caregiverPhone,
+          duration_hours: durationHours,
+          whatsapp_opt_in: whatsappOptIn
+        });
+
+        alert("Companion link generated! Link copied to clipboard.");
+        const fullUrl = `${window.location.origin}/${res.companion_url}`;
+        copyToClipboard(fullUrl);
+        closeModal("caregiverModal");
+        loadVisits();
+      } catch (err) {
+        alert("Failed to create caregiver link: " + err.message);
+      }
+    }
+
+    async function revokeCaregiverLink(vId, shareId) {
+      if (confirm("Are you sure you want to revoke this caregiver's access immediately?")) {
+        try {
+          await API.revokeCaregiverShare(vId, shareId);
+          loadVisits();
+        } catch (err) {
+          alert("Revocation failed: " + err.message);
+        }
+      }
+    }
+
+    // Dynamic Step Out actions
+    async function openStepOutModal(vId) {
+      try {
+        const res = await API.getSafeWindow(vId);
+        document.getElementById("stepOutDoctorVelocity").textContent = `~${res.avg_pace_min} min / patient (${res.people_ahead} ahead)`;
+        document.getElementById("stepOutSafeWindowDisplay").textContent = `~${res.safe_window_min} min`;
+        openModal("stepOutModal");
+      } catch (err) {
+        // Fallback to basic prompt
+        doStepOut(vId);
+      }
+    }
+
+    async function submitDynamicStepOut(e) {
+      e.preventDefault();
+      const selected = document.querySelector('input[name="campusZone"]:checked');
+      const zoneId = selected ? selected.value : 'cafeteria';
+      const walkMin = selected ? parseInt(selected.getAttribute('data-walk'), 10) : 5;
+
+      try {
+        const res = await API.dynamicStepOut(currentActiveVisit.id, {
+          campus_zone_id: zoneId,
+          walk_min: walkMin
+        });
+        closeModal("stepOutModal");
+        alert(`Step-out hold confirmed! Return by ${res.return_by} to preserve your place.`);
+        loadVisits();
+      } catch (err) {
+        alert("Step-out error: " + err.message);
+      }
+    }
+
+    // ABDM Scan & Queue actions
+    function openAbdmModal(hospitalId) {
+      openModal("abdmModal");
+      const notice = document.getElementById("abdmResultNotice");
+      notice.style.display = "none";
+    }
+
+    async function submitAbdmScan(e) {
+      e.preventDefault();
+      const abhaAddress = document.getElementById("inputAbhaAddress").value.trim();
+      const abhaNumber = document.getElementById("inputAbhaNumber").value.trim();
+      const patientName = document.getElementById("inputAbhaName").value.trim();
+      const gender = document.getElementById("inputAbhaGender").value;
+      const yob = parseInt(document.getElementById("inputAbhaYob").value, 10);
+      const hospitalId = currentActiveVisit ? currentActiveVisit.hospital_id : 'zydus-ahmedabad';
+      const mobile = "9825" + Math.floor(100000 + Math.random() * 900000);
+
+      const notice = document.getElementById("abdmResultNotice");
+
+      try {
+        const res = await API.scanAndQueueAbdm({
+          hospital_id: hospitalId,
+          abha_address: abhaAddress,
+          abha_number: abhaNumber,
+          patient_name: patientName,
+          gender: gender,
+          year_of_birth: yob,
+          mobile: mobile
+        });
+
+        notice.style.display = "block";
+        notice.style.background = "#dcfce7";
+        notice.style.border = "1px solid #86efac";
+        notice.style.color = "#166534";
+        notice.innerHTML = `✓ <strong>ABDM Token Allocated: ${res.queue_token}</strong><br><small>${res.message}</small>`;
+
+        setTimeout(() => {
+          closeModal("abdmModal");
+          loadVisits();
+        }, 1500);
+      } catch (err) {
+        notice.style.display = "block";
+        notice.style.background = "#fee2e2";
+        notice.style.border = "1px solid #fecaca";
+        notice.style.color = "#991b1b";
+        notice.textContent = "ABDM Scan Error: " + err.message;
+      }
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Link copied to clipboard: " + text);
+      }).catch(() => {
+        prompt("Copy this companion link:", text);
+      });
+    }
+
     window.doCheckIn = async function(id) {
       try {
         const res = await API.checkIn(id);
@@ -323,19 +1152,6 @@
         loadVisits();
       } catch (err) {
         alert("Check-in error: " + err.message);
-      }
-    };
-
-    window.doStepOut = async function(id) {
-      const minStr = prompt("How many minutes will you step out? (Max 20 mins):", "20");
-      if (!minStr) return;
-      const mins = parseInt(minStr, 10) || 20;
-      try {
-        const res = await API.stepOut(id, mins);
-        alert(`Step-out hold activated! Please return by ${res.step_out_return_by} to preserve your place.`);
-        loadVisits();
-      } catch (err) {
-        alert("Step-out error: " + err.message);
       }
     };
 
