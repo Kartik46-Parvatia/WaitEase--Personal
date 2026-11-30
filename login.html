@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In — WaitEase Hospital Discovery</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <section class="hero-auth page">
+    <!-- Left Hero Column -->
+    <div class="hero-copy">
+      <a class="brand" href="index.html" style="color:var(--ink-900);margin:0">
+        <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+        <div>
+          <strong>WaitEase</strong>
+          <small style="color:var(--lavender-600);font-weight:700">Hospital Discovery &amp; Care</small>
+        </div>
+      </a>
+
+      <div style="margin-top:64px">
+        <span class="city-badge-pill" style="margin-bottom:12px">📍 All-India Verified Directory</span>
+        <span class="kicker kicker-green">Welcome Back</span>
+        <h1 style="margin-top:16px">Enter a healthcare journey built on transparency.</h1>
+        <p class="slate" style="margin-top:16px;max-width:480px;font-size:1.1rem;line-height:1.6">
+          Find accredited hospitals across India, request consultations without uncertainty, track live queues, and step out safely.
+        </p>
+
+        <!-- Quick Demo Switcher Cards -->
+        <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
+          <button type="button" class="card" id="demoPatientBtn" style="padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-xs);cursor:pointer;border:1px solid var(--cream-border);background:#fff;text-align:left">
+            <span style="font-size:24px">🏥</span>
+            <div>
+              <strong style="font-size:13.5px;color:var(--ink-900)">Demo Patient</strong>
+              <p class="muted" style="font-size:12px;margin:0">rahul.sharma@example.com</p>
+            </div>
+          </button>
+          <button type="button" class="card" id="demoStaffBtn" style="padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-xs);cursor:pointer;border:1px solid var(--cream-border);background:#fff;text-align:left">
+            <span style="font-size:24px">📋</span>
+            <div>
+              <strong style="font-size:13.5px;color:var(--ink-900)">Demo Staff (Zydus)</strong>
+              <p class="muted" style="font-size:12px;margin:0">staff.zydus@waitease.org</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Login Card -->
+    <div style="display:flex;align-items:center;justify-content:center">
+      <form class="auth-panel" id="loginForm">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="kicker">Secure Authentication</span>
+          <span class="badge badge-ok"><span class="dot dot-pulse"></span> Server Active</span>
+        </div>
+        <h2 style="margin-top:10px">Sign In to WaitEase</h2>
+        <p class="muted" style="font-size:14px;margin-top:4px">Access your consultation requests, live queue tokens, and hospital visits.</p>
+
+        <!-- Error Banner -->
+        <div id="loginError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 14px;border-radius:8px;font-size:13.5px;margin-top:14px"></div>
+
+        <!-- Role Tabs -->
+        <div class="tabs" style="margin-top:20px">
+          <a class="on" href="#" id="tabPatient">Patient Portal</a>
+          <a href="#" id="tabStaff">Hospital Staff</a>
+        </div>
+
+        <!-- Form Fields -->
+        <div id="inputFields" style="margin-top:14px">
+          <label class="field">
+            <span id="contactLabel">Mobile Number or Email Address</span>
+            <input type="text" id="patientContact" value="rahul.sharma@example.com" placeholder="+91 98765 43210 or name@email.com" required>
+          </label>
+          <label class="field" style="margin-top:12px">
+            <span>Password</span>
+            <input type="password" id="patientPassword" value="patient123" placeholder="Enter your password" required>
+          </label>
+        </div>
+
+        <div class="row" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+          <label style="cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px">
+            <input type="checkbox" id="rememberMe" checked> Remember me
+          </label>
+          <button type="button" id="forgotPasswordBtn" style="background:none;border:none;color:var(--lavender-600);font-weight:700;cursor:pointer;font-size:13px">Forgot password?</button>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" style="margin-top:24px" type="submit" id="submitBtn">
+          Sign In &amp; Continue &rarr;
+        </button>
+
+        <p class="center muted" style="margin-top:20px;font-size:14px">
+          New patient? <a href="signup.html" id="signupLink" style="color:var(--lavender-600);font-weight:800">Create an account / Register here</a>
+        </p>
+        <p class="center muted" style="margin-top:8px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          Encrypted with Scrypt &amp; Secure Session Cookies
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Complete Site Footer -->
+  <footer class="site-foot" style="background:#ffffff;border-top:1px solid var(--cream-border);padding:24px 48px;margin-top:auto">
+    <div style="max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+        <div>
+          <strong style="color:var(--ink-900);font-size:14.5px">WaitEase Hospital Discovery &amp; Care Platform</strong>
+          <p class="muted" style="font-size:12px;margin-top:2px">All 36 States &amp; UTs of India · Verified Hospital Network</p>
+        </div>
+        <div style="display:flex;gap:16px;font-size:13px">
+          <a href="index.html" style="color:var(--ink-700)">Home</a>
+          <a href="signup.html" style="color:var(--ink-700)">Patient Registration</a>
+          <a href="staff.html" style="color:var(--lavender-700);font-weight:700">Staff Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const returnTo = urlParams.get("returnTo");
+
+      const signupLink = document.getElementById("signupLink");
+      if (signupLink && returnTo) {
+        signupLink.href = "signup.html?returnTo=" + encodeURIComponent(returnTo);
+      }
+
+      const form = document.getElementById("loginForm");
+      const contactInput = document.getElementById("patientContact");
+      const passInput = document.getElementById("patientPassword");
+      const errorDiv = document.getElementById("loginError");
+      const submitBtn = document.getElementById("submitBtn");
+
+      const tabPatient = document.getElementById("tabPatient");
+      const tabStaff = document.getElementById("tabStaff");
+      let activeRole = 'patient';
+
+      // Demo quick-fills
+      document.getElementById("demoPatientBtn").addEventListener("click", () => {
+        contactInput.value = "rahul.sharma@example.com";
+        passInput.value = "patient123";
+        activeRole = 'patient';
+        tabPatient.classList.add("on");
+        tabStaff.classList.remove("on");
+        errorDiv.style.display = "none";
+      });
+
+      document.getElementById("demoStaffBtn").addEventListener("click", () => {
+        contactInput.value = "staff.zydus@waitease.org";
+        passInput.value = "staff123";
+        activeRole = 'staff';
+        tabStaff.classList.add("on");
+        tabPatient.classList.remove("on");
+        errorDiv.style.display = "none";
+      });
+
+      tabPatient.addEventListener("click", (e) => {
+        e.preventDefault();
+        activeRole = 'patient';
+        tabPatient.classList.add("on");
+        tabStaff.classList.remove("on");
+      });
+
+      tabStaff.addEventListener("click", (e) => {
+        e.preventDefault();
+        activeRole = 'staff';
+        tabStaff.classList.add("on");
+        tabPatient.classList.remove("on");
+      });
+
+      // Forgot Password Handler
+      document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
+        const contact = contactInput.value.trim();
+        if (!contact) {
+          alert("Please enter your email or mobile phone first.");
+          return;
+        }
+        try {
+          const res = await API.forgotPassword(contact);
+          alert(res.message || "Password recovery instructions sent.");
+          if (res.reset_token) {
+            const newPass = prompt("Enter a new password (demo reset):");
+            if (newPass) {
+              await API.resetPassword(res.reset_token, newPass);
+              alert("Password successfully reset! You can now sign in.");
+              passInput.value = newPass;
+            }
+          }
+        } catch (err) {
+          alert("Error: " + err.message);
+        }
+      });
+
+      if (form) {
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          errorDiv.style.display = "none";
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Signing In...";
+
+          try {
+            const contact = contactInput.value.trim();
+            const password = passInput.value;
+            const res = await API.login(contact, password);
+
+            if (res.user.role === 'staff') {
+              window.location.href = "staff.html";
+            } else if (res.user.role === 'admin') {
+              window.location.href = "staff-analytics.html";
+            } else if (returnTo) {
+              window.location.href = returnTo;
+            } else {
+              window.location.href = "index.html";
+            }
+          } catch (err) {
+            errorDiv.textContent = err.message || "Invalid contact or password.";
+            errorDiv.style.display = "block";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Sign In & Continue →";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

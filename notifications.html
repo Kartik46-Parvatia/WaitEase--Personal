@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications &amp; Alerts — WaitEase</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+        <div>
+          <strong>WaitEase</strong>
+          <small>Patient Portal</small>
+        </div>
+      </a>
+
+      <div class="nav-category">Main Navigation</div>
+      <a class="nav-link" href="index.html#hospitals"><span class="nav-icon">🏥</span> Find Hospitals</a>
+      <a class="nav-link" href="my-visit.html"><span class="nav-icon">🏠</span> My Visit</a>
+      <a class="nav-link active" href="notifications.html"><span class="nav-icon">🔔</span> Notifications <span class="badge-nav" id="sidebarBadge">0</span></a>
+      <a class="nav-link" href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+
+      <div class="nav-category">Visit Services</div>
+      <a class="nav-link" href="queue.html"><span class="nav-icon">⏳</span> Live Queue</a>
+      <a class="nav-link" href="help.html"><span class="nav-icon">💬</span> Helpdesk</a>
+      <a class="nav-link" href="beds.html"><span class="nav-icon">🛏️</span> Bed Availability</a>
+      <a class="nav-link nav-sos" href="sos.html"><span class="nav-icon">🚨</span> SOS / Emergency</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main page">
+      <!-- App Header -->
+      <header class="app-head">
+        <div>
+          <span class="kicker kicker-green">Real-Time Patient Alerts</span>
+          <h1 style="margin-top:8px">In-App Notifications &amp; Queue Alerts</h1>
+          <p class="slate">Stay informed wherever you are in the hospital. Receive honest range adjustments, turn alerts, and doctor status changes.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="button" class="btn btn-secondary" id="markAllReadBtn">Mark All as Read</button>
+        </div>
+      </header>
+
+      <!-- Notification List Container -->
+      <div style="max-width:960px;display:flex;flex-direction:column;gap:14px;margin-top:20px" id="notificationsList">
+        <div style="text-align:center;padding:40px;color:var(--muted)">Loading notifications...</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const user = await API.getMe();
+      if (!user) {
+        window.location.href = "login.html?returnTo=notifications.html";
+        return;
+      }
+
+      const listContainer = document.getElementById("notificationsList");
+      const sidebarBadge = document.getElementById("sidebarBadge");
+      const markAllReadBtn = document.getElementById("markAllReadBtn");
+
+      async function loadNotifications() {
+        try {
+          const res = await API.getNotifications();
+          const notifs = res.notifications || [];
+          const unreadCount = res.unread_count || 0;
+
+          if (sidebarBadge) {
+            sidebarBadge.textContent = unreadCount;
+            sidebarBadge.style.display = unreadCount > 0 ? "inline-block" : "none";
+          }
+
+          if (notifs.length === 0) {
+            listContainer.innerHTML = `
+              <div class="empty-state-card" style="padding:40px 20px;text-align:center">
+                <div class="empty-icon" style="font-size:3rem">🔔</div>
+                <h3 style="margin-top:12px">No Notifications Yet</h3>
+                <p class="slate">You will receive live updates when you book a consultation, check in, or when the doctor has delay updates.</p>
+              </div>
+            `;
+            return;
+          }
+
+          listContainer.innerHTML = notifs.map(n => {
+            const isUnread = n.read === 0;
+            const borderCol = n.type === 'alert' ? '#ef4444' : n.type === 'warning' ? '#f59e0b' : '#10b981';
+            const icon = n.type === 'alert' ? '🚨' : n.type === 'warning' ? '⏳' : '✓';
+
+            return `
+              <article class="card ${isUnread ? 'unread' : ''}" style="border-left:5px solid ${borderCol};padding:18px;display:flex;gap:14px;align-items:flex-start;background:#fff" onclick="markRead(${n.id})">
+                <div style="font-size:22px">${icon}</div>
+                <div style="flex:1">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                    <strong style="font-size:15px;color:var(--ink-900)">${n.title}</strong>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      ${isUnread ? '<span class="badge badge-wait">Unread</span>' : ''}
+                      <small class="muted">${new Date(n.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small>
+                    </div>
+                  </div>
+                  <p style="font-size:14px;color:var(--ink-800);margin-top:4px;line-height:1.5">${n.message}</p>
+                </div>
+              </article>
+            `;
+          }).join('');
+        } catch (err) {
+          listContainer.innerHTML = `<p class="slate">Error loading alerts: ${err.message}</p>`;
+        }
+      }
+
+      window.markRead = async function(id) {
+        try {
+          await API.markNotificationRead(id);
+          loadNotifications();
+        } catch (e) {}
+      };
+
+      markAllReadBtn.addEventListener("click", async () => {
+        try {
+          await API.markAllNotificationsRead();
+          loadNotifications();
+        } catch (e) {}
+      });
+
+      loadNotifications();
+    });
+  </script>
+</body>
+</html>

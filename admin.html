@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platform Admin — WaitEase Hospital Directory</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="staff-shell">
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+        <div>
+          <strong>WaitEase</strong>
+          <small style="color:var(--coral-500)">Platform Admin</small>
+        </div>
+      </a>
+
+      <div class="nav-category">Administration</div>
+      <a class="nav-link active" href="admin.html"><span class="nav-icon">🏢</span> Hospital Network</a>
+      <a class="nav-link" href="staff-analytics.html"><span class="nav-icon">📈</span> System Analytics</a>
+      <a class="nav-link" href="staff.html"><span class="nav-icon">📋</span> Staff Reception</a>
+
+      <div class="nav-category">Public Portal</div>
+      <a class="nav-link" href="index.html#hospitals"><span class="nav-icon">🏥</span> Find Hospitals</a>
+      <a class="nav-link" href="my-visit.html"><span class="nav-icon">🏠</span> My Visit</a>
+      <a class="nav-link" href="#" id="adminSignOutBtn" style="margin-top:auto"><span class="nav-icon">🚪</span> Sign Out</a>
+    </aside>
+
+    <main class="main page">
+      <header class="app-head">
+        <div>
+          <span class="kicker kicker-green">System Management</span>
+          <h1 style="margin-top:8px">All-India Hospital Directory Admin</h1>
+          <p class="slate">Manage verified hospital listings, toggle WaitEase onboarding, and inspect national coverage across all 36 States &amp; UTs.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="button" class="btn btn-secondary" id="triggerImportBtn">🔄 Re-import &amp; Deduplicate</button>
+        </div>
+      </header>
+
+      <!-- Stats Overview -->
+      <section class="grid grid-4" style="margin-bottom:24px" id="statsRow">
+        <div class="card" style="padding:18px">
+          <span class="kicker kicker-green">Total Verified Hospitals</span>
+          <p class="kpi" style="font-size:2.2rem;margin-top:6px;color:var(--ink-800)" id="statHospitals">--</p>
+          <small class="muted">Across all States &amp; UTs</small>
+        </div>
+        <div class="card" style="padding:18px">
+          <span class="kicker">WaitEase Onboarded</span>
+          <p class="kpi" style="font-size:2.2rem;margin-top:6px;color:var(--lavender-800)" id="statOnboarded">--</p>
+          <small class="muted">Active online OPD &amp; live queue</small>
+        </div>
+        <div class="card" style="padding:18px">
+          <span class="kicker">Directory Listings</span>
+          <p class="kpi" style="font-size:2.2rem;margin-top:6px;color:var(--ink-700)" id="statDirectory">--</p>
+          <small class="muted">Verified phone &amp; directions</small>
+        </div>
+        <div class="card" style="padding:18px">
+          <span class="kicker" style="background:#f0fdf4;color:#166534">Registered Users</span>
+          <p class="kpi" style="font-size:2.2rem;margin-top:6px;color:#16a34a" id="statUsers">--</p>
+          <small class="muted">Patients, Staff, and Admins</small>
+        </div>
+      </section>
+
+      <!-- Coverage Summary Bar -->
+      <section class="card" style="margin-bottom:24px;background:var(--cream-soft)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div>
+            <strong style="color:var(--ink-900);font-size:1.05rem">National Coverage Report</strong>
+            <p class="muted" style="font-size:13px;margin:2px 0 0" id="coverageSummaryText">
+              Coverage verified for 36 States &amp; Union Territories of India.
+            </p>
+          </div>
+          <span class="badge badge-ok">100% States &amp; UTs Present</span>
+        </div>
+      </section>
+
+      <!-- Hospitals Table -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+          <div>
+            <h2>Verified Facilities Directory</h2>
+            <p class="muted" style="font-size:13px">Toggle hospital onboarding to enable or disable in-app consultation requests</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <input type="text" id="adminSearchInput" placeholder="Filter by hospital or city..." style="padding:8px 14px;border:1px solid var(--cream-border);border-radius:var(--radius-md);font-size:13px">
+          </div>
+        </div>
+
+        <table class="table" style="margin-top:12px">
+          <thead>
+            <tr>
+              <th>Hospital Name</th>
+              <th>State &amp; City</th>
+              <th>Type</th>
+              <th>Emergency Helpline</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="hospitalsTableBody">
+            <tr><td colspan="6" style="text-align:center;padding:24px">Loading directory records...</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const user = await API.getMe();
+      if (!user || user.role !== 'admin') {
+        alert("Admin authentication required. Redirecting to login.");
+        window.location.href = "login.html?returnTo=admin.html";
+        return;
+      }
+
+      document.getElementById("adminSignOutBtn").addEventListener("click", () => API.logout());
+
+      async function loadAdminData() {
+        try {
+          const statsRes = await API.getAdminStats();
+          if (statsRes && statsRes.stats) {
+            document.getElementById("statHospitals").textContent = statsRes.stats.total_hospitals;
+            document.getElementById("statOnboarded").textContent = statsRes.stats.onboarded_hospitals;
+            document.getElementById("statDirectory").textContent = statsRes.stats.directory_only_hospitals;
+            document.getElementById("statUsers").textContent = statsRes.stats.total_users;
+          }
+
+          const hospRes = await API.getHospitals();
+          renderHospitalTable(hospRes.hospitals || []);
+        } catch (err) {
+          console.error("Error loading admin data:", err);
+        }
+      }
+
+      function renderHospitalTable(hospitals) {
+        const tbody = document.getElementById("hospitalsTableBody");
+        const query = (document.getElementById("adminSearchInput").value || "").toLowerCase();
+
+        const filtered = hospitals.filter(h => 
+          h.name.toLowerCase().includes(query) ||
+          h.city.toLowerCase().includes(query) ||
+          h.state.toLowerCase().includes(query)
+        );
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px">No hospitals found matching filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(h => {
+          const isOnboarded = h.is_onboarded === 1;
+          return `
+            <tr>
+              <td>
+                <strong>${h.name}</strong><br>
+                <small class="muted">${h.address}</small>
+              </td>
+              <td>${h.city}, ${h.state}</td>
+              <td><span class="badge badge-wait">${h.hospital_type}</span></td>
+              <td><span style="color:var(--coral-500);font-weight:700">${h.emergency_phone || 'N/A'}</span></td>
+              <td>
+                ${isOnboarded 
+                  ? '<span class="badge badge-ok"><span class="dot dot-pulse"></span> WaitEase Onboarded</span>' 
+                  : '<span class="badge badge-primary">Directory Only</span>'}
+              </td>
+              <td>
+                <button type="button" class="btn ${isOnboarded ? 'btn-ghost' : 'btn-primary'}" 
+                  style="padding:6px 12px;font-size:12px"
+                  onclick="toggleHospitalOnboarding('${h.id}', ${isOnboarded ? 0 : 1})">
+                  ${isOnboarded ? 'Revoke Onboarding' : 'Onboard Facility'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.toggleHospitalOnboarding = async function(id, targetState) {
+        try {
+          await API.toggleOnboarding(id, targetState);
+          loadAdminData();
+        } catch (err) {
+          alert("Failed to update hospital status: " + err.message);
+        }
+      };
+
+      document.getElementById("adminSearchInput").addEventListener("input", async () => {
+        const hospRes = await API.getHospitals();
+        renderHospitalTable(hospRes.hospitals || []);
+      });
+
+      document.getElementById("triggerImportBtn").addEventListener("click", async () => {
+        if (confirm("Run repeatable hospital deduplication and import?")) {
+          try {
+            const res = await API.triggerImport();
+            alert(`Import completed! ${res.result.inserted} inserted, ${res.result.updated} updated.`);
+            loadAdminData();
+          } catch (err) {
+            alert("Import error: " + err.message);
+          }
+        }
+      });
+
+      loadAdminData();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "waitease",
+  "version": "2.0.0",
+  "description": "WaitEase — Full-Stack Hospital Discovery, Transparent Consultation & Patient Queue Platform for India",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "seed": "node server/seedUsers.js && node server/importHospitals.js",
+    "import": "node server/importHospitals.js",
+    "test": "node test/verify_e2e.js"
+  },
+  "keywords": [
+    "healthcare",
+    "hospital-discovery",
+    "queue-management",
+    "opd-scheduling",
+    "india"
+  ],
+  "author": "Kartik Parvatia & Team",
+  "license": "ISC",
+  "type": "commonjs"
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Visit &amp; Live Queue — WaitEase</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+        <div>
+          <strong>WaitEase</strong>
+          <small>Patient Portal</small>
+        </div>
+      </a>
+
+      <div class="nav-category">Main Navigation</div>
+      <a class="nav-link" href="index.html#hospitals"><span class="nav-icon">🏥</span> Find Hospitals</a>
+      <a class="nav-link active" href="my-visit.html"><span class="nav-icon">🏠</span> My Visit</a>
+      <a class="nav-link" href="notifications.html"><span class="nav-icon">🔔</span> Notifications <span class="badge-nav" id="sidebarNotifBadge" style="display:none">0</span></a>
+      <a class="nav-link" href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+
+      <div class="nav-category">Visit Services</div>
+      <a class="nav-link" href="queue.html"><span class="nav-icon">⏳</span> Live Queue Board</a>
+      <a class="nav-link" href="help.html"><span class="nav-icon">💬</span> Reception / Helpdesk</a>
+      <a class="nav-link" href="wheelchair.html"><span class="nav-icon">♿</span> Wheelchair Assistance</a>
+      <a class="nav-link" href="beds.html"><span class="nav-icon">🛏️</span> Bed Availability</a>
+      <a class="nav-link nav-sos" href="sos.html"><span class="nav-icon">🚨</span> SOS / Emergency</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main page">
+      <!-- App Header -->
+      <header class="app-head">
+        <div>
+          <span class="kicker kicker-green" id="headerHospitalKicker">Connected Visit Care</span>
+          <h1 style="margin-top:6px">Good day, <span id="headerPatientName">Patient</span></h1>
+          <p class="slate" style="font-size:14px;margin-top:2px">
+            Here is your live consultation status, position in line, and upcoming visit details.
+          </p>
+        </div>
+        <div class="who">
+          <div class="avatar sm" id="userAvatarText">RS</div>
+          <div>
+            <strong id="userDisplayName">User</strong>
+            <span id="userTokenStatus">No active token</span>
+          </div>
+          <button type="button" class="btn btn-ghost" id="logoutBtn" style="padding:4px 10px;font-size:11.5px;margin-left:4px">Sign Out</button>
+        </div>
+      </header>
+
+      <!-- Active Step-Out Hold Notice (If stepped out) -->
+      <div id="activeStepOutNotice" style="display:none;background:var(--lavender-50);border:2px solid var(--lavender-400);border-radius:var(--radius-md);padding:16px 20px;margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="badge badge-wait">⏳ Step-Out Hold Active</span>
+              <strong style="color:var(--ink-900)" id="stepOutReturnTimer">Return by --</strong>
+            </div>
+            <p class="slate" style="font-size:13px;margin:4px 0 0">
+              Your position in line is protected. When you are back at the clinic waiting area, tap Rejoin Queue.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="rejoinQueueBtn" style="padding:8px 18px;font-size:13px">
+            Rejoin Queue Now &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Visit Content Area -->
+      <div id="visitContentArea">
+        <div style="text-align:center;padding:40px;color:var(--muted)">
+          Loading your consultation and queue details...
+        </div>
+      </div>
+
+      <!-- Recent Visits List -->
+      <section style="margin-top:32px" id="otherVisitsSection">
+        <h3 style="margin-bottom:12px">All Requested Consultations</h3>
+        <div id="allVisitsList" style="display:flex;flex-direction:column;gap:12px">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const user = await API.getMe();
+      if (!user) {
+        window.location.href = "login.html?returnTo=my-visit.html";
+        return;
+      }
+
+      document.getElementById("headerPatientName").textContent = user.name.split(' ')[0];
+      document.getElementById("userDisplayName").textContent = user.name;
+      document.getElementById("userAvatarText").textContent = user.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+      document.getElementById("logoutBtn").addEventListener("click", () => API.logout());
+
+      // Fetch unread notifications
+      try {
+        const notifRes = await API.getNotifications();
+        if (notifRes && notifRes.unread_count > 0) {
+          const badge = document.getElementById("sidebarNotifBadge");
+          badge.textContent = notifRes.unread_count;
+          badge.style.display = "inline-block";
+        }
+      } catch (e) {}
+
+      await loadVisits();
+    });
+
+    async function loadVisits() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetVisitId = urlParams.get("id");
+
+      try {
+        const res = await API.getMyConsultations();
+        const visits = res.consultations || [];
+
+        if (visits.length === 0) {
+          renderEmptyState();
+          return;
+        }
+
+        // Active visit: either specified in query or the first non-completed one
+        let activeVisit = targetVisitId ? visits.find(v => v.id === targetVisitId) : null;
+        if (!activeVisit) {
+          activeVisit = visits.find(v => v.status !== 'Completed' && v.status !== 'Cancelled') || visits[0];
+        }
+
+        renderActiveVisit(activeVisit);
+        renderOtherVisits(visits, activeVisit.id);
+      } catch (err) {
+        document.getElementById("visitContentArea").innerHTML = `
+          <div class="empty-state-card">
+            <h3>Unable to load visits</h3>
+            <p class="slate">${err.message || 'Server error'}</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderEmptyState() {
+      document.getElementById("visitContentArea").innerHTML = `
+        <div class="empty-state-card" style="padding:40px 20px;text-align:center">
+          <div class="empty-icon" style="font-size:3rem">🏥</div>
+          <h2 style="margin-top:12px">No Active Consultations</h2>
+          <p class="slate" style="max-width:480px;margin:8px auto 20px">
+            You don't have any pending appointments yet. Find accredited hospitals nearby and request a transparent consultation.
+          </p>
+          <a class="btn btn-primary btn-lg" href="index.html#hospitals">
+            Find Hospitals &amp; Book &rarr;
+          </a>
+        </div>
+      `;
+      document.getElementById("otherVisitsSection").style.display = "none";
+    }
+
+    function renderActiveVisit(v) {
+      document.getElementById("headerHospitalKicker").textContent = `Visit · ${v.hospital_name}`;
+      document.getElementById("userTokenStatus").textContent = v.queue_token ? `Token ${v.queue_token}` : v.status;
+
+      // Handle Step-Out Notice
+      const stepOutBox = document.getElementById("activeStepOutNotice");
+      if (v.stepped_out === 1) {
+        stepOutBox.style.display = "block";
+        document.getElementById("stepOutReturnTimer").textContent = `Return by ${v.step_out_return_by || '20 min'}`;
+        document.getElementById("rejoinQueueBtn").onclick = async () => {
+          await API.rejoinQueue(v.id);
+          loadVisits();
+        };
+      } else {
+        stepOutBox.style.display = "none";
+      }
+
+      const isCheckedIn = v.status === 'CheckedIn';
+      const isRequested = v.status === 'Requested';
+      const isConfirmed = v.status === 'Confirmed';
+      const isInConsult = v.status === 'InConsultation';
+      const isCompleted = v.status === 'Completed';
+
+      let statusBadge = `<span class="badge badge-wait">${v.status}</span>`;
+      if (isCheckedIn || isInConsult) statusBadge = `<span class="badge badge-ok"><span class="dot dot-pulse"></span> ${v.status}</span>`;
+      if (isConfirmed) statusBadge = `<span class="badge badge-ok">Confirmed Slot</span>`;
+
+      // Dynamic Action Buttons
+      let actionBtns = '';
+      if (isRequested || isConfirmed) {
+        actionBtns = `
+          <button type="button" class="btn btn-primary btn-lg" onclick="doCheckIn('${v.id}')">
+            📍 Check In Now (Arrived at Hospital) &rarr;
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="doCancel('${v.id}')">Cancel Appointment</button>
+        `;
+      } else if (isCheckedIn) {
+        actionBtns = `
+          <a class="btn btn-primary" href="queue.html">Track Live Queue Board &rarr;</a>
+          <button type="button" class="btn btn-ghost" onclick="doStepOut('${v.id}')">Step Out Temporarily (20 min)</button>
+        `;
+      } else if (isInConsult) {
+        actionBtns = `
+          <div class="badge badge-ok" style="font-size:14px;padding:8px 16px">
+            🩺 Currently inside Doctor's Cabin
+          </div>
+        `;
+      } else {
+        actionBtns = `
+          <a class="btn btn-primary" href="index.html#hospitals">Book Another Consultation &rarr;</a>
+        `;
+      }
+
+      document.getElementById("visitContentArea").innerHTML = `
+        <section class="visit-hero">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+              <span class="kicker">Visit ID: ${v.id}</span>
+              ${statusBadge}
+            </div>
+
+            <div class="token" style="font-size:4rem;margin-top:6px">
+              ${v.queue_token || '--'}
+            </div>
+            <h2 style="font-size:1.6rem;margin-top:4px">${v.doctor_name || 'Assigned Clinician'}</h2>
+            <p style="color:var(--ink-700);font-weight:600;font-size:13.5px">
+              ${v.department_name || 'Outpatient Department'} · Room ${v.doctor_room || 'OPD Desk'}
+            </p>
+
+            <div style="margin-top:8px">
+              <span class="badge badge-wait">${v.doctor_status || 'Doctor Available'}</span>
+              <span class="badge badge-ok" style="margin-left:6px">${v.slot_date} at ${v.slot_time}</span>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat">
+                <strong>${isCheckedIn ? (v.people_ahead || 0) : '--'}</strong>
+                <small>${isCheckedIn ? 'Patients ahead' : 'Check in to see queue position'}</small>
+              </div>
+              <div class="stat">
+                <strong>${isCheckedIn ? (v.estimated_wait_min || 15) + ' min' : '15–25 min'}</strong>
+                <small>Estimated wait range</small>
+              </div>
+              <div class="stat">
+                <strong>${v.hospital_name}</strong>
+                <small>Floor OPD · ${v.hospital_address}</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;background:#ffffff;border:1px solid var(--cream-border);padding:22px">
+            <span class="kicker kicker-green">Consultation Controls</span>
+            <h3 style="margin-top:8px;font-size:1.15rem">${v.consultation_type || 'In-Person OPD Visit'}</h3>
+            <p class="muted" style="margin-top:6px;font-size:13px;line-height:1.5">
+              ${isCheckedIn 
+                ? 'You are active in the live queue. When you need to leave the waiting room, tap Step Out to preserve your spot.' 
+                : 'Arrive at the hospital on your scheduled date and tap Check In to receive your queue token.'}
+            </p>
+
+            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+              ${actionBtns}
+            </div>
+          </div>
+        </section>
+
+        <!-- Journey Stages Timeline -->
+        <section style="margin-top:24px">
+          <h2 style="font-size:1.25rem;margin-bottom:12px">Visit Progression</h2>
+          <div class="timeline">
+            <div class="tl ${isCheckedIn || isInConsult || isCompleted ? 'done' : 'now'}">
+              1. Booked<br><small style="font-weight:500;font-size:11px;color:var(--muted)">${v.slot_date}</small>
+            </div>
+            <div class="tl ${isCheckedIn || isInConsult || isCompleted ? 'done' : ''}">
+              2. Checked In<br><small style="font-weight:500;font-size:11px;color:var(--muted)">${v.queue_token || 'At Arrival'}</small>
+            </div>
+            <div class="tl ${isCheckedIn ? 'now' : isInConsult || isCompleted ? 'done' : ''}">
+              3. Waiting in Line<br><small style="font-weight:600;font-size:11px;color:var(--lavender-800)">${isCheckedIn ? v.people_ahead + ' ahead' : 'Standby'}</small>
+            </div>
+            <div class="tl ${isInConsult ? 'now' : isCompleted ? 'done' : ''}">
+              4. In Consultation<br><small style="font-weight:500;font-size:11px;color:var(--muted)">Room ${v.doctor_room || 'OPD'}</small>
+            </div>
+            <div class="tl ${isCompleted ? 'done' : ''}">
+              5. Completed<br><small style="font-weight:500;font-size:11px;color:var(--muted)">Discharge</small>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderOtherVisits(visits, activeId) {
+      const container = document.getElementById("allVisitsList");
+      container.innerHTML = visits.map(v => {
+        const isActive = v.id === activeId;
+        return `
+          <div class="card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;${isActive ? 'border:2px solid var(--lavender-400)' : ''}">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <strong style="color:var(--ink-900)">${v.hospital_name}</strong>
+                <span class="badge ${v.status === 'CheckedIn' ? 'badge-ok' : 'badge-wait'}">${v.status}</span>
+                ${v.queue_token ? `<span class="badge badge-primary">Token ${v.queue_token}</span>` : ''}
+              </div>
+              <p class="muted" style="font-size:12.5px;margin:2px 0 0">
+                ${v.doctor_name || 'Specialist'} · ${v.slot_date} at ${v.slot_time} · ID: ${v.id}
+              </p>
+            </div>
+            <div>
+              ${isActive ? '<span class="badge badge-ok">Viewing</span>' : `<a class="btn btn-secondary" href="my-visit.html?id=${encodeURIComponent(v.id)}" style="font-size:12px;padding:6px 12px">View This Visit</a>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.doCheckIn = async function(id) {
+      try {
+        const res = await API.checkIn(id);
+        alert(`Checked in! Your token number is ${res.queue_token}.`);
+        loadVisits();
+      } catch (err) {
+        alert("Check-in error: " + err.message);
+      }
+    };
+
+    window.doStepOut = async function(id) {
+      const minStr = prompt("How many minutes will you step out? (Max 20 mins):", "20");
+      if (!minStr) return;
+      const mins = parseInt(minStr, 10) || 20;
+      try {
+        const res = await API.stepOut(id, mins);
+        alert(`Step-out hold activated! Please return by ${res.step_out_return_by} to preserve your place.`);
+        loadVisits();
+      } catch (err) {
+        alert("Step-out error: " + err.message);
+      }
+    };
+
+    window.doCancel = async function(id) {
+      if (confirm("Are you sure you want to cancel this appointment?")) {
+        try {
+          await API.cancelConsultation(id);
+          alert("Appointment cancelled.");
+          loadVisits();
+        } catch (err) {
+          alert("Cancellation failed: " + err.message);
+        }
+      }
+    };
+  </script>
+</body>
+</html>

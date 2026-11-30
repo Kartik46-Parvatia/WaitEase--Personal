@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optional Health Profile — WaitEase</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-nav">
+    <a class="brand" href="index.html" style="color:var(--ink-900);margin:0">
+      <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+      <div>
+        <strong>WaitEase</strong>
+        <small style="color:var(--lavender-600);font-weight:700">Hospital Discovery &amp; Care</small>
+      </div>
+    </a>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span class="badge badge-wait">Optional Step</span>
+      <a href="index.html" class="btn btn-ghost">Skip for Now &rarr;</a>
+    </div>
+  </header>
+
+  <main class="page" style="max-width:760px;margin:32px auto;padding:0 20px">
+    <div class="card" style="padding:32px;box-shadow:var(--shadow-md);border:1px solid var(--cream-border)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+        <div>
+          <span class="kicker kicker-green">Confidential Clinical Information</span>
+          <h1 style="font-size:1.85rem;margin-top:8px">Optional Health Profile</h1>
+          <p class="slate" style="margin-top:6px;max-width:620px">
+            Help doctors prepare for your consultations by sharing existing conditions, known drug allergies, and current medications.
+          </p>
+        </div>
+        <span class="badge badge-ok">🔒 Restricted Access</span>
+      </div>
+
+      <!-- Privacy & Access Disclaimer Notice -->
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 18px;margin-top:20px;display:flex;gap:12px;align-items:flex-start">
+        <span style="font-size:22px">🛡️</span>
+        <div style="font-size:13px;color:#166534;line-height:1.5">
+          <strong>Why this information is requested:</strong>
+          Providing this helps clinicians evaluate drug interactions and prioritize OPD urgency.
+          <strong>Strict Access Control:</strong> This data is restricted solely to treating clinical staff. It is never exposed in browser storage, application logs, or public analytics. You can edit, skip, or permanently remove these entries at any time from your Profile.
+        </div>
+      </div>
+
+      <!-- Health Profile Form -->
+      <form id="healthForm" style="margin-top:24px">
+        <div class="field">
+          <span>Known Medical Conditions / Chronic Illnesses</span>
+          <input type="text" id="knownConditions" placeholder="e.g. Type 2 Diabetes, Hypertension, Asthma (or leave blank)">
+          <small class="muted" style="font-size:11.5px">Separated by commas</small>
+        </div>
+
+        <div class="field" style="margin-top:14px">
+          <span>Allergies (Medications, Foods, Environmental)</span>
+          <input type="text" id="allergies" placeholder="e.g. Penicillin, Sulfa drugs, Peanuts (or None)">
+        </div>
+
+        <div class="field" style="margin-top:14px">
+          <span>Current Regular Medications</span>
+          <input type="text" id="medications" placeholder="e.g. Metformin 500mg, Telmisartan 40mg">
+        </div>
+
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+          <label class="field">
+            <span>Blood Group</span>
+            <select id="bloodGroup">
+              <option value="">Select (Optional)</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Emergency Contact Person</span>
+            <input type="text" id="emName" placeholder="e.g. Sunita Sharma (Spouse)">
+          </label>
+        </div>
+
+        <div class="field" style="margin-top:14px">
+          <span>Emergency Contact Phone</span>
+          <input type="tel" id="emPhone" placeholder="e.g. +91 98765 00000">
+        </div>
+
+        <div class="field" style="margin-top:14px">
+          <span>Special Dietary / Mobility Notes</span>
+          <textarea id="notes" rows="2" placeholder="e.g. Needs wheelchair access on arrival, vegetarian diet only"></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap;gap:12px">
+          <a href="index.html" class="btn btn-ghost" style="padding:12px 20px">Skip &amp; Set Up Later</a>
+          <button type="submit" class="btn btn-primary btn-lg" id="saveBtn" style="padding:12px 28px">
+            Save Health Profile &amp; Go to Hospitals &rarr;
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const user = await API.getMe();
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Pre-fill existing health profile if any
+      try {
+        const hpRes = await API.getHealthProfile();
+        if (hpRes && hpRes.health_profile) {
+          const hp = hpRes.health_profile;
+          if (hp.known_conditions) document.getElementById("knownConditions").value = hp.known_conditions;
+          if (hp.allergies) document.getElementById("allergies").value = hp.allergies;
+          if (hp.medications) document.getElementById("medications").value = hp.medications;
+          if (hp.blood_group) document.getElementById("bloodGroup").value = hp.blood_group;
+          if (hp.emergency_contact_name) document.getElementById("emName").value = hp.emergency_contact_name;
+          if (hp.emergency_contact_phone) document.getElementById("emPhone").value = hp.emergency_contact_phone;
+          if (hp.notes) document.getElementById("notes").value = hp.notes;
+        }
+      } catch (e) {}
+
+      const form = document.getElementById("healthForm");
+      const saveBtn = document.getElementById("saveBtn");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+
+        try {
+          await API.saveHealthProfile({
+            known_conditions: document.getElementById("knownConditions").value.trim(),
+            allergies: document.getElementById("allergies").value.trim(),
+            medications: document.getElementById("medications").value.trim(),
+            blood_group: document.getElementById("bloodGroup").value,
+            emergency_contact_name: document.getElementById("emName").value.trim(),
+            emergency_contact_phone: document.getElementById("emPhone").value.trim(),
+            notes: document.getElementById("notes").value.trim()
+          });
+
+          window.location.href = "index.html";
+        } catch (err) {
+          alert("Error saving health profile: " + err.message);
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Health Profile & Go to Hospitals →";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3346 @@
+[
+  {
+    "id": "zydus-ahmedabad",
+    "name": "Zydus Hospital",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "area": "Thaltej & S.G. Highway",
+    "address": "Zydus Hospitals Road, Near Sola Bridge, S.G. Highway, Thaltej, Ahmedabad, Gujarat 380054",
+    "pincode": "380054",
+    "lat": 23.0673,
+    "lng": 72.5186,
+    "phone": "+91 79 6619 0201",
+    "emergency_phone": "+91 79 6619 0200",
+    "email": "infoahd@zydushospitals.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "550+ Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 20:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/zydus.jpg",
+    "image_caption": "Representative facility image (Unsplash license)",
+    "overview": "Zydus Hospital is a quaternary care flagship healthcare institute on S.G. Highway, Thaltej. Built with international clinical protocols, it features 550 beds, 160 ICU beds, 16 modular digital operating theaters, and dedicated centers of excellence in cardiac sciences, neurosciences, and critical trauma care.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair & Stretcher Ramp Access",
+        "verified": true,
+        "icon": "♿"
+      },
+      {
+        "name": "Critical Care (160 ICU Beds)",
+        "verified": true,
+        "icon": "🛏️"
+      },
+      {
+        "name": "24x7 In-House Pharmacy",
+        "verified": true,
+        "icon": "💊"
+      },
+      {
+        "name": "Advanced 3T MRI & Dual Source CT",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Multi-level Covered & Valet Parking",
+        "verified": true,
+        "icon": "🚗"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person OPD Consultation",
+        "fee": "₹900",
+        "badge": "Fastest Check-in"
+      },
+      {
+        "id": "tele",
+        "name": "Video Tele-Consultation",
+        "fee": "₹750",
+        "badge": "Remote Video"
+      },
+      {
+        "id": "followup",
+        "name": "Post-Discharge Follow-Up",
+        "fee": "₹500",
+        "badge": "Within 14 Days"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-zydus-gen-med",
+        "name": "General Medicine",
+        "head": "Dr. Anand Mehta",
+        "floor": "Floor 2 · OPD Block A",
+        "waitRange": "15–25 min"
+      },
+      {
+        "id": "dept-zydus-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. Anita Sharma",
+        "floor": "Floor 3 · Heart Institute",
+        "waitRange": "20–35 min"
+      },
+      {
+        "id": "dept-zydus-ortho",
+        "name": "Orthopaedics & Joint Replacement",
+        "head": "Dr. Rajesh Patel",
+        "floor": "Floor 1 · Ortho Centre",
+        "waitRange": "10–20 min"
+      },
+      {
+        "id": "dept-zydus-neuro",
+        "name": "Neurology & Neuro Surgery",
+        "head": "Dr. Vikram Desai",
+        "floor": "Floor 4 · Neuro Wing",
+        "waitRange": "25–40 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-anand-mehta",
+        "name": "Dr. Anand Mehta",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Internal Medicine), FACP",
+        "experience": "18 years clinical practice",
+        "room": "Room 204, Floor 2",
+        "status": "In consultation",
+        "status_note": "Consulting morning OPD appointments",
+        "currentQueueToken": "A-24",
+        "peopleAhead": 8,
+        "estimatedWait": "18–25 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Senior Consultant Physician specializing in complex internal medicine, lifestyle disorders, and geriatric health.",
+        "slots": [
+          "09:00 AM",
+          "09:30 AM",
+          "10:15 AM",
+          "11:00 AM",
+          "02:30 PM",
+          "04:15 PM",
+          "05:00 PM"
+        ]
+      },
+      {
+        "id": "doc-anita-sharma",
+        "name": "Dr. Anita Sharma",
+        "specialty": "Cardiology & Cardiac Surgery",
+        "qualification": "MBBS, MD, DM (Cardiology), FSCAI",
+        "experience": "14 years experience",
+        "room": "Room 302, Floor 3",
+        "status": "Available",
+        "status_note": "Ready for next consult",
+        "currentQueueToken": "C-12",
+        "peopleAhead": 5,
+        "estimatedWait": "20–30 min",
+        "avatar": "assets/doctors/doc-female-1.jpg",
+        "bio": "Interventional Cardiologist with extensive expertise in coronary angioplasty, heart failure management, and preventive cardiology.",
+        "slots": [
+          "09:30 AM",
+          "10:30 AM",
+          "11:30 AM",
+          "03:00 PM",
+          "04:30 PM"
+        ]
+      },
+      {
+        "id": "doc-rajesh-patel",
+        "name": "Dr. Rajesh Patel",
+        "specialty": "Orthopaedics & Joint Replacement",
+        "qualification": "MBBS, MS (Orthopaedics), MCh (UK)",
+        "experience": "16 years experience",
+        "room": "Room 108, Floor 1",
+        "status": "Available",
+        "status_note": "Next Turn Ready",
+        "currentQueueToken": "O-07",
+        "peopleAhead": 2,
+        "estimatedWait": "5–10 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Specialist in computer-assisted knee & hip arthroplasty, sports injury reconstruction, and spine management.",
+        "slots": [
+          "10:00 AM",
+          "11:00 AM",
+          "12:00 PM",
+          "03:30 PM",
+          "05:30 PM"
+        ]
+      },
+      {
+        "id": "doc-vikram-desai",
+        "name": "Dr. Vikram Desai",
+        "specialty": "Neurology & Neuro Surgery",
+        "qualification": "MBBS, MD, DM (Neurology)",
+        "experience": "12 years experience",
+        "room": "Room 401, Floor 4",
+        "status": "On break",
+        "status_note": "Procedure break until 12:30 PM",
+        "currentQueueToken": "N-04",
+        "peopleAhead": 6,
+        "estimatedWait": "35–50 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Neurologist focusing on acute stroke management, epilepsy, peripheral neuropathy, and movement disorders.",
+        "slots": [
+          "11:45 AM",
+          "12:30 PM",
+          "04:00 PM",
+          "05:15 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apollo-ahmedabad",
+    "name": "Apollo Hospitals International",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "area": "Bhat & Gandhinagar Corridor",
+    "address": "Plot No. 1A, Bhat GIDC Estate, Gandhinagar to Ahmedabad Airport Road, Gujarat 382428",
+    "pincode": "382428",
+    "lat": 23.1118,
+    "lng": 72.6369,
+    "phone": "+91 79 6670 1800",
+    "emergency_phone": "+91 79 6670 1801",
+    "email": "apollo_ahmedabad@apollohospitals.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "JCI Accredited",
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "400+ Beds",
+    "timings": "OPD: Mon–Sat 08:00 – 19:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/apollo.jpg",
+    "image_caption": "Representative facility image (Unsplash license)",
+    "overview": "Apollo Hospitals Ahmedabad is a premier tertiary and quaternary healthcare destination catering to Gujarat and international patients. Renowned for multi-organ transplants, robotic surgeries, comprehensive cancer care, and cardiac sciences with 24x7 emergency and trauma care.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma (1066)",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Multi-Organ Transplant ICU",
+        "verified": true,
+        "icon": "🛏️"
+      },
+      {
+        "name": "Wheelchair & Barrier-Free Access",
+        "verified": true,
+        "icon": "♿"
+      },
+      {
+        "name": "24x7 Pharmacy & Diagnostic Lab",
+        "verified": true,
+        "icon": "💊"
+      },
+      {
+        "name": "Emergency Helipad & Ground Ambulance",
+        "verified": true,
+        "icon": "🚁"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person OPD Consultation",
+        "fee": "₹1,000",
+        "badge": "Standard"
+      },
+      {
+        "id": "tele",
+        "name": "Apollo Tele-Health Video",
+        "fee": "₹850",
+        "badge": "Virtual Slot"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-apollo-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. K. Patel",
+        "floor": "Floor 2",
+        "waitRange": "25–40 min"
+      },
+      {
+        "id": "dept-apollo-onco",
+        "name": "Oncology & Cancer Care",
+        "head": "Dr. Sneha Parikh",
+        "floor": "Floor 3",
+        "waitRange": "20–30 min"
+      },
+      {
+        "id": "dept-apollo-pedia",
+        "name": "Pediatrics & Child Care",
+        "head": "Dr. Priya Nair",
+        "floor": "Ground Floor",
+        "waitRange": "10–20 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-sneha-parikh",
+        "name": "Dr. Sneha Parikh",
+        "specialty": "Oncology & Cancer Care",
+        "qualification": "MBBS, MD, DM (Medical Oncology), ECMO",
+        "experience": "15 years experience",
+        "room": "Room 312, Floor 3",
+        "status": "In consultation",
+        "status_note": "Active OPD consults",
+        "currentQueueToken": "ON-15",
+        "peopleAhead": 6,
+        "estimatedWait": "20–30 min",
+        "avatar": "assets/doctors/doc-female-3.jpg",
+        "bio": "Medical Oncologist with clinical specialization in targeted immunotherapy, breast oncology, and solid tumors.",
+        "slots": [
+          "10:00 AM",
+          "11:30 AM",
+          "02:30 PM",
+          "04:00 PM"
+        ]
+      },
+      {
+        "id": "doc-priya-nair",
+        "name": "Dr. Priya Nair",
+        "specialty": "Pediatrics & Child Care",
+        "qualification": "MBBS, MD (Pediatrics), DNB",
+        "experience": "11 years experience",
+        "room": "Room 104, Ground Floor",
+        "status": "Available",
+        "status_note": "Ready for OPD visits",
+        "currentQueueToken": "PED-04",
+        "peopleAhead": 1,
+        "estimatedWait": "5–10 min",
+        "avatar": "assets/doctors/doc-female-2.jpg",
+        "bio": "Pediatrician and Neonatologist dedicated to gentle child care, vaccination, developmental assessments, and acute pediatric management.",
+        "slots": [
+          "09:00 AM",
+          "10:00 AM",
+          "11:00 AM",
+          "03:00 PM",
+          "05:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kd-hospital",
+    "name": "KD Hospital (Kusum Dhirajlal Hospital)",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "area": "Vaishnodevi Circle",
+    "address": "Near Vaishnodevi Circle, S.G. Highway, Ahmedabad, Gujarat 382421",
+    "pincode": "382421",
+    "lat": 23.1235,
+    "lng": 72.5448,
+    "phone": "+91 79 6777 0000",
+    "emergency_phone": "+91 79 6777 0099",
+    "email": "contact@kdhospital.co.in",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "300+ Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 20:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/kd.jpg",
+    "image_caption": "Representative facility image (Unsplash license)",
+    "overview": "KD Hospital is a multi-super specialty hospital situated at Vaishnodevi Circle, offering high-quality care across cardiology, nephrology, gastroenterology, and emergency medicine.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Care & Stroke Unit",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      },
+      {
+        "name": "Advanced Dialysis Wing",
+        "verified": true,
+        "icon": "🛏️"
+      },
+      {
+        "name": "Full Laboratory & Radiology",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Dedicated 24x7 Pharmacy",
+        "verified": true,
+        "icon": "💊"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹800",
+        "badge": "Standard"
+      },
+      {
+        "id": "tele",
+        "name": "Tele-Consultation",
+        "fee": "₹650",
+        "badge": "Online"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-kd-gen-med",
+        "name": "General Medicine",
+        "head": "Dr. Bhavin Shah",
+        "floor": "Floor 1",
+        "waitRange": "15–20 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-kd-1",
+        "name": "Dr. Bhavin Shah",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Medicine)",
+        "experience": "13 years experience",
+        "room": "Room 102, Floor 1",
+        "status": "In consultation",
+        "status_note": "Active clinic",
+        "currentQueueToken": "KD-11",
+        "peopleAhead": 4,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Specializes in diabetes management, hypertension, infectious diseases, and chronic patient care.",
+        "slots": [
+          "09:30 AM",
+          "11:00 AM",
+          "03:30 PM",
+          "05:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "svp-hospital",
+    "name": "Sardar Vallabhbhai Patel (SVP) Hospital",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "area": "Ellisbridge & Riverfront",
+    "address": "Near Ellisbridge, Sabarmati Riverfront, Ahmedabad, Gujarat 380006",
+    "pincode": "380006",
+    "lat": 23.0188,
+    "lng": 72.5694,
+    "phone": "+91 79 2657 7621",
+    "emergency_phone": "+91 79 2657 7600",
+    "email": "svp.hospital@ahmedabadcity.gov.in",
+    "hospital_type": "Municipal",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited (AMC MET)",
+      "NABL Certified"
+    ],
+    "bed_capacity": "1,500 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/svp.jpg",
+    "image_caption": "Representative facility image (Unsplash license)",
+    "overview": "SVP Hospital is a towering 1,500-bed apex municipal quaternary care hospital on the Sabarmati Riverfront, providing high-technology healthcare services with transparent civic hospital subsidies.",
+    "facilities": [
+      {
+        "name": "24x7 Level-1 Trauma & Emergency",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Full Barrier-Free Wheelchair Access",
+        "verified": true,
+        "icon": "♿"
+      },
+      {
+        "name": "High-Capacity Modular ICUs",
+        "verified": true,
+        "icon": "🛏️"
+      },
+      {
+        "name": "Civic Subsidized Pharmacy",
+        "verified": true,
+        "icon": "💊"
+      },
+      {
+        "name": "Rooftop Air Ambulance Helipad",
+        "verified": true,
+        "icon": "🚁"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person OPD Token",
+        "fee": "₹300",
+        "badge": "Affordable Care"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-svp-gen-med",
+        "name": "General Medicine",
+        "head": "Dr. Ramesh Solanki",
+        "floor": "Floor 3",
+        "waitRange": "25–45 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-svp-1",
+        "name": "Dr. Ramesh Solanki",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD, FICP",
+        "experience": "21 years experience",
+        "room": "OPD Room 314, Floor 3",
+        "status": "In consultation",
+        "status_note": "Fever & General OPD",
+        "currentQueueToken": "SVP-29",
+        "peopleAhead": 14,
+        "estimatedWait": "30–45 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Senior physician guiding general medicine OPD, fever clinic, and internal medical disorders.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "11:45 AM",
+          "01:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marengo-cims",
+    "name": "Marengo CIMS Hospital",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "area": "Sola & Science City Road",
+    "address": "Off Science City Road, Sola, Ahmedabad, Gujarat 380060",
+    "pincode": "380060",
+    "lat": 23.0782,
+    "lng": 72.5126,
+    "phone": "+91 79 2771 2771",
+    "emergency_phone": "+91 79 2771 2700",
+    "email": "cims@marengoasia.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "JCI Accredited",
+      "NABH Accredited"
+    ],
+    "bed_capacity": "350+ Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 20:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/marengo.jpg",
+    "image_caption": "Representative facility image (Unsplash license)",
+    "overview": "Marengo CIMS Hospital is a premier multi-super specialty hospital recognized across Western India for groundbreaking cardiac transplants, complex interventional cardiology, pulmonology, and intensive critical care.",
+    "facilities": [
+      {
+        "name": "24x7 Cardiac & Trauma Emergency",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Cath Labs & Heart Failure Wing",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹950",
+        "badge": "Fast Track"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-cims-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. Milan Shukla",
+        "floor": "Floor 2",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-cims-1",
+        "name": "Dr. Milan Shukla",
+        "specialty": "Cardiology & Cardiac Surgery",
+        "qualification": "MBBS, MD, DM (Cardiology)",
+        "experience": "17 years experience",
+        "room": "Room 205, Floor 2",
+        "status": "In consultation",
+        "status_note": "Interventional review",
+        "currentQueueToken": "MC-08",
+        "peopleAhead": 5,
+        "estimatedWait": "15–25 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Specializes in heart failure management, preventative cardiology, and echocardiography.",
+        "slots": [
+          "10:00 AM",
+          "11:30 AM",
+          "03:00 PM",
+          "04:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sterling-hospital",
+    "name": "Sterling Hospitals",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "area": "Memnagar & Drive-In",
+    "address": "Sterling Hospital Road, Memnagar, Ahmedabad, Gujarat 380052",
+    "pincode": "380052",
+    "lat": 23.0519,
+    "lng": 72.531,
+    "phone": "+91 79 4001 1111",
+    "emergency_phone": "+91 79 4001 1100",
+    "email": "ahmedabad@sterlinghospitals.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "310 Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 19:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/sterling.jpg",
+    "image_caption": "Representative facility image (Unsplash license)",
+    "overview": "Sterling Hospital Memnagar is one of Ahmedabad's pioneering corporate multi-specialty healthcare centers, offering established centers of excellence in nephrology & kidney transplant, neurology, and acute intensive care.",
+    "facilities": [
+      {
+        "name": "24x7 Critical Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Kidney Transplant & Dialysis Wing",
+        "verified": true,
+        "icon": "🛏️"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹850",
+        "badge": "Standard"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-sterling-gen",
+        "name": "General Medicine",
+        "head": "Dr. Nehal Shah",
+        "floor": "Floor 1",
+        "waitRange": "15–20 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-sterling-1",
+        "name": "Dr. Nehal Shah",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Internal Medicine)",
+        "experience": "15 years experience",
+        "room": "Room 106, Floor 1",
+        "status": "Available",
+        "status_note": "Ready for OPD slots",
+        "currentQueueToken": "ST-05",
+        "peopleAhead": 2,
+        "estimatedWait": "10–15 min",
+        "avatar": "assets/doctors/doc-female-1.jpg",
+        "bio": "Physician focused on preventive medicine, infectious diseases, and diabetes.",
+        "slots": [
+          "09:30 AM",
+          "11:00 AM",
+          "03:00 PM",
+          "04:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hcg-cancer",
+    "name": "HCG Cancer Centre",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "area": "Sola & Science City Road",
+    "address": "Near Sola Bridge, Science City Road, Sola, Ahmedabad, Gujarat 380060",
+    "pincode": "380060",
+    "lat": 23.0768,
+    "lng": 72.5165,
+    "phone": "+91 79 4041 0101",
+    "emergency_phone": "+91 79 4041 0111",
+    "email": "info.ahd@hcgoncology.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "CAP Accredited"
+    ],
+    "bed_capacity": "150 Oncology Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 18:00 | Oncology Emergency: 24/7 Open",
+    "image": "assets/hospitals/hcg.jpg",
+    "image_caption": "Representative facility image (Unsplash license)",
+    "overview": "HCG Cancer Centre Ahmedabad delivers advanced surgical oncology, precision radiation therapy (CyberKnife / TrueBeam), medical oncology, and bone marrow transplants.",
+    "facilities": [
+      {
+        "name": "24x7 Oncology Emergency Care",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "CyberKnife & Linear Accelerators",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Bone Marrow Transplant Unit",
+        "verified": true,
+        "icon": "🛏️"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹1,200",
+        "badge": "Comprehensive"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-hcg-onco",
+        "name": "Oncology & Cancer Care",
+        "head": "Dr. Darshan Vora",
+        "floor": "Floor 2",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-hcg-1",
+        "name": "Dr. Darshan Vora",
+        "specialty": "Oncology & Cancer Care",
+        "qualification": "MBBS, MS, MCh (Surgical Oncology)",
+        "experience": "16 years experience",
+        "room": "Room 201, Floor 2",
+        "status": "In consultation",
+        "status_note": "Active OPD",
+        "currentQueueToken": "HCG-09",
+        "peopleAhead": 4,
+        "estimatedWait": "20–30 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Specialist in head & neck oncology, thoracic surgery, and minimally invasive cancer resections.",
+        "slots": [
+          "10:30 AM",
+          "12:00 PM",
+          "03:00 PM",
+          "04:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shalby-hospital",
+    "name": "Shalby Multi-Specialty Hospital",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "area": "Thaltej & S.G. Highway",
+    "address": "Opposite Karnavati Club, Sarkhej - Gandhinagar Hwy, Ramdev Nagar, Ahmedabad, Gujarat 380015",
+    "pincode": "380015",
+    "lat": 23.0163,
+    "lng": 72.5057,
+    "phone": "+91 79 4040 3700",
+    "emergency_phone": "+91 79 4040 3701",
+    "email": "info@shalby.org",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "200+ Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 19:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/shalby.jpg",
+    "image_caption": "Representative facility image (Unsplash license)",
+    "overview": "Shalby Multi-Specialty Hospital is acclaimed for joint replacement surgery, arthroplasty innovations, orthopaedics, cardiology, and sports medicine with a patient-centric, transparent healthcare approach.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Zero-Infection Modular Joint Replacement OTs",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹850",
+        "badge": "Standard"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-shalby-ortho",
+        "name": "Orthopaedics & Joint Replacement",
+        "head": "Dr. Vikram Shah",
+        "floor": "Floor 1",
+        "waitRange": "15–25 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-shalby-1",
+        "name": "Dr. Vikram Shah",
+        "specialty": "Orthopaedics & Joint Replacement",
+        "qualification": "MBBS, MS (Ortho), MCh, AO Fellow",
+        "experience": "25+ years experience",
+        "room": "Suite 101, Floor 1",
+        "status": "In consultation",
+        "status_note": "Joint OPD",
+        "currentQueueToken": "SH-14",
+        "peopleAhead": 7,
+        "estimatedWait": "20–30 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "World-renowned joint replacement pioneer specializing in minimally invasive total knee and hip replacements.",
+        "slots": [
+          "10:00 AM",
+          "11:30 AM",
+          "03:00 PM",
+          "04:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aiims-new-delhi",
+    "name": "All India Institute of Medical Sciences (AIIMS)",
+    "state": "Delhi",
+    "city": "New Delhi",
+    "area": "Ansari Nagar",
+    "address": "Sri Aurobindo Marg, Ansari Nagar, Ansari Nagar East, New Delhi, Delhi 110029",
+    "pincode": "110029",
+    "lat": 28.5672,
+    "lng": 77.21,
+    "phone": "+91 11 2658 8500",
+    "emergency_phone": "+91 11 2659 4405",
+    "email": "director@aiims.edu",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified",
+      "Institute of National Importance"
+    ],
+    "bed_capacity": "2,400+ Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 17:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "AIIMS New Delhi is India's apex medical institution and national referral hospital, delivering comprehensive medical care, superspecialty clinical research, and round-the-clock emergency and trauma services.",
+    "facilities": [
+      {
+        "name": "24x7 Apex Trauma Center",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Barrier-Free Wheelchair Access",
+        "verified": true,
+        "icon": "♿"
+      },
+      {
+        "name": "Critical Care ICUs (300+ Beds)",
+        "verified": true,
+        "icon": "🛏️"
+      },
+      {
+        "name": "Subsidized Pharmacy & Blood Bank",
+        "verified": true,
+        "icon": "💊"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person OPD Token",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-aiims-delhi-med",
+        "name": "General Medicine",
+        "head": "Dr. R. Sharma",
+        "floor": "OPD Block A",
+        "waitRange": "30–60 min"
+      },
+      {
+        "id": "dept-aiims-delhi-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. S. Sen",
+        "floor": "CNC Block",
+        "waitRange": "35–65 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-aiims-delhi-1",
+        "name": "Dr. Rajiv Sharma",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Medicine), AIIMS",
+        "experience": "22 years experience",
+        "room": "Room 12, OPD Block A",
+        "status": "In consultation",
+        "status_note": "Morning general clinic",
+        "currentQueueToken": "DEL-10",
+        "peopleAhead": 12,
+        "estimatedWait": "35–50 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Professor and Consultant Physician specializing in tropical infectious diseases and internal medicine.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "11:45 AM",
+          "02:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "safdarjung-delhi",
+    "name": "Vardhman Mahavir Medical College & Safdarjung Hospital",
+    "state": "Delhi",
+    "city": "New Delhi",
+    "area": "Ring Road, Opp AIIMS",
+    "address": "Ansari Nagar West, New Delhi, Delhi 110029",
+    "pincode": "110029",
+    "lat": 28.5694,
+    "lng": 77.2069,
+    "phone": "+91 11 2616 5060",
+    "emergency_phone": "+91 11 2616 5032",
+    "email": "ms@vmmc-sjh.nic.in",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "Government Apex Referral"
+    ],
+    "bed_capacity": "2,800+ Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative public hospital facility image",
+    "overview": "Safdarjung Hospital is one of the largest multi-specialty central government hospitals in Asia, featuring specialized burns care, sports injury centre, and multi-tier emergency trauma facilities.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Government OPD Counter",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "National Health Portal"
+  },
+  {
+    "id": "tata-memorial-mumbai",
+    "name": "Tata Memorial Hospital",
+    "state": "Maharashtra",
+    "city": "Mumbai",
+    "area": "Parel",
+    "address": "Dr. E Borges Road, Parel, Mumbai, Maharashtra 400012",
+    "pincode": "400012",
+    "lat": 19.0048,
+    "lng": 72.8427,
+    "phone": "+91 22 2417 7000",
+    "emergency_phone": "+91 22 2417 7000",
+    "email": "msoffice@tmc.gov.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "DAE Apex Institute"
+    ],
+    "bed_capacity": "700+ Beds",
+    "timings": "OPD: Mon–Fri 08:30 – 17:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Tata Memorial Centre is India's pre-eminent national comprehensive cancer center for cancer prevention, treatment, education, and research, affiliated with the Department of Atomic Energy.",
+    "facilities": [
+      {
+        "name": "24x7 Oncology Emergency",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Advanced Radiotherapy & Proton Wing",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Wheelchair Assistance",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Specialist Cancer OPD",
+        "fee": "₹500",
+        "badge": "Subsidized"
+      }
+    ],
+    "data_source": "Department of Atomic Energy",
+    "departments": [
+      {
+        "id": "dept-tmh-surg-onco",
+        "name": "Surgical Oncology",
+        "head": "Dr. K. Merchant",
+        "floor": "Main Surgical Wing",
+        "waitRange": "20–40 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-tmh-1",
+        "name": "Dr. Kaustubh Merchant",
+        "specialty": "Oncology & Cancer Care",
+        "qualification": "MBBS, MS, MCh (Surgical Oncology)",
+        "experience": "19 years experience",
+        "room": "Room 14, Parel Wing",
+        "status": "In consultation",
+        "status_note": "Surgical evaluation clinic",
+        "currentQueueToken": "TM-07",
+        "peopleAhead": 5,
+        "estimatedWait": "25–35 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Lead consultant specializing in GI oncology, minimally invasive surgeries, and oncological reconstruction.",
+        "slots": [
+          "09:30 AM",
+          "11:00 AM",
+          "02:30 PM",
+          "04:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kem-hospital-mumbai",
+    "name": "King Edward Memorial (KEM) Hospital",
+    "state": "Maharashtra",
+    "city": "Mumbai",
+    "area": "Parel",
+    "address": "Acharya Donde Marg, Parel, Mumbai, Maharashtra 400012",
+    "pincode": "400012",
+    "lat": 19.0028,
+    "lng": 72.8422,
+    "phone": "+91 22 2410 7000",
+    "emergency_phone": "+91 22 2413 6051",
+    "email": "dean@kem.edu",
+    "hospital_type": "Municipal",
+    "is_onboarded": 0,
+    "accreditations": [
+      "Municipal Apex Hospital (MCGM)"
+    ],
+    "bed_capacity": "1,800+ Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "KEM Hospital is Mumbai's historic municipal tertiary care institution providing healthcare to thousands of patients daily across medical, surgical, and pediatric specialties.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Ramps",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Municipal OPD Counter",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Brihanmumbai Municipal Corporation"
+  },
+  {
+    "id": "manipal-hospital-bengaluru",
+    "name": "Manipal Hospital HAL Airport Road",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "area": "HAL Old Airport Road",
+    "address": "98, HAL Old Airport Rd, Kodihalli, Bengaluru, Karnataka 560017",
+    "pincode": "560017",
+    "lat": 12.9592,
+    "lng": 77.6475,
+    "phone": "+91 80 2502 4444",
+    "emergency_phone": "+91 80 2502 3333",
+    "email": "info@manipalhospitals.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified",
+      "AACI Accredited"
+    ],
+    "bed_capacity": "600+ Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 20:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Manipal Hospital HAL Airport Road is a leading quaternary care healthcare provider in Karnataka, offering comprehensive multi-organ transplants, robotic surgeries, and cardiology.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Advanced Robotic Surgery Suite",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹950",
+        "badge": "Standard"
+      },
+      {
+        "id": "tele",
+        "name": "Video Consult",
+        "fee": "₹800",
+        "badge": "Online"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-manipal-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. S. Rao",
+        "floor": "Tower 2",
+        "waitRange": "15–30 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-manipal-1",
+        "name": "Dr. Sudhir Rao",
+        "specialty": "Cardiology & Cardiac Surgery",
+        "qualification": "MBBS, MD, DM (Cardiology)",
+        "experience": "16 years experience",
+        "room": "Suite 208, Tower 2",
+        "status": "Available",
+        "status_note": "OPD Active",
+        "currentQueueToken": "MP-04",
+        "peopleAhead": 3,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Senior interventional cardiologist with special interest in complex PCI, structural heart interventions, and pacemakers.",
+        "slots": [
+          "10:00 AM",
+          "11:30 AM",
+          "03:00 PM",
+          "04:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cmc-vellore",
+    "name": "Christian Medical College (CMC)",
+    "state": "Tamil Nadu",
+    "city": "Vellore",
+    "area": "Ida Scudder Road",
+    "address": "Ida Scudder Road, Vellore, Tamil Nadu 632004",
+    "pincode": "632004",
+    "lat": 12.9246,
+    "lng": 79.135,
+    "phone": "+91 416 228 1000",
+    "emergency_phone": "+91 416 228 2000",
+    "email": "directorate@cmcvellore.ac.in",
+    "hospital_type": "Charitable / Trust",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "3,000+ Beds",
+    "timings": "OPD: Mon–Sat 08:00 – 17:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Christian Medical College Vellore is a renowned educational and healthcare institution celebrated for high ethical clinical care, low-cost multi-specialty consultations, and rare disease treatment.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Comprehensive Diagnostic Lab",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Wheelchair Assistance",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Institutional OPD Consultation",
+        "fee": "₹350",
+        "badge": "Non-Profit Care"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-cmc-gen",
+        "name": "General Medicine",
+        "head": "Dr. E. Thomas",
+        "floor": "General OPD Block",
+        "waitRange": "25–45 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-cmc-1",
+        "name": "Dr. Elizabeth Thomas",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Medicine), CMC",
+        "experience": "20 years experience",
+        "room": "Clinic 15, OPD Block",
+        "status": "In consultation",
+        "status_note": "Morning session",
+        "currentQueueToken": "CMC-11",
+        "peopleAhead": 8,
+        "estimatedWait": "25–40 min",
+        "avatar": "assets/doctors/doc-female-2.jpg",
+        "bio": "Physician guiding internal medicine, autoimmune cases, and adult healthcare.",
+        "slots": [
+          "08:30 AM",
+          "10:00 AM",
+          "11:30 AM",
+          "02:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kims-hyderabad",
+    "name": "KIMS Hospitals Secunderabad",
+    "state": "Telangana",
+    "city": "Hyderabad",
+    "area": "Minister Road, Secunderabad",
+    "address": "1-8-31/1, Minister Rd, Krishna Nagar Colony, Begumpet, Secunderabad, Telangana 500003",
+    "pincode": "500003",
+    "lat": 17.4399,
+    "lng": 78.48,
+    "phone": "+91 40 4488 5000",
+    "emergency_phone": "+91 40 4488 5100",
+    "email": "contact@kimshospitals.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "1,000 Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 19:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "KIMS Hospital Secunderabad is a leading multi-specialty healthcare institution in Telangana with advanced centers of excellence in heart and lung transplants, neurosciences, and orthopaedics.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Heart-Lung Care",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Dedicated Transplant ICU",
+        "verified": true,
+        "icon": "🛏️"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹800",
+        "badge": "Standard"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-kims-neuro",
+        "name": "Neurology & Neuro Surgery",
+        "head": "Dr. P. Reddy",
+        "floor": "Floor 3",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-kims-1",
+        "name": "Dr. Pradeep Reddy",
+        "specialty": "Neurology & Neuro Surgery",
+        "qualification": "MBBS, MS, MCh (Neurosurgery)",
+        "experience": "14 years experience",
+        "room": "Room 304, Floor 3",
+        "status": "Available",
+        "status_note": "Consultation OPD",
+        "currentQueueToken": "KM-05",
+        "peopleAhead": 3,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Neurosurgeon focused on minimally invasive brain and spine surgery, aneurysm coiling, and neuro-trauma.",
+        "slots": [
+          "10:00 AM",
+          "11:30 AM",
+          "03:00 PM",
+          "04:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apollo-kolkata",
+    "name": "Apollo Multispeciality Hospitals Kolkata",
+    "state": "West Bengal",
+    "city": "Kolkata",
+    "area": "Salt Lake / Canal Circular Road",
+    "address": "58, Canal Circular Rd, Kadapara, Phool Bagan, Kankurgachi, Kolkata, West Bengal 700054",
+    "pincode": "700054",
+    "lat": 22.5739,
+    "lng": 72.5186,
+    "phone": "+91 33 2320 3040",
+    "emergency_phone": "+91 33 2320 2122",
+    "email": "infokolkata@apollohospitals.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "JCI Accredited",
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "700+ Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 19:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Apollo Multispeciality Hospitals Kolkata is a tertiary care hospital in Eastern India offering advanced cancer therapy, heart transplants, robotics, and comprehensive emergency services.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Advanced PET-CT & Radiotherapy",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹900",
+        "badge": "Standard"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-apollo-kol-onco",
+        "name": "Oncology & Cancer Care",
+        "head": "Dr. A. Ghosh",
+        "floor": "Cancer Wing",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-apollo-kol-1",
+        "name": "Dr. Anirban Ghosh",
+        "specialty": "Oncology & Cancer Care",
+        "qualification": "MBBS, MD, DM (Medical Oncology)",
+        "experience": "16 years experience",
+        "room": "Room 102, Cancer Wing",
+        "status": "In consultation",
+        "status_note": "Chemo & OPD Review",
+        "currentQueueToken": "AK-06",
+        "peopleAhead": 4,
+        "estimatedWait": "20–30 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Consultant medical oncologist treating solid tumors, lymphomas, and leukemia.",
+        "slots": [
+          "10:30 AM",
+          "12:00 PM",
+          "03:00 PM",
+          "04:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kgmu-lucknow",
+    "name": "King George's Medical University (KGMU)",
+    "state": "Uttar Pradesh",
+    "city": "Lucknow",
+    "area": "Chowk",
+    "address": "Shah Mina Road, Chowk, Lucknow, Uttar Pradesh 226003",
+    "pincode": "226003",
+    "lat": 26.8687,
+    "lng": 80.9168,
+    "phone": "+91 522 225 7540",
+    "emergency_phone": "+91 522 225 7450",
+    "email": "info@kgmcindia.edu",
+    "hospital_type": "Government",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Government Apex Institution"
+    ],
+    "bed_capacity": "4,500 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 15:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "KGMU is Uttar Pradesh's historic medical university and apex hospital, providing affordable tertiary healthcare, trauma center operations, and specialized clinical departments.",
+    "facilities": [
+      {
+        "name": "24x7 Trauma Centre & Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Public OPD Token",
+        "fee": "₹50",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Uttar Pradesh",
+    "departments": [
+      {
+        "id": "dept-kgmu-gen",
+        "name": "General Medicine",
+        "head": "Dr. M. Srivastava",
+        "floor": "Gandhi Memorial Wing",
+        "waitRange": "30–50 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-kgmu-1",
+        "name": "Dr. Manoj Srivastava",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Internal Medicine)",
+        "experience": "22 years experience",
+        "room": "Room 21, OPD Complex",
+        "status": "In consultation",
+        "status_note": "Active OPD",
+        "currentQueueToken": "KG-19",
+        "peopleAhead": 11,
+        "estimatedWait": "30–45 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Senior professor and clinician in internal medicine and metabolic disorders.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sms-hospital-jaipur",
+    "name": "Sawai Man Singh (SMS) Hospital",
+    "state": "Rajasthan",
+    "city": "Jaipur",
+    "area": "JLN Marg",
+    "address": "Jawahar Lal Nehru Marg, Ashok Nagar, Jaipur, Rajasthan 302004",
+    "pincode": "302004",
+    "lat": 26.9016,
+    "lng": 75.8166,
+    "phone": "+91 141 251 8224",
+    "emergency_phone": "+91 141 256 0291",
+    "email": "medicalsupt.smsh.jaipur@rajasthan.gov.in",
+    "hospital_type": "Government",
+    "is_onboarded": 1,
+    "accreditations": [
+      "State Apex Hospital"
+    ],
+    "bed_capacity": "3,200 Beds",
+    "timings": "OPD: Mon–Sat 08:00 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "SMS Hospital is the largest apex government hospital in Rajasthan, offering free and subsidized healthcare under the Chiranjeevi / RGHS health schemes across major medical disciplines.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma Centre",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "Free",
+        "badge": "Public Scheme"
+      }
+    ],
+    "data_source": "Government of Rajasthan",
+    "departments": [
+      {
+        "id": "dept-sms-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. R. Mathur",
+        "floor": "Cardiology Wing",
+        "waitRange": "25–45 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-sms-1",
+        "name": "Dr. Rajesh Mathur",
+        "specialty": "Cardiology & Cardiac Surgery",
+        "qualification": "MBBS, MD, DM (Cardiology)",
+        "experience": "18 years experience",
+        "room": "Room 5, Cardiology Centre",
+        "status": "In consultation",
+        "status_note": "OPD Clinical Consults",
+        "currentQueueToken": "SMS-08",
+        "peopleAhead": 7,
+        "estimatedWait": "25–35 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Senior interventional cardiologist supervising cardiac cath lab and non-invasive diagnostics.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amrita-hospital-kochi",
+    "name": "Amrita Institute of Medical Sciences",
+    "state": "Kerala",
+    "city": "Kochi",
+    "area": "Edappally",
+    "address": "AIMS Ponekkara P.O., Kochi, Kerala 682041",
+    "pincode": "682041",
+    "lat": 10.0326,
+    "lng": 76.2954,
+    "phone": "+91 484 285 1234",
+    "emergency_phone": "+91 484 285 6000",
+    "email": "hospital@aims.amrita.edu",
+    "hospital_type": "Charitable / Trust",
+    "is_onboarded": 1,
+    "accreditations": [
+      "NABH Accredited",
+      "NABL Certified",
+      "ISO 9001"
+    ],
+    "bed_capacity": "1,350 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 17:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Amrita Hospital is a premier non-profit superspecialty hospital in Kerala recognized globally for charitable healthcare, pediatric cardiology, robotics, and bone marrow transplants.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Care",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Pediatric Heart Centre",
+        "verified": true,
+        "icon": "❤️"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹600",
+        "badge": "Charitable Trust"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-amrita-pedia",
+        "name": "Pediatrics & Child Care",
+        "head": "Dr. M. Nambiar",
+        "floor": "Child Health Block",
+        "waitRange": "15–30 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-amrita-1",
+        "name": "Dr. Madhavan Nambiar",
+        "specialty": "Pediatrics & Child Care",
+        "qualification": "MBBS, MD, DCH",
+        "experience": "17 years experience",
+        "room": "Room 105, Child Block",
+        "status": "Available",
+        "status_note": "Pediatric OPD",
+        "currentQueueToken": "AMR-03",
+        "peopleAhead": 2,
+        "estimatedWait": "10–15 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Specialist in pediatric cardiology and neonatology.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM",
+          "03:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pgimer-chandigarh",
+    "name": "Postgraduate Institute of Medical Education and Research (PGIMER)",
+    "state": "Chandigarh",
+    "city": "Chandigarh",
+    "area": "Sector 12",
+    "address": "Madhya Marg, Sector 12, Chandigarh 160012",
+    "pincode": "160012",
+    "lat": 30.7651,
+    "lng": 76.7779,
+    "phone": "+91 172 274 7585",
+    "emergency_phone": "+91 172 275 6565",
+    "email": "pgimer@chd.nic.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Institute of National Importance",
+      "NABH Accredited"
+    ],
+    "bed_capacity": "2,200 Beds",
+    "timings": "OPD: Mon–Sat 08:00 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "PGIMER Chandigarh is an apex autonomous medical institute of national importance serving the northern region of India with advanced tertiary inpatient, outpatient, and research care.",
+    "facilities": [
+      {
+        "name": "24x7 Advanced Trauma Centre",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Organ Transplant ICU",
+        "verified": true,
+        "icon": "🛏️"
+      },
+      {
+        "name": "Barrier-Free Wheelchair Access",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Public Institute OPD",
+        "fee": "₹20",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-pgi-neuro",
+        "name": "Neurology & Neuro Surgery",
+        "head": "Dr. V. Singhal",
+        "floor": "Nehru Hospital Block",
+        "waitRange": "25–45 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-pgi-1",
+        "name": "Dr. Vivek Singhal",
+        "specialty": "Neurology & Neuro Surgery",
+        "qualification": "MBBS, MD, DM (Neurology)",
+        "experience": "21 years experience",
+        "room": "Room 202, Nehru Hospital",
+        "status": "In consultation",
+        "status_note": "Neuro Clinic",
+        "currentQueueToken": "PGI-09",
+        "peopleAhead": 6,
+        "estimatedWait": "25–40 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Professor of neurology focusing on stroke rehabilitation, epilepsy, and neurogenetics.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aiims-bhubaneswar",
+    "name": "AIIMS Bhubaneswar",
+    "state": "Odisha",
+    "city": "Bhubaneswar",
+    "area": "Sijua, Patrapada",
+    "address": "Sijua, Patrapada, Bhubaneswar, Odisha 751019",
+    "pincode": "751019",
+    "lat": 20.2312,
+    "lng": 85.7766,
+    "phone": "+91 674 247 6789",
+    "emergency_phone": "+91 674 247 6900",
+    "email": "director@aiimsbhubaneswar.edu.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Institute of National Importance"
+    ],
+    "bed_capacity": "1,000 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "AIIMS Bhubaneswar is an apex healthcare institute established under PMSSY, providing affordable tertiary care to Odisha and neighbouring eastern states.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Central OPD Registration",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-aiims-bbsr-med",
+        "name": "General Medicine",
+        "head": "Dr. S. Mohanty",
+        "floor": "OPD Block",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-aiims-bbsr-1",
+        "name": "Dr. Subrat Mohanty",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Medicine)",
+        "experience": "15 years experience",
+        "room": "Room 101, Main OPD",
+        "status": "Available",
+        "status_note": "Morning session",
+        "currentQueueToken": "BBS-04",
+        "peopleAhead": 3,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Physician specializing in infectious diseases and metabolic medicine.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aiims-bhopal",
+    "name": "AIIMS Bhopal",
+    "state": "Madhya Pradesh",
+    "city": "Bhopal",
+    "area": "Saket Nagar",
+    "address": "Saket Nagar, Bhopal, Madhya Pradesh 462020",
+    "pincode": "462020",
+    "lat": 23.21,
+    "lng": 77.458,
+    "phone": "+91 755 267 2355",
+    "emergency_phone": "+91 755 267 2311",
+    "email": "director@aiimsbhopal.edu.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Institute of National Importance"
+    ],
+    "bed_capacity": "960 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "AIIMS Bhopal is an autonomous apex public healthcare and medical education institution established to correct regional imbalances in healthcare.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Assistance",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person OPD Token",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-aiims-bhopal-gen",
+        "name": "General Medicine",
+        "head": "Dr. A. Verma",
+        "floor": "OPD Wing",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-aiims-bhopal-1",
+        "name": "Dr. Ajay Verma",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD",
+        "experience": "16 years experience",
+        "room": "Room 108, Ground Floor",
+        "status": "In consultation",
+        "status_note": "OPD Consults",
+        "currentQueueToken": "BHP-06",
+        "peopleAhead": 5,
+        "estimatedWait": "20–30 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Internal medicine consultant guiding chronic ailments and lifestyle disease.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aiims-patna",
+    "name": "AIIMS Patna",
+    "state": "Bihar",
+    "city": "Patna",
+    "area": "Phulwari Sharif",
+    "address": "Aurangabad Road, Phulwari Sharif, Patna, Bihar 801507",
+    "pincode": "801507",
+    "lat": 25.5615,
+    "lng": 85.0441,
+    "phone": "+91 612 245 1070",
+    "emergency_phone": "+91 612 245 1088",
+    "email": "director@aiimspatna.org",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Institute of National Importance"
+    ],
+    "bed_capacity": "960 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "AIIMS Patna is the premier apex medical hospital in Bihar providing advanced tertiary surgical, medical, and trauma care with modern diagnostics.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Care",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Central OPD Token",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-aiims-patna-med",
+        "name": "General Medicine",
+        "head": "Dr. R. Mishra",
+        "floor": "OPD Complex",
+        "waitRange": "25–40 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-aiims-patna-1",
+        "name": "Dr. Rakesh Mishra",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Medicine)",
+        "experience": "17 years experience",
+        "room": "Room 203, OPD Complex",
+        "status": "In consultation",
+        "status_note": "Morning General OPD",
+        "currentQueueToken": "PAT-08",
+        "peopleAhead": 6,
+        "estimatedWait": "25–35 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Physician guiding chronic diabetes and geriatric medical reviews.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gmch-guwahati",
+    "name": "Gauhati Medical College and Hospital (GMCH)",
+    "state": "Assam",
+    "city": "Guwahati",
+    "area": "Bhangagarh",
+    "address": "Narakasur Hilltop, Bhangagarh, Guwahati, Assam 781032",
+    "pincode": "781032",
+    "lat": 26.1555,
+    "lng": 91.7686,
+    "phone": "+91 361 252 9457",
+    "emergency_phone": "+91 361 213 0250",
+    "email": "gmch-asm@nic.in",
+    "hospital_type": "Government",
+    "is_onboarded": 1,
+    "accreditations": [
+      "State Apex Hospital"
+    ],
+    "bed_capacity": "2,100 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "GMCH Guwahati is the apex tertiary referral hospital for Assam and the North-Eastern region of India, offering superspecialty surgical and emergency care.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Public OPD Token",
+        "fee": "₹20",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Assam",
+    "departments": [
+      {
+        "id": "dept-gmch-gen",
+        "name": "General Medicine",
+        "head": "Dr. D. Barman",
+        "floor": "OPD Block",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-gmch-1",
+        "name": "Dr. Dhruba Barman",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD",
+        "experience": "18 years experience",
+        "room": "Room 104, OPD Block",
+        "status": "Available",
+        "status_note": "Ready for consults",
+        "currentQueueToken": "GMC-05",
+        "peopleAhead": 4,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Consultant physician managing general medicine and fever consultations.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gmc-goa",
+    "name": "Goa Medical College and Hospital (GMC)",
+    "state": "Goa",
+    "city": "Bambolim",
+    "area": "Bambolim",
+    "address": "NH 66, Bambolim, Goa 403202",
+    "pincode": "403202",
+    "lat": 15.4619,
+    "lng": 73.8569,
+    "phone": "+91 832 245 8700",
+    "emergency_phone": "+91 832 245 8725",
+    "email": "dean-gmc.goa@nic.in",
+    "hospital_type": "Government",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Government Apex Referral"
+    ],
+    "bed_capacity": "1,400 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Goa Medical College is one of Asia's oldest medical institutions, serving as Goa's premier tertiary and quaternary hospital for acute and specialist healthcare.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Super Specialty Block",
+        "verified": true,
+        "icon": "🔬"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Goa",
+    "departments": [
+      {
+        "id": "dept-gmc-gen",
+        "name": "General Medicine",
+        "head": "Dr. F. Fernandes",
+        "floor": "OPD Block",
+        "waitRange": "15–30 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-gmc-1",
+        "name": "Dr. Francis Fernandes",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD (Medicine)",
+        "experience": "19 years experience",
+        "room": "Room 102, Ground Floor",
+        "status": "Available",
+        "status_note": "Morning OPD",
+        "currentQueueToken": "GOA-03",
+        "peopleAhead": 2,
+        "estimatedWait": "10–15 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Physician guiding internal medicine and tropical disease clinics.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skims-srinagar",
+    "name": "Sher-i-Kashmir Institute of Medical Sciences (SKIMS)",
+    "state": "Jammu & Kashmir",
+    "city": "Srinagar",
+    "area": "Soura",
+    "address": "Soura, Srinagar, Jammu and Kashmir 190011",
+    "pincode": "190011",
+    "lat": 34.1378,
+    "lng": 74.8055,
+    "phone": "+91 194 240 1013",
+    "emergency_phone": "+91 194 240 3381",
+    "email": "director@skims.ac.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Deemed University Apex Institute"
+    ],
+    "bed_capacity": "1,200 Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "SKIMS Soura is the apex tertiary referral institute for Jammu and Kashmir, providing specialized oncology, cardiology, and neurosciences care.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Apex OPD Token",
+        "fee": "₹20",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Jammu and Kashmir",
+    "departments": [
+      {
+        "id": "dept-skims-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. T. Lone",
+        "floor": "Cardiac Wing",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-skims-1",
+        "name": "Dr. Tariq Lone",
+        "specialty": "Cardiology & Cardiac Surgery",
+        "qualification": "MBBS, MD, DM",
+        "experience": "16 years experience",
+        "room": "Room 301, Soura Wing",
+        "status": "Available",
+        "status_note": "Cardiac consults",
+        "currentQueueToken": "SK-04",
+        "peopleAhead": 3,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Cardiologist supervising diagnostic angiography and non-invasive cardiac imaging.",
+        "slots": [
+          "09:30 AM",
+          "11:00 AM",
+          "02:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jipmer-puducherry",
+    "name": "Jawaharlal Institute of Postgraduate Medical Education & Research (JIPMER)",
+    "state": "Puducherry",
+    "city": "Puducherry",
+    "area": "Gorimedu",
+    "address": "Dhanvantari Nagar, Gorimedu, Puducherry 605006",
+    "pincode": "605006",
+    "lat": 11.9542,
+    "lng": 79.808,
+    "phone": "+91 413 229 6000",
+    "emergency_phone": "+91 413 229 6565",
+    "email": "director@jipmer.edu.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Institute of National Importance",
+      "NABH Accredited"
+    ],
+    "bed_capacity": "2,130 Beds",
+    "timings": "OPD: Mon–Sat 08:00 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "JIPMER Puducherry is an autonomous institution of national importance under the Ministry of Health and Family Welfare, delivering high-volume tertiary clinical care.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Trauma",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Central OPD Registration",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-jipmer-gen",
+        "name": "General Medicine",
+        "head": "Dr. V. Murugan",
+        "floor": "SSB Block",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-jipmer-1",
+        "name": "Dr. V. Murugan",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD",
+        "experience": "18 years experience",
+        "room": "Room 105, SSB Block",
+        "status": "Available",
+        "status_note": "Active OPD",
+        "currentQueueToken": "JIP-06",
+        "peopleAhead": 4,
+        "estimatedWait": "15–25 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Physician guiding internal medicine and tropical disease outpatient clinics.",
+        "slots": [
+          "08:30 AM",
+          "10:00 AM",
+          "11:30 AM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aiims-rishikesh",
+    "name": "AIIMS Rishikesh",
+    "state": "Uttarakhand",
+    "city": "Rishikesh",
+    "area": "Virbhadra Road",
+    "address": "Virbhadra Road, Rishikesh, Uttarakhand 249203",
+    "pincode": "249203",
+    "lat": 30.076,
+    "lng": 78.2872,
+    "phone": "+91 135 246 2929",
+    "emergency_phone": "+91 135 246 2980",
+    "email": "director@aiimsrishikesh.edu.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Institute of National Importance"
+    ],
+    "bed_capacity": "960 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "AIIMS Rishikesh is an apex tertiary hospital serving Uttarakhand, Himachal, and western UP with advanced helipad emergency services, trauma, and superspecialties.",
+    "facilities": [
+      {
+        "name": "24x7 Air & Ground Trauma Care",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Apex OPD Registration",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-aiims-rsh-med",
+        "name": "General Medicine",
+        "head": "Dr. S. Bhatt",
+        "floor": "OPD Block",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-aiims-rsh-1",
+        "name": "Dr. Sanjay Bhatt",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD",
+        "experience": "15 years experience",
+        "room": "Room 201, OPD Block",
+        "status": "Available",
+        "status_note": "Morning OPD",
+        "currentQueueToken": "RSH-03",
+        "peopleAhead": 3,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Consultant physician managing general medicine and respiratory illness.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rims-ranchi",
+    "name": "Rajendra Institute of Medical Sciences (RIMS)",
+    "state": "Jharkhand",
+    "city": "Ranchi",
+    "area": "Bariatu",
+    "address": "Bariatu, Ranchi, Jharkhand 834009",
+    "pincode": "834009",
+    "lat": 23.3872,
+    "lng": 85.3562,
+    "phone": "+91 651 254 1533",
+    "emergency_phone": "+91 651 254 5404",
+    "email": "directorrimsranchi@gmail.com",
+    "hospital_type": "Government",
+    "is_onboarded": 1,
+    "accreditations": [
+      "State Apex Hospital"
+    ],
+    "bed_capacity": "1,500 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "RIMS Ranchi is Jharkhand's autonomous premier medical institute and tertiary healthcare center offering subsidized surgical and general clinical care.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "₹20",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Jharkhand",
+    "departments": [
+      {
+        "id": "dept-rims-gen",
+        "name": "General Medicine",
+        "head": "Dr. V. Prasad",
+        "floor": "OPD Block",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-rims-1",
+        "name": "Dr. V. Prasad",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD",
+        "experience": "17 years experience",
+        "room": "Room 104, OPD Block",
+        "status": "Available",
+        "status_note": "Morning OPD",
+        "currentQueueToken": "RMS-05",
+        "peopleAhead": 4,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Physician guiding internal medicine and tropical fever clinics.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aiims-raipur",
+    "name": "AIIMS Raipur",
+    "state": "Chhattisgarh",
+    "city": "Raipur",
+    "area": "Tatibandh, GE Road",
+    "address": "Great Eastern Road, Tatibandh, Raipur, Chhattisgarh 492099",
+    "pincode": "492099",
+    "lat": 21.257,
+    "lng": 81.5794,
+    "phone": "+91 771 257 7244",
+    "emergency_phone": "+91 771 257 7240",
+    "email": "director@aiimsraipur.edu.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Institute of National Importance"
+    ],
+    "bed_capacity": "960 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "AIIMS Raipur is an apex public healthcare destination in Central India delivering affordable super-specialty surgery, cardiology, oncology, and trauma management.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Central OPD Registration",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-aiims-rpr-med",
+        "name": "General Medicine",
+        "head": "Dr. K. Chandrakar",
+        "floor": "OPD Block",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-aiims-rpr-1",
+        "name": "Dr. K. Chandrakar",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD",
+        "experience": "16 years experience",
+        "room": "Room 102, Ground Floor",
+        "status": "Available",
+        "status_note": "Morning session",
+        "currentQueueToken": "RPR-04",
+        "peopleAhead": 3,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Physician managing internal medical reviews and lifestyle disease.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "igmc-shimla",
+    "name": "Indira Gandhi Medical College (IGMC)",
+    "state": "Himachal Pradesh",
+    "city": "Shimla",
+    "area": "Ridge / Circular Road",
+    "address": "Circular Road, Lakkar Bazar, Shimla, Himachal Pradesh 171001",
+    "pincode": "171001",
+    "lat": 31.1098,
+    "lng": 77.1852,
+    "phone": "+91 177 280 4251",
+    "emergency_phone": "+91 177 288 3401",
+    "email": "info@igmcshimla.edu.in",
+    "hospital_type": "Government",
+    "is_onboarded": 1,
+    "accreditations": [
+      "State Apex Hospital"
+    ],
+    "bed_capacity": "870 Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 16:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "IGMC Shimla is the premier tertiary medical college and apex referral hospital in Himachal Pradesh, providing medical and surgical care across hilly terrain.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Himachal Pradesh",
+    "departments": [
+      {
+        "id": "dept-igmc-gen",
+        "name": "General Medicine",
+        "head": "Dr. R. Thakur",
+        "floor": "OPD Block",
+        "waitRange": "15–30 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-igmc-1",
+        "name": "Dr. R. Thakur",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD",
+        "experience": "17 years experience",
+        "room": "Room 105, OPD Block",
+        "status": "Available",
+        "status_note": "Morning OPD",
+        "currentQueueToken": "SHM-02",
+        "peopleAhead": 2,
+        "estimatedWait": "10–15 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Consultant physician managing acute illness and general clinical care.",
+        "slots": [
+          "09:30 AM",
+          "11:00 AM",
+          "01:30 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aiims-mangalagiri",
+    "name": "AIIMS Mangalagiri",
+    "state": "Andhra Pradesh",
+    "city": "Guntur / Vijayawada",
+    "area": "Mangalagiri",
+    "address": "NH 16, Mangalagiri, Guntur District, Andhra Pradesh 522503",
+    "pincode": "522503",
+    "lat": 16.4357,
+    "lng": 80.5732,
+    "phone": "+91 8645 280 555",
+    "emergency_phone": "+91 8645 280 500",
+    "email": "director@aiimsmangalagiri.edu.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 1,
+    "accreditations": [
+      "Institute of National Importance"
+    ],
+    "bed_capacity": "960 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "AIIMS Mangalagiri is an apex healthcare institution serving Andhra Pradesh with comprehensive super-specialty outpatient, inpatient, and trauma capabilities.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Central OPD Registration",
+        "fee": "₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare",
+    "departments": [
+      {
+        "id": "dept-aiims-mgl-med",
+        "name": "General Medicine",
+        "head": "Dr. K. Rao",
+        "floor": "OPD Block",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-aiims-mgl-1",
+        "name": "Dr. K. Rao",
+        "specialty": "General Medicine",
+        "qualification": "MBBS, MD",
+        "experience": "15 years experience",
+        "room": "Room 103, OPD Block",
+        "status": "Available",
+        "status_note": "Morning session",
+        "currentQueueToken": "MGL-04",
+        "peopleAhead": 3,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-3.jpg",
+        "bio": "Physician managing internal medicine and lifestyle diseases.",
+        "slots": [
+          "09:00 AM",
+          "10:30 AM",
+          "12:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "neigrihms-shillong",
+    "name": "NEIGRIHMS Shillong",
+    "state": "Meghalaya",
+    "city": "Shillong",
+    "area": "Mawdiangdiang",
+    "address": "Mawdiangdiang, Shillong, Meghalaya 793018",
+    "pincode": "793018",
+    "lat": 25.5977,
+    "lng": 91.9427,
+    "phone": "+91 364 253 8025",
+    "emergency_phone": "+91 364 253 8020",
+    "email": "director@neigrihms.gov.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 0,
+    "accreditations": [
+      "Autonomous Apex Institute"
+    ],
+    "bed_capacity": "530 Beds",
+    "timings": "OPD: Mon–Fri 08:30 – 16:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "North Eastern Indira Gandhi Regional Institute of Health & Medical Sciences is a super-specialty hospital serving Meghalaya and neighboring northeastern states.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Apex OPD Registration",
+        "fee": "₹20",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare"
+  },
+  {
+    "id": "agmc-tripura",
+    "name": "Agartala Government Medical College & GBP Hospital",
+    "state": "Tripura",
+    "city": "Agartala",
+    "area": "Kunjaban",
+    "address": "P.O. Kunjaban, Agartala, Tripura 799006",
+    "pincode": "799006",
+    "lat": 23.8569,
+    "lng": 91.2917,
+    "phone": "+91 381 235 6701",
+    "emergency_phone": "+91 381 235 0411",
+    "email": "agmc.edu@gmail.com",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "State Apex Hospital"
+    ],
+    "bed_capacity": "900 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "AGMC and GBP Hospital is Tripura's state referral hospital providing multi-specialty care.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Tripura"
+  },
+  {
+    "id": "rims-imphal",
+    "name": "Regional Institute of Medical Sciences (RIMS)",
+    "state": "Manipur",
+    "city": "Imphal",
+    "area": "Lamphelpat",
+    "address": "Lamphelpat, Imphal, Manipur 795004",
+    "pincode": "795004",
+    "lat": 24.8197,
+    "lng": 93.9174,
+    "phone": "+91 385 241 4625",
+    "emergency_phone": "+91 385 241 4545",
+    "email": "rims.imphal@gov.in",
+    "hospital_type": "Autonomous Apex",
+    "is_onboarded": 0,
+    "accreditations": [
+      "Regional Autonomous Institute"
+    ],
+    "bed_capacity": "1,074 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "RIMS Imphal is an apex regional medical institution in Manipur catering to patients across the North-East.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Regional OPD Token",
+        "fee": "₹20",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Ministry of Health & Family Welfare"
+  },
+  {
+    "id": "zmc-mizoram",
+    "name": "Zoram Medical College (ZMC)",
+    "state": "Mizoram",
+    "city": "Aizawl",
+    "area": "Falkawn",
+    "address": "Falkawn, Aizawl, Mizoram 796005",
+    "pincode": "796005",
+    "lat": 23.6358,
+    "lng": 92.7303,
+    "phone": "+91 389 237 0001",
+    "emergency_phone": "+91 389 237 0005",
+    "email": "zmc@mizoram.gov.in",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "State Apex Hospital"
+    ],
+    "bed_capacity": "500 Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "ZMC Falkawn is the state medical college and referral hospital in Mizoram.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Mizoram"
+  },
+  {
+    "id": "nhak-nagaland",
+    "name": "Naga Hospital Authority Kohima (NHAK)",
+    "state": "Nagaland",
+    "city": "Kohima",
+    "area": "Hospital Colony",
+    "address": "Hospital Colony, Kohima, Nagaland 797001",
+    "pincode": "797001",
+    "lat": 25.6669,
+    "lng": 94.1086,
+    "phone": "+91 370 224 4114",
+    "emergency_phone": "+91 370 224 4111",
+    "email": "nhakohima@gmail.com",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "State Referral Hospital"
+    ],
+    "bed_capacity": "300 Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Naga Hospital Authority Kohima is the state referral hospital of Nagaland.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Nagaland"
+  },
+  {
+    "id": "stnm-sikkim",
+    "name": "Sir Thutob Namgyal Memorial (STNM) Hospital",
+    "state": "Sikkim",
+    "city": "Gangtok",
+    "area": "Sochyagang, Sichey",
+    "address": "Sochyagang, Sichey, Gangtok, Sikkim 737101",
+    "pincode": "737101",
+    "lat": 27.3389,
+    "lng": 78.6139,
+    "phone": "+91 3592 202 944",
+    "emergency_phone": "+91 3592 201 111",
+    "email": "stnmhospital@sikkim.gov.in",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "State Apex Hospital"
+    ],
+    "bed_capacity": "1,000 Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 15:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "STNM Multi-Specialty Hospital at Sochyagang is Sikkim's apex public hospital.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Sikkim"
+  },
+  {
+    "id": "trihms-arunachal",
+    "name": "Tomo Riba Institute of Health and Medical Sciences (TRIHMS)",
+    "state": "Arunachal Pradesh",
+    "city": "Naharlagun",
+    "area": "Old Assembly Complex",
+    "address": "Naharlagun, Papum Pare District, Arunachal Pradesh 791110",
+    "pincode": "791110",
+    "lat": 27.1086,
+    "lng": 93.6922,
+    "phone": "+91 360 224 4252",
+    "emergency_phone": "+91 360 224 4250",
+    "email": "trihms.ap@gmail.com",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "State Medical College & Hospital"
+    ],
+    "bed_capacity": "500 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "TRIHMS is the first medical college and apex referral hospital in Arunachal Pradesh.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "State OPD Registration",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Government of Arunachal Pradesh"
+  },
+  {
+    "id": "gb-pant-andaman",
+    "name": "Govind Ballabh Pant Hospital",
+    "state": "Andaman & Nicobar Islands",
+    "city": "Port Blair",
+    "area": "Atlanta Point",
+    "address": "Atlanta Point, Port Blair, Andaman and Nicobar Islands 744104",
+    "pincode": "744104",
+    "lat": 11.6669,
+    "lng": 92.7417,
+    "phone": "+91 3192 232 102",
+    "emergency_phone": "+91 3192 233 473",
+    "email": "dhs.and@nic.in",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "UT Apex Referral Hospital"
+    ],
+    "bed_capacity": "490 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "G.B. Pant Hospital is the largest referral hospital for the Andaman and Nicobar Islands archipelago.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Casualty",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "UT OPD Counter",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Andaman & Nicobar Administration"
+  },
+  {
+    "id": "snm-hospital-ladakh",
+    "name": "Sonam Norboo Memorial (SNM) Hospital",
+    "state": "Ladakh",
+    "city": "Leh",
+    "area": "Skara",
+    "address": "Skara, Leh, Ladakh 194101",
+    "pincode": "194101",
+    "lat": 34.1526,
+    "lng": 77.5771,
+    "phone": "+91 1982 252 012",
+    "emergency_phone": "+91 1982 252 014",
+    "email": "ms-snmleh@ladakh.gov.in",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "UT District Referral Hospital"
+    ],
+    "bed_capacity": "300 Beds",
+    "timings": "OPD: Mon–Sat 09:30 – 15:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "SNM Hospital Leh is the primary high-altitude healthcare and emergency referral hospital in Ladakh.",
+    "facilities": [
+      {
+        "name": "24x7 High-Altitude Emergency",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "UT OPD Registration",
+        "fee": "Free",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "UT Administration of Ladakh"
+  },
+  {
+    "id": "vinoba-bhave-daman-diu",
+    "name": "Shri Vinoba Bhave Civil Hospital",
+    "state": "Dadra & Nagar Haveli and Daman & Diu",
+    "city": "Silvassa",
+    "area": "Sayli Road",
+    "address": "Sayli Road, Silvassa, Dadra and Nagar Haveli 396230",
+    "pincode": "396230",
+    "lat": 20.2763,
+    "lng": 73.0083,
+    "phone": "+91 260 264 2940",
+    "emergency_phone": "+91 260 264 2112",
+    "email": "svbch.silvassa@gmail.com",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "UT Multi-Specialty Hospital"
+    ],
+    "bed_capacity": "650 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Shri Vinoba Bhave Civil Hospital is the main multi-specialty government hospital serving the Union Territory.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency Services",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Wheelchair Accessibility",
+        "verified": true,
+        "icon": "♿"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Civil OPD Registration",
+        "fee": "Free / ₹10",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "UT Administration of DNH & DD"
+  },
+  {
+    "id": "indira-gandhi-lakshadweep",
+    "name": "Indira Gandhi Hospital",
+    "state": "Lakshadweep",
+    "city": "Kavaratti",
+    "area": "Kavaratti Island",
+    "address": "Kavaratti Island, Lakshadweep 682555",
+    "pincode": "682555",
+    "lat": 10.5669,
+    "lng": 72.6417,
+    "phone": "+91 4899 274 244",
+    "emergency_phone": "+91 4899 274 233",
+    "email": "dhs-kvr@nic.in",
+    "hospital_type": "Government",
+    "is_onboarded": 0,
+    "accreditations": [
+      "UT Island Apex Hospital"
+    ],
+    "bed_capacity": "50 Beds",
+    "timings": "OPD: Mon–Sat 09:00 – 14:00 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Indira Gandhi Hospital Kavaratti is the headquarters hospital for the Union Territory of Lakshadweep.",
+    "facilities": [
+      {
+        "name": "24x7 Island Emergency Care",
+        "verified": true,
+        "icon": "🚨"
+      },
+      {
+        "name": "Tele-medicine Link to Mainland",
+        "verified": true,
+        "icon": "📡"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "Island Health Token",
+        "fee": "Free",
+        "badge": "Public Care"
+      }
+    ],
+    "data_source": "Lakshadweep Administration"
+  },
+  {
+    "id": "medanta-gurugram",
+    "name": "Medanta - The Medicity",
+    "state": "Haryana",
+    "city": "Gurugram",
+    "area": "Sector 38",
+    "address": "CH Bakhtawar Singh Rd, Sector 38, Gurugram, Haryana 122001",
+    "pincode": "122001",
+    "lat": 28.4393,
+    "lng": 77.0428,
+    "phone": "+91 124 414 1414",
+    "emergency_phone": "+91 124 483 4567",
+    "email": "info@medanta.org",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "JCI Accredited",
+      "NABH Accredited",
+      "NABL Certified"
+    ],
+    "bed_capacity": "1,250 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 19:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Medanta is a premier multi-super specialty hospital in the National Capital Region.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency & Air Ambulance",
+        "verified": true,
+        "icon": "🚨"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹1,000",
+        "badge": "Standard"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-medanta-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. N. Trehan",
+        "floor": "Heart Institute",
+        "waitRange": "20–35 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-medanta-1",
+        "name": "Dr. Naresh Trehan",
+        "specialty": "Cardiology & Cardiac Surgery",
+        "qualification": "MBBS, MS, FACS",
+        "experience": "35+ years",
+        "room": "Suite 101, Heart Institute",
+        "status": "Available",
+        "status_note": "Active OPD",
+        "currentQueueToken": "MED-02",
+        "peopleAhead": 2,
+        "estimatedWait": "10–15 min",
+        "avatar": "assets/doctors/doc-male-1.jpg",
+        "bio": "Renowned cardiovascular surgeon.",
+        "slots": [
+          "10:00 AM",
+          "11:30 AM",
+          "03:00 PM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fortis-mohali",
+    "name": "Fortis Hospital Mohali",
+    "state": "Punjab",
+    "city": "Mohali",
+    "area": "Sector 62",
+    "address": "Sector 62, Phase - VIII, Sahibzada Ajit Singh Nagar, Punjab 160062",
+    "pincode": "160062",
+    "lat": 30.7046,
+    "lng": 76.7179,
+    "phone": "+91 172 502 1222",
+    "emergency_phone": "+91 172 502 1111",
+    "email": "contactus.mohali@fortishealthcare.com",
+    "hospital_type": "Private",
+    "is_onboarded": 1,
+    "accreditations": [
+      "JCI Accredited",
+      "NABH Accredited"
+    ],
+    "bed_capacity": "350 Beds",
+    "timings": "OPD: Mon–Sat 08:30 – 19:30 | Emergency: 24/7 Open",
+    "image": "assets/hospitals/hospital-interior.jpg",
+    "image_caption": "Representative facility image",
+    "overview": "Fortis Hospital Mohali is a leading tertiary care hospital serving Punjab and Northern India.",
+    "facilities": [
+      {
+        "name": "24x7 Emergency",
+        "verified": true,
+        "icon": "🚨"
+      }
+    ],
+    "consultation_modes": [
+      {
+        "id": "opd",
+        "name": "In-Person Consultation",
+        "fee": "₹850",
+        "badge": "Standard"
+      }
+    ],
+    "data_source": "Verified Public Hospital Registry",
+    "departments": [
+      {
+        "id": "dept-fortis-cardio",
+        "name": "Cardiology & Cardiac Surgery",
+        "head": "Dr. T. S. Kler",
+        "floor": "Floor 2",
+        "waitRange": "15–30 min"
+      }
+    ],
+    "doctors": [
+      {
+        "id": "doc-fortis-1",
+        "name": "Dr. T. S. Kler",
+        "specialty": "Cardiology & Cardiac Surgery",
+        "qualification": "MBBS, MD, DM",
+        "experience": "25 years",
+        "room": "Room 205",
+        "status": "Available",
+        "status_note": "OPD Active",
+        "currentQueueToken": "FTS-03",
+        "peopleAhead": 2,
+        "estimatedWait": "15–20 min",
+        "avatar": "assets/doctors/doc-male-2.jpg",
+        "bio": "Executive Director & Head of Cardiac Sciences.",
+        "slots": [
+          "10:00 AM",
+          "11:30 AM",
+          "03:00 PM"
+        ]
+      }
+    ]
+  }
+]

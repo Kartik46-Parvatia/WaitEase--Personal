@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Profile &amp; Health Records — WaitEase</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+        <div>
+          <strong>WaitEase</strong>
+          <small>Patient Portal</small>
+        </div>
+      </a>
+
+      <div class="nav-category">Main Navigation</div>
+      <a class="nav-link" href="index.html#hospitals"><span class="nav-icon">🏥</span> Find Hospitals</a>
+      <a class="nav-link" href="my-visit.html"><span class="nav-icon">🏠</span> My Visit</a>
+      <a class="nav-link" href="notifications.html"><span class="nav-icon">🔔</span> Notifications</a>
+      <a class="nav-link active" href="profile.html"><span class="nav-icon">👤</span> Profile</a>
+
+      <div class="nav-category">Visit Services</div>
+      <a class="nav-link" href="queue.html"><span class="nav-icon">⏳</span> Live Queue</a>
+      <a class="nav-link" href="help.html"><span class="nav-icon">💬</span> Helpdesk</a>
+      <a class="nav-link" href="wheelchair.html"><span class="nav-icon">♿</span> Wheelchair</a>
+      <a class="nav-link nav-sos" href="sos.html"><span class="nav-icon">🚨</span> SOS / Emergency</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main page">
+      <header class="app-head">
+        <div>
+          <span class="kicker kicker-green">Verified Patient Record</span>
+          <h1 style="margin-top:8px">Patient &amp; Clinical Profile</h1>
+          <p class="slate">Manage your contact details, preferred location, and confidential medical history for consultations.</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button type="button" class="btn btn-ghost" id="logoutBtn">Sign Out</button>
+        </div>
+      </header>
+
+      <!-- Section 1: Demographics & Account Details -->
+      <section class="card" style="padding:28px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+          <div>
+            <h2 style="font-size:1.4rem;margin:0">Account Details</h2>
+            <p class="muted" style="font-size:13px;margin:2px 0 0">Used for routine sign-in and OPD reception contact</p>
+          </div>
+          <span class="badge badge-ok">Verified Account</span>
+        </div>
+
+        <form id="profileForm">
+          <div class="grid grid-2" style="gap:16px">
+            <div class="field">
+              <span>Full Name</span>
+              <input type="text" id="profName" required>
+            </div>
+            <div class="field">
+              <span>Mobile Phone</span>
+              <input type="tel" id="profPhone" required>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <span>Email Address</span>
+            <input type="email" id="profEmail" required>
+          </div>
+
+          <div class="grid grid-3" style="gap:16px;margin-top:14px">
+            <div class="field">
+              <span>Preferred State</span>
+              <input type="text" id="profState" placeholder="e.g. Gujarat">
+            </div>
+            <div class="field">
+              <span>Preferred City</span>
+              <input type="text" id="profCity" placeholder="e.g. Ahmedabad">
+            </div>
+            <div class="field">
+              <span>PIN Code</span>
+              <input type="text" id="profPincode" placeholder="e.g. 380054">
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;justify-content:flex-end">
+            <button type="submit" class="btn btn-primary" id="saveAccountBtn">Save Account Changes</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Section 2: Confidential Health Profile -->
+      <section class="card" style="padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+          <div>
+            <span class="kicker kicker-green">Confidential Pre-Consultation Data</span>
+            <h2 style="font-size:1.4rem;margin:4px 0 0">Health Profile</h2>
+            <p class="slate" style="font-size:13px;margin:2px 0 0">
+              Information relevant to consultations (conditions, allergies, medications).
+            </p>
+          </div>
+          <span class="badge badge-wait">🔒 Restricted to Treating Doctors</span>
+        </div>
+
+        <!-- Privacy & Access Disclaimer Notice -->
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:12.5px;color:#166534;line-height:1.5">
+          <strong>Privacy Assurance:</strong> This clinical information is strictly restricted to authorized doctors and reception triage staff during your visits. It is never stored in unencrypted browser storage, application server logs, or analytics previews. You may edit or completely remove these entries at any time.
+        </div>
+
+        <form id="healthProfileForm">
+          <div class="field">
+            <span>Known Medical Conditions / Chronic Illnesses</span>
+            <input type="text" id="hpConditions" placeholder="e.g. Hypertension, Type 2 Diabetes, Thyroid">
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <span>Known Allergies (Medications, Foods)</span>
+            <input type="text" id="hpAllergies" placeholder="e.g. Penicillin, Peanuts (or None)">
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <span>Current Daily Medications</span>
+            <input type="text" id="hpMedications" placeholder="e.g. Amlodipine 5mg, Metformin 500mg">
+          </div>
+
+          <div class="grid grid-2" style="gap:16px;margin-top:14px">
+            <div class="field">
+              <span>Blood Group</span>
+              <select id="hpBloodGroup">
+                <option value="">Select (Optional)</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+            <div class="field">
+              <span>Emergency Contact Name</span>
+              <input type="text" id="hpEmName" placeholder="e.g. Sunita Sharma">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <span>Emergency Contact Phone</span>
+            <input type="tel" id="hpEmPhone" placeholder="e.g. +91 98765 00000">
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <span>Special Notes</span>
+            <textarea id="hpNotes" rows="2" placeholder="Dietary needs, mobility assistance, etc."></textarea>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:12px">
+            <button type="button" class="btn btn-ghost" id="removeHealthProfileBtn" style="color:#ef4444">
+              🗑️ Remove / Clear All Health Entries
+            </button>
+            <button type="submit" class="btn btn-primary" id="saveHealthBtn">
+              Save Health Profile
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const user = await API.getMe();
+      if (!user) {
+        window.location.href = "login.html?returnTo=profile.html";
+        return;
+      }
+
+      document.getElementById("logoutBtn").addEventListener("click", () => API.logout());
+
+      // Pre-fill account info
+      document.getElementById("profName").value = user.name || "";
+      document.getElementById("profPhone").value = user.phone || "";
+      document.getElementById("profEmail").value = user.email || "";
+      document.getElementById("profState").value = user.preferred_state || "";
+      document.getElementById("profCity").value = user.preferred_city || "";
+      document.getElementById("profPincode").value = user.preferred_pincode || "";
+
+      // Load Health Profile
+      async function loadHealthProfile() {
+        try {
+          const hpRes = await API.getHealthProfile();
+          if (hpRes && hpRes.health_profile) {
+            const hp = hpRes.health_profile;
+            document.getElementById("hpConditions").value = hp.known_conditions || "";
+            document.getElementById("hpAllergies").value = hp.allergies || "";
+            document.getElementById("hpMedications").value = hp.medications || "";
+            document.getElementById("hpBloodGroup").value = hp.blood_group || "";
+            document.getElementById("hpEmName").value = hp.emergency_contact_name || "";
+            document.getElementById("hpEmPhone").value = hp.emergency_contact_phone || "";
+            document.getElementById("hpNotes").value = hp.notes || "";
+          }
+        } catch (e) {}
+      }
+
+      loadHealthProfile();
+
+      // Account Profile Submit
+      document.getElementById("profileForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const saveBtn = document.getElementById("saveAccountBtn");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+
+        try {
+          await API.updateProfile({
+            name: document.getElementById("profName").value.trim(),
+            phone: document.getElementById("profPhone").value.trim(),
+            email: document.getElementById("profEmail").value.trim(),
+            preferred_state: document.getElementById("profState").value.trim(),
+            preferred_city: document.getElementById("profCity").value.trim(),
+            preferred_pincode: document.getElementById("profPincode").value.trim()
+          });
+          alert("Account profile updated successfully.");
+        } catch (err) {
+          alert("Failed to update profile: " + err.message);
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Account Changes";
+        }
+      });
+
+      // Health Profile Submit
+      document.getElementById("healthProfileForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const saveBtn = document.getElementById("saveHealthBtn");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+
+        try {
+          await API.saveHealthProfile({
+            known_conditions: document.getElementById("hpConditions").value.trim(),
+            allergies: document.getElementById("hpAllergies").value.trim(),
+            medications: document.getElementById("hpMedications").value.trim(),
+            blood_group: document.getElementById("hpBloodGroup").value,
+            emergency_contact_name: document.getElementById("hpEmName").value.trim(),
+            emergency_contact_phone: document.getElementById("hpEmPhone").value.trim(),
+            notes: document.getElementById("hpNotes").value.trim()
+          });
+          alert("Health profile saved.");
+        } catch (err) {
+          alert("Failed to save health profile: " + err.message);
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Health Profile";
+        }
+      });
+
+      // Remove / Clear Health Profile
+      document.getElementById("removeHealthProfileBtn").addEventListener("click", async function() {
+        if (confirm("Are you sure you want to remove all confidential health entries?")) {
+          try {
+            await API.deleteHealthProfile();
+            document.getElementById("hpConditions").value = "";
+            document.getElementById("hpAllergies").value = "";
+            document.getElementById("hpMedications").value = "";
+            document.getElementById("hpBloodGroup").value = "";
+            document.getElementById("hpEmName").value = "";
+            document.getElementById("hpEmPhone").value = "";
+            document.getElementById("hpNotes").value = "";
+            alert("Health profile entries have been removed.");
+          } catch (err) {
+            alert("Error removing health profile: " + err.message);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

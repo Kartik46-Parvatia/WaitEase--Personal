@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request Consultation — WaitEase Hospital Discovery</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Global Top Navigation -->
+  <header class="site-nav">
+    <a class="brand" href="index.html" style="color:var(--ink-900);margin:0">
+      <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+      <div>
+        <strong>WaitEase</strong>
+        <small style="color:var(--lavender-600);font-weight:700">Hospital Discovery &amp; Care</small>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="index.html">← Hospital Directory</a>
+      <a href="my-visit.html">My Visit</a>
+      <a href="queue.html">Live Queue</a>
+      <a href="staff.html">Staff Reception</a>
+      <a href="help.html">Help Desk</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-ghost" href="login.html?returnTo=book-appointment.html">Sign In</a>
+      <a class="btn btn-primary" href="signup.html?returnTo=book-appointment.html">Register</a>
+    </div>
+  </header>
+
+  <!-- Booking Shell -->
+  <main class="booking-shell page">
+    <!-- Breadcrumb -->
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:16px">
+      <a href="index.html" style="color:var(--lavender-700);text-decoration:none">Home</a>
+      <span>/</span>
+      <a href="index.html#hospitals" style="color:var(--lavender-700);text-decoration:none">Ahmedabad Hospitals</a>
+      <span>/</span>
+      <span style="color:var(--ink-800);font-weight:600">Request Consultation</span>
+    </div>
+
+    <!-- Active Hospital Context Banner (Stays visible throughout booking!) -->
+    <div id="bookingHospitalSummary">
+      <!-- Rendered dynamically by js/booking.js -->
+      <div style="padding:16px;background:var(--cream-soft);border-radius:var(--radius-md);text-align:center;color:var(--muted)">
+        Loading hospital consultation information...
+      </div>
+    </div>
+
+    <!-- STEP 1: Interactive Consultation Booking Form -->
+    <section id="bookingStepForm" class="card" style="padding:28px;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;border-bottom:1px solid var(--cream-border);padding-bottom:16px">
+        <div>
+          <span class="kicker kicker-green">Step 1 of 2 · Consultation Preferences</span>
+          <h1 style="font-size:1.6rem;margin-top:4px">Request Specialist Consultation</h1>
+          <p class="slate" style="font-size:13.5px;margin:2px 0 0">
+            Select your clinical department, physician, date, and preferred time slot.
+          </p>
+        </div>
+        <div style="font-size:12px;background:var(--lavender-50);border:1px solid var(--lavender-200);padding:6px 12px;border-radius:var(--radius-pill);color:var(--lavender-800);font-weight:700">
+          Demo Mode · Instant Token Allocation
+        </div>
+      </div>
+
+      <form id="consultationBookingForm" novalidate>
+        <!-- 1. Hospital & Department Selection -->
+        <div class="grid grid-2" style="gap:16px;margin-bottom:18px">
+          <div class="field">
+            <label for="bookingHospitalSelect" style="font-weight:700;font-size:13.5px;color:var(--ink-800)">
+              Healthcare Facility <span style="color:var(--coral-500)">*</span>
+            </label>
+            <select id="bookingHospitalSelect" required style="margin-top:6px">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bookingDeptSelect" style="font-weight:700;font-size:13.5px;color:var(--ink-800)">
+              Clinical Department
+            </label>
+            <select id="bookingDeptSelect" style="margin-top:6px">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <!-- 2. Doctor Selector -->
+        <div class="field" style="margin-bottom:18px">
+          <label for="bookingDoctorSelect" style="font-weight:700;font-size:13.5px;color:var(--ink-800)">
+            Consulting Specialist <span style="color:var(--coral-500)">*</span>
+          </label>
+          <select id="bookingDoctorSelect" required style="margin-top:6px">
+            <!-- Populated dynamically -->
+          </select>
+
+          <!-- Dynamic Doctor Preview Card -->
+          <div id="bookingDoctorPreview">
+            <!-- Rendered by js/booking.js -->
+          </div>
+        </div>
+
+        <!-- 3. Consultation Mode -->
+        <div class="field" style="margin-bottom:20px">
+          <label style="font-weight:700;font-size:13.5px;color:var(--ink-800);display:block;margin-bottom:6px">
+            Consultation Type
+          </label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <label style="display:inline-flex;align-items:center;gap:6px;background:var(--cream-soft);padding:8px 14px;border-radius:var(--radius-md);border:1px solid var(--cream-border);cursor:pointer;font-size:13px;font-weight:600">
+              <input type="radio" name="consultationType" value="In-Person OPD Consultation" checked>
+              <span>🏥 In-Person OPD Consultation (Fast-Track)</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;background:var(--cream-soft);padding:8px 14px;border-radius:var(--radius-md);border:1px solid var(--cream-border);cursor:pointer;font-size:13px;font-weight:600">
+              <input type="radio" name="consultationType" value="Video Tele-Consultation">
+              <span>📹 Video Tele-Consultation</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;background:var(--cream-soft);padding:8px 14px;border-radius:var(--radius-md);border:1px solid var(--cream-border);cursor:pointer;font-size:13px;font-weight:600">
+              <input type="radio" name="consultationType" value="Post-Discharge Follow-Up">
+              <span>🩺 Follow-up Consultation</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Preferred Date & Available Time Slots -->
+        <div class="field" style="margin-bottom:18px">
+          <label style="font-weight:700;font-size:13.5px;color:var(--ink-800);display:block">
+            Preferred Date <span style="color:var(--coral-500)">*</span>
+          </label>
+          <div class="date-chips-grid" id="bookingDateButtons">
+            <!-- Rendered by js/booking.js -->
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:24px">
+          <label style="font-weight:700;font-size:13.5px;color:var(--ink-800);display:block">
+            Available Time Slot (Estimated Queue Arrival) <span style="color:var(--coral-500)">*</span>
+          </label>
+          <div class="slots-grid" id="bookingTimeSlots">
+            <!-- Rendered by js/booking.js -->
+          </div>
+        </div>
+
+        <!-- 5. Patient Information Section -->
+        <div style="background:var(--cream-soft);border-radius:var(--radius-md);padding:20px;border:1px solid var(--cream-border);margin-bottom:24px">
+          <span class="kicker kicker-green">Patient Information</span>
+          <h3 style="font-size:1.15rem;margin:4px 0 12px">Who is this consultation for?</h3>
+
+          <div class="grid grid-2" style="gap:14px">
+            <div class="field">
+              <label for="patientFullName" style="font-weight:700;font-size:13px;color:var(--ink-800)">
+                Patient's Full Name <span style="color:var(--coral-500)">*</span>
+              </label>
+              <input type="text" id="patientFullName" placeholder="e.g. Rahul Sharma" required style="margin-top:4px">
+              <span class="field-error" id="patientFullNameError"></span>
+            </div>
+
+            <div class="field">
+              <label for="patientPhone" style="font-weight:700;font-size:13px;color:var(--ink-800)">
+                Mobile Phone (For Turn &amp; Delay SMS/Alerts) <span style="color:var(--coral-500)">*</span>
+              </label>
+              <input type="tel" id="patientPhone" placeholder="e.g. 9876543210" required style="margin-top:4px">
+              <span class="field-error" id="patientPhoneError"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="gap:14px;margin-top:12px">
+            <div class="field">
+              <label for="patientAge" style="font-weight:700;font-size:13px;color:var(--ink-800)">Age</label>
+              <input type="number" id="patientAge" min="1" max="120" value="34" style="margin-top:4px">
+            </div>
+
+            <div class="field">
+              <label for="patientGender" style="font-weight:700;font-size:13px;color:var(--ink-800)">Gender</label>
+              <select id="patientGender" style="margin-top:4px">
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="patientCategory" style="font-weight:700;font-size:13px;color:var(--ink-800)">Care Mode</label>
+              <select id="patientCategory" style="margin-top:4px">
+                <option value="General OPD">Standard OPD Patient</option>
+                <option value="Senior Citizen">Senior Citizen (Priority Seat)</option>
+                <option value="Pediatric">Child / Minor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <label for="patientSymptoms" style="font-weight:700;font-size:13px;color:var(--ink-800)">
+              Symptoms or Reason for Consultation (Optional)
+            </label>
+            <textarea id="patientSymptoms" rows="2" placeholder="e.g. Mild chest tightness on exertion, intermittent fever, joint pain..." style="margin-top:4px"></textarea>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+          <p class="slate" style="font-size:12.5px;margin:0">
+            🔒 Patient confidentiality protected. Simulated demo environment.
+          </p>
+          <button type="button" class="btn btn-primary btn-lg" id="proceedToReviewBtn">
+            Review Consultation Request &rarr;
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2: Review Consultation Details (Hidden initially) -->
+    <section id="bookingStepReview" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div>
+          <span class="kicker kicker-green">Step 2 of 2 · Review Details</span>
+          <h2 style="font-size:1.6rem;margin-top:4px">Review Your Consultation Request</h2>
+        </div>
+        <button type="button" class="btn btn-ghost" id="backToEditBtn">
+          ← Edit Details
+        </button>
+      </div>
+
+      <div id="bookingReviewContent">
+        <!-- Rendered dynamically by js/booking.js -->
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:14px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:13px;color:var(--muted)">Want to save this visit to your account?</span>
+          <a class="btn btn-ghost" href="login.html?returnTo=book-appointment.html" style="font-size:13px;padding:6px 14px">
+            Sign In / Register
+          </a>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="confirmBookingBtn">
+          Confirm &amp; Allocate Queue Token &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Confirmation Screen (Hidden initially) -->
+    <section id="bookingStepConfirm" style="display:none">
+      <!-- Rendered dynamically by js/booking.js submitConfirmedBooking() -->
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/hospitals-data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

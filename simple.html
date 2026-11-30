@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Easy Hospital View — WaitEase (For Children &amp; Seniors)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="simple-body">
+  <main class="simple-wrap page">
+    <!-- Header with Switcher -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <a class="brand" href="index.html" style="color:var(--ink-900);margin:0">
+        <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo" style="width:46px;height:46px;border-radius:12px">
+        <div>
+          <strong style="font-size:22px">WaitEase</strong>
+          <small style="color:var(--lavender-700);font-size:13px;font-weight:700">Simple Accessible View</small>
+        </div>
+      </a>
+      <a class="btn btn-ghost" href="choose.html" style="font-size:14px;padding:8px 16px;border:2px solid var(--lavender-400)">
+        Switch to Standard View
+      </a>
+    </div>
+
+    <!-- Massive Token Card (Screen 1 & 2 Accessible) -->
+    <article class="simple-card">
+      <span class="kicker kicker-green" style="font-size:13px;padding:6px 16px"><span class="val-hospital">Zydus Hospital</span> Queue</span>
+      <div class="token val-token" style="font-size:clamp(5rem, 12vw, 8rem);color:var(--lavender-800);margin:10px 0;line-height:0.9">
+        A-24
+      </div>
+      <p style="font-size:1.8rem;font-weight:800;color:var(--ink-900);margin-top:6px">
+        <span class="val-people-ahead">8</span> people ahead of you
+      </p>
+      <p style="font-size:1.25rem;color:var(--green-700);font-weight:700;margin-top:4px">
+        Estimated wait: about <span class="val-wait-range">18–25 minutes</span>
+      </p>
+
+      <div style="margin-top:16px;padding:10px 16px;background:var(--green-50);border-radius:var(--radius-pill);display:inline-flex;align-items:center;gap:8px;border:1px solid var(--green-300)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+        <span style="font-size:15px;font-weight:700;color:var(--green-900)">
+          <span class="val-doctor">Dr. Anand Mehta</span> · <span class="val-room">Room 204</span>
+        </span>
+      </div>
+
+      <p class="muted" style="font-size:16px;margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto">
+        Please sit comfortably in the waiting area. A loud chime and phone alert will ring when your turn arrives.
+      </p>
+    </article>
+
+    <!-- Big Action Buttons (User Requested Features with Clean SVG Icons) -->
+    <div class="big-btns">
+      <!-- 1. Wheelchair with Assistant -->
+      <a href="wheelchair.html" style="background:linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="4" r="2"></circle>
+          <path d="M18 19l-3.5-3.5"></path>
+          <path d="M7 19a5 5 0 1 0 10 0"></path>
+          <path d="M12 8v5l3 3"></path>
+        </svg>
+        <span>Book Wheelchair + Assistant</span>
+        <small style="font-weight:500;font-size:13px;opacity:0.9">A helper will stay with you and push the chair</small>
+      </a>
+
+      <!-- 2. Reserved Beds for Children & Seniors -->
+      <a href="beds.html" style="background:linear-gradient(135deg, #059669 0%, #047857 100%)">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 4v16"></path>
+          <path d="M2 8h18a2 2 0 0 1 2 2v10"></path>
+          <path d="M2 17h20"></path>
+          <circle cx="6" cy="12" r="2"></circle>
+        </svg>
+        <span>Reserved Beds Access</span>
+        <small style="font-weight:500;font-size:13px;opacity:0.9">3–4 priority beds reserved for kids &amp; seniors</small>
+      </a>
+
+      <!-- 3. My Simple Queue Details -->
+      <a class="alt" href="queue.html">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--lavender-700)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <path d="M12 11h4"></path>
+          <path d="M12 16h4"></path>
+          <path d="M8 11h.01"></path>
+          <path d="M8 16h.01"></path>
+        </svg>
+        <span>View Full Live Queue</span>
+        <small style="font-weight:500;font-size:13px;color:var(--muted)">Check line numbers &amp; doctor status</small>
+      </a>
+
+      <!-- 4. Ask Reception for Help -->
+      <a class="alt" href="help.html">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--lavender-700)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          <circle cx="9" cy="10" r="1" fill="currentColor"></circle>
+          <circle cx="12" cy="10" r="1" fill="currentColor"></circle>
+          <circle cx="15" cy="10" r="1" fill="currentColor"></circle>
+        </svg>
+        <span>Ask Reception Desk</span>
+        <small style="font-weight:500;font-size:13px;color:var(--muted)">Timings, medicines &amp; directions</small>
+      </a>
+
+      <!-- 5. 1-Tap SOS Emergency Doctor Dispatch -->
+      <a class="sos" href="sos.html">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>1-TAP EMERGENCY / SOS</span>
+        <small style="font-weight:600;font-size:14px;opacity:0.95">Immediate doctor call for sudden pain or trouble</small>
+      </a>
+    </div>
+
+    <!-- Supportive Footer -->
+    <div style="text-align:center;margin-top:28px">
+      <p style="font-size:15px;color:var(--ink-700)">
+        Need urgent assistance right now? Speak to the nearest nurse desk on Floor 2.
+      </p>
+    </div>
+
+    <!-- Contact Footer with Team Emails -->
+    <footer class="site-foot" style="background:#ffffff;border:1px solid var(--cream-border);border-radius:var(--radius-xl);padding:24px 28px;margin-top:36px;box-shadow:var(--shadow-xs)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+        <div>
+          <strong style="color:var(--ink-900);font-size:14.5px">WaitEase Care Multispeciality Hospital</strong>
+          <p class="muted" style="font-size:12px;margin-top:2px">PixelRush 2026 Hackathon · Case Study 05 "CalmWait"</p>
+        </div>
+        <div style="display:flex;gap:16px;font-size:13px">
+          <a href="index.html" style="color:var(--ink-700)">Home</a>
+          <a href="choose.html" style="color:var(--lavender-700);font-weight:700">Switch View</a>
+          <a href="help.html" style="color:var(--ink-700)">Helpdesk</a>
+          <a href="staff.html" style="color:var(--ink-700)">Staff</a>
+        </div>
+      </div>
+
+      <div style="border-top:1px dashed var(--cream-border);padding-top:14px;margin-top:14px">
+        <span style="font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);display:block;margin-bottom:8px">
+          Team &amp; Hospital Contact Inquiries:
+        </span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <a class="email-pill" href="mailto:parvatiakartik@gmail.com" style="display:inline-flex;align-items:center;gap:6px;background:var(--cream-soft);border:1px solid var(--cream-border);border-radius:var(--radius-pill);padding:6px 12px;font-size:12px;color:var(--ink-800);text-decoration:none">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--lavender-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            parvatiakartik@gmail.com
+          </a>
+          <a class="email-pill" href="mailto:shrija090@gmail.com" style="display:inline-flex;align-items:center;gap:6px;background:var(--cream-soft);border:1px solid var(--cream-border);border-radius:var(--radius-pill);padding:6px 12px;font-size:12px;color:var(--ink-800);text-decoration:none">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--lavender-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            shrija090@gmail.com
+          </a>
+          <a class="email-pill" href="mailto:aditya0kumar0sharma@gmail.com" style="display:inline-flex;align-items:center;gap:6px;background:var(--cream-soft);border:1px solid var(--cream-border);border-radius:var(--radius-pill);padding:6px 12px;font-size:12px;color:var(--ink-800);text-decoration:none">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--lavender-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            aditya0kumar0sharma@gmail.com
+          </a>
+          <a class="email-pill" href="mailto:rudra.dholakiya28@gmail.com" style="display:inline-flex;align-items:center;gap:6px;background:var(--cream-soft);border:1px solid var(--cream-border);border-radius:var(--radius-pill);padding:6px 12px;font-size:12px;color:var(--ink-800);text-decoration:none">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--lavender-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            rudra.dholakiya28@gmail.com
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/hospitals-data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/queue-sim.js"></script>
+</body>
+</html>

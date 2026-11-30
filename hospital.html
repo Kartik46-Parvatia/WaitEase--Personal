@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Profile &amp; Specialties — WaitEase</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Global Top Navigation -->
+  <header class="site-nav">
+    <a class="brand" href="index.html" style="color:var(--ink-900);margin:0">
+      <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+      <div>
+        <strong>WaitEase</strong>
+        <small style="color:var(--lavender-600);font-weight:700">Hospital Discovery &amp; Care</small>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="index.html#hospitals">Find Hospitals</a>
+      <a href="my-visit.html">My Visit</a>
+      <a href="notifications.html">Notifications</a>
+      <a href="profile.html">Profile</a>
+      <a href="help.html">Help Desk</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center" id="topNavActionArea">
+      <a class="btn btn-primary" id="topBookBtn" href="book-appointment.html">Book Consultation</a>
+    </div>
+  </header>
+
+  <!-- Hospital Profile Shell -->
+  <main class="page" style="max-width:1200px;margin:28px auto 60px;padding:0 20px">
+    <!-- Breadcrumb -->
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:16px">
+      <a href="index.html" style="color:var(--lavender-700);text-decoration:none">Home</a>
+      <span>/</span>
+      <a href="index.html#hospitals" style="color:var(--lavender-700);text-decoration:none" id="breadcrumbCity">Hospitals</a>
+      <span>/</span>
+      <span id="breadcrumbHospitalName" style="color:var(--ink-800);font-weight:600">Hospital Profile</span>
+    </div>
+
+    <!-- Hospital Hero Banner Card -->
+    <section class="hosp-profile-header" id="hospitalHeroCard">
+      <div class="hosp-banner-wrap">
+        <img id="hospitalCoverImg" src="assets/hospitals/hospital-interior.jpg" alt="Hospital Facility" class="hosp-banner-img">
+        <span class="hospital-verified-badge" id="hospitalAccredBadge">✓ Verified Healthcare Facility</span>
+        <div class="hospital-img-overlay">
+          <span class="img-caption-tag" id="hospitalImgCaption">Verified Facility Record</span>
+        </div>
+      </div>
+
+      <div class="hosp-profile-content">
+        <div class="hosp-profile-top">
+          <div>
+            <div class="hosp-meta-pills">
+              <span class="city-badge-pill" id="hospitalLocalityPill">📍 India</span>
+              <span class="badge badge-ok" id="hospitalTypeBadge">Multi-Specialty</span>
+              <span class="badge badge-wait" id="hospitalBedsBadge">Beds: Info available</span>
+            </div>
+            <h1 class="hosp-profile-title" id="hospitalTitle">Loading Hospital...</h1>
+            <p class="slate" style="font-size:14.5px;margin-top:4px" id="hospitalAddress">
+              Fetching facility details...
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end" id="bookingActionsContainer">
+            <a class="btn btn-primary btn-lg" id="profileMainBookCta" href="book-appointment.html">
+              Request Consultation &rarr;
+            </a>
+            <a class="btn btn-ghost" id="directionsLink" href="https://maps.google.com" target="_blank" rel="noopener">
+              📍 View Directions on Map
+            </a>
+          </div>
+        </div>
+
+        <!-- Directory-Only Notice Banner -->
+        <div id="directoryOnlyNotice" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin-top:16px;color:#334155;font-size:13.5px">
+          ℹ️ <strong>Directory Listing:</strong> In-app appointment booking and live queue token tracking are active for WaitEase-onboarded hospitals. For this facility, please use the verified direct phone or emergency helpline below.
+        </div>
+
+        <!-- Hotline & Timings Strip -->
+        <div class="hosp-hotline-strip">
+          <div>
+            <span class="text-muted" style="font-size:12px;display:block">General Reception &amp; OPD</span>
+            <strong id="hospitalPhoneVal">--</strong>
+          </div>
+          <div style="border-left:1px solid var(--cream-border);padding-left:16px">
+            <span class="text-muted" style="font-size:12px;display:block;color:var(--coral-500)">24x7 Emergency &amp; Ambulance</span>
+            <strong style="color:var(--coral-500)" id="hospitalEmergencyPhoneVal">--</strong>
+          </div>
+          <div style="border-left:1px solid var(--cream-border);padding-left:16px">
+            <span class="text-muted" style="font-size:12px;display:block">Consultation OPD Timings</span>
+            <strong id="hospitalTimingsVal">Mon–Sat 08:30 – 20:00</strong>
+          </div>
+          <div style="border-left:1px solid var(--cream-border);padding-left:16px">
+            <span class="text-muted" style="font-size:12px;display:block">Official Email</span>
+            <strong id="hospitalEmailVal">Information unavailable</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Grid Layout -->
+    <div class="profile-grid-layout">
+      <!-- Left Column: Overview, Departments, Doctors, Facilities -->
+      <div class="profile-left-col">
+        <!-- Section: Overview -->
+        <section class="profile-section-card" id="overview">
+          <h3>Hospital Overview &amp; Clinical Background</h3>
+          <p class="slate" style="font-size:15px;line-height:1.7" id="hospitalOverviewText">
+            Loading hospital clinical overview...
+          </p>
+
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap" id="accreditationsList">
+            <!-- Badges -->
+          </div>
+        </section>
+
+        <!-- Section: Departments & Specialties -->
+        <section class="profile-section-card" id="departments">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h3 style="margin:0">Clinical Departments &amp; Wings</h3>
+            <span class="text-muted" style="font-size:13px">Transparent wait ranges</span>
+          </div>
+          <div class="departments-grid" id="departmentsGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- Section: Doctors & Specialist Availability -->
+        <section class="profile-section-card" id="doctors">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+            <div>
+              <h3 style="margin:0">Clinicians &amp; OPD Specialists</h3>
+              <p class="slate" style="font-size:13px;margin:2px 0 0">
+                Live doctor consultation status with real update timestamps
+              </p>
+            </div>
+            <span class="badge badge-ok"><span class="dot dot-pulse"></span> Live Status Updates</span>
+          </div>
+          <div class="doctors-list" id="doctorsListContainer">
+            <!-- Doctors rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- Section: Verified Hospital Facilities -->
+        <section class="profile-section-card" id="facilities">
+          <h3>Verified Hospital Infrastructure &amp; Amenities</h3>
+          <p class="slate" style="font-size:13.5px;margin-top:2px">
+            On-site medical infrastructure verified through hospital registration records.
+          </p>
+          <div class="facilities-grid" id="facilitiesGrid" style="margin-top:14px">
+            <!-- Facilities boxes -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Sidebar Sticky Card -->
+      <div class="profile-right-col">
+        <aside class="hospital-sidebar-card">
+          <div class="sidebar-book-box">
+            <span class="kicker kicker-green">OPD Consultation Desk</span>
+            <h4 style="margin:8px 0 4px;font-size:1.15rem">Request Consultation</h4>
+            <p class="slate" style="font-size:13px;margin-bottom:14px">
+              Choose your clinician and preferred slot. Receive a queue token upon arrival.
+            </p>
+
+            <a class="btn btn-primary btn-block btn-lg" id="sidebarBookBtn" href="book-appointment.html">
+              Choose Doctor &amp; Slot &rarr;
+            </a>
+
+            <div style="margin-top:14px;border-top:1px solid var(--cream-border);padding-top:12px;font-size:12px;color:var(--muted)">
+              🔒 Zero cancellation fees · Transparent queue tokens
+            </div>
+          </div>
+
+          <!-- Consultation Modes Available -->
+          <div style="margin-top:20px">
+            <span class="kicker">Available Modes</span>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px" id="consultationModesContainer">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Emergency Helpline Card -->
+          <div style="margin-top:20px;background:#fff1f2;border:1.5px solid #fecdd3;border-radius:var(--radius-md);padding:16px">
+            <span class="kicker" style="background:#ffe4e6;color:#e11d48">24/7 Emergency Line</span>
+            <strong style="display:block;font-size:1.1rem;color:#9f1239;margin-top:6px" id="sidebarEmergencyPhone">
+              --
+            </strong>
+            <p style="font-size:12px;color:#881337;margin-top:4px">
+              For acute medical trauma or immediate ambulance dispatch.
+            </p>
+            <a class="btn btn-coral" id="emergencyCallBtn" href="tel:" style="margin-top:10px;width:100%;font-size:13px">
+              📞 Call Emergency Hotline
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hospitalId = urlParams.get("id") || urlParams.get("hospital") || "zydus-ahmedabad";
+
+      try {
+        const res = await API.getHospital(hospitalId);
+        const hospital = res.hospital;
+        if (!hospital) {
+          alert("Hospital not found");
+          window.location.href = "index.html";
+          return;
+        }
+
+        const isOnboarded = hospital.is_onboarded === 1;
+
+        // Populate Header
+        document.title = `${hospital.name} — WaitEase Hospital Discovery`;
+        document.getElementById("hospitalTitle").textContent = hospital.name;
+        document.getElementById("breadcrumbHospitalName").textContent = hospital.name;
+        document.getElementById("breadcrumbCity").textContent = `${hospital.city} Hospitals`;
+        document.getElementById("hospitalAddress").textContent = `📍 ${hospital.address}`;
+        document.getElementById("hospitalLocalityPill").textContent = `📍 ${hospital.area || hospital.city}, ${hospital.state}`;
+        document.getElementById("hospitalTypeBadge").textContent = hospital.hospital_type || "General";
+        document.getElementById("hospitalBedsBadge").textContent = `Beds: ${hospital.bed_capacity || 'Info unavailable'}`;
+        document.getElementById("hospitalCoverImg").src = hospital.image || 'assets/hospitals/hospital-interior.jpg';
+        document.getElementById("hospitalImgCaption").textContent = hospital.image_caption || 'Verified healthcare facility';
+
+        document.getElementById("hospitalPhoneVal").textContent = hospital.phone || "Information unavailable";
+        document.getElementById("hospitalEmergencyPhoneVal").textContent = hospital.emergency_phone || "Information unavailable";
+        document.getElementById("hospitalTimingsVal").textContent = hospital.timings || "Information unavailable";
+        document.getElementById("hospitalEmailVal").textContent = hospital.email || "Information unavailable";
+        document.getElementById("hospitalOverviewText").textContent = hospital.overview || "This accredited healthcare institution provides comprehensive outpatient and inpatient clinical care with modern diagnostic facilities.";
+
+        // Directions Link
+        const dirLink = document.getElementById("directionsLink");
+        if (dirLink) {
+          dirLink.href = hospital.directions_url || `https://www.google.com/maps/dir/?api=1&destination=${hospital.lat},${hospital.lng}`;
+        }
+
+        // Emergency Helpline
+        const emPhone = hospital.emergency_phone || hospital.phone;
+        document.getElementById("sidebarEmergencyPhone").textContent = emPhone;
+        document.getElementById("emergencyCallBtn").href = "tel:" + emPhone.replace(/[^0-9+]/g, '');
+
+        // Onboarded vs Directory Only Configuration
+        const bookUrl = `book-appointment.html?hospital=${encodeURIComponent(hospital.id)}`;
+        const topBookBtn = document.getElementById("topBookBtn");
+        const profileMainBookCta = document.getElementById("profileMainBookCta");
+        const sidebarBookBtn = document.getElementById("sidebarBookBtn");
+        const dirNotice = document.getElementById("directoryOnlyNotice");
+
+        if (isOnboarded) {
+          document.getElementById("hospitalAccredBadge").innerHTML = "✓ WaitEase Onboarded Facility";
+          document.getElementById("hospitalAccredBadge").style.background = "#16a34a";
+          if (topBookBtn) topBookBtn.href = bookUrl;
+          if (profileMainBookCta) profileMainBookCta.href = bookUrl;
+          if (sidebarBookBtn) sidebarBookBtn.href = bookUrl;
+        } else {
+          document.getElementById("hospitalAccredBadge").innerHTML = "Verified Directory Listing";
+          document.getElementById("hospitalAccredBadge").style.background = "#475569";
+          if (dirNotice) dirNotice.style.display = "block";
+          if (topBookBtn) {
+            topBookBtn.textContent = "Directory Contact";
+            topBookBtn.href = `tel:${hospital.phone.replace(/[^0-9+]/g, '')}`;
+          }
+          if (profileMainBookCta) {
+            profileMainBookCta.textContent = "Contact Hospital Directly";
+            profileMainBookCta.href = `tel:${hospital.phone.replace(/[^0-9+]/g, '')}`;
+          }
+          if (sidebarBookBtn) {
+            sidebarBookBtn.textContent = "Get Driving Directions ↗";
+            sidebarBookBtn.href = hospital.directions_url;
+            sidebarBookBtn.target = "_blank";
+          }
+        }
+
+        // Accreditations List
+        const accredList = document.getElementById("accreditationsList");
+        if (accredList) {
+          accredList.innerHTML = (hospital.accreditations || []).map(a => `<span class="badge badge-ok">${a}</span>`).join("");
+        }
+
+        // Departments
+        const deptGrid = document.getElementById("departmentsGrid");
+        if (deptGrid) {
+          const depts = hospital.departments || [];
+          if (depts.length === 0) {
+            deptGrid.innerHTML = '<p class="muted">Department directory details available upon arrival.</p>';
+          } else {
+            deptGrid.innerHTML = depts.map(d => `
+              <div class="card" style="padding:16px;background:var(--cream-soft);border:1px solid var(--cream-border)">
+                <strong style="color:var(--ink-900);font-size:14.5px">${d.name}</strong>
+                <p class="slate" style="font-size:12.5px;margin:3px 0 0">📍 ${d.floor || 'OPD Wing'}</p>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+                  <small class="badge badge-wait">Avg Wait: ${d.avg_wait_range || '15–30 min'}</small>
+                  ${isOnboarded 
+                    ? `<a href="book-appointment.html?hospital=${encodeURIComponent(hospital.id)}&dept=${encodeURIComponent(d.id)}" style="font-size:12.5px;color:var(--lavender-700);font-weight:700">Select Wing &rarr;</a>` 
+                    : ''}
+                </div>
+              </div>
+            `).join("");
+          }
+        }
+
+        // Doctors List
+        const docContainer = document.getElementById("doctorsListContainer");
+        if (docContainer) {
+          const docs = hospital.doctors || [];
+          if (docs.length === 0) {
+            docContainer.innerHTML = '<p class="muted">Doctor rosters are managed by reception staff.</p>';
+          } else {
+            docContainer.innerHTML = docs.map(doc => {
+              // Status formatting
+              const status = doc.status || "Status unknown / not reported";
+              const isAvailable = status === "Available";
+              const isInConsult = status === "In consultation";
+              const statusClass = isAvailable ? "badge-ok" : isInConsult ? "badge-wait" : "badge-warn";
+
+              const lastUpdateStr = doc.status_updated_at 
+                ? `Updated ${new Date(doc.status_updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` 
+                : 'Last status verified';
+
+              return `
+                <div class="doctor-item-card">
+                  <div class="doctor-item-left">
+                    <img src="${doc.avatar || 'assets/doctors/doc-male-1.jpg'}" alt="${doc.name}" class="doc-avatar-img">
+                    <div class="doc-info-block">
+                      <strong>${doc.name}</strong>
+                      <div class="doc-specialty-title">${doc.specialty}</div>
+                      <div class="doc-quals-text">${doc.qualification} · ${doc.experience}</div>
+                      <div style="font-size:12px;color:var(--ink-600);margin-top:4px">
+                        📍 Room: <strong>${doc.room || 'General OPD'}</strong> · Estimated wait: <strong>${doc.estimated_wait || '15–25 min'}</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="doctor-item-status">
+                    <div style="text-align:right">
+                      <span class="badge ${statusClass}">
+                        ${status}
+                      </span>
+                      <small style="display:block;font-size:11px;color:var(--muted);margin-top:2px">${lastUpdateStr}</small>
+                    </div>
+                    ${isOnboarded 
+                      ? `<a class="btn btn-primary" href="book-appointment.html?hospital=${encodeURIComponent(hospital.id)}&doctor=${encodeURIComponent(doc.id)}" style="padding:8px 16px;font-size:13px">Request Consultation &rarr;</a>`
+                      : `<a class="btn btn-secondary" href="tel:${hospital.phone.replace(/[^0-9+]/g, '')}" style="padding:8px 16px;font-size:13px">Call OPD Desk</a>`}
+                  </div>
+                </div>
+              `;
+            }).join("");
+          }
+        }
+
+        // Facilities
+        const facContainer = document.getElementById("facilitiesGrid");
+        if (facContainer) {
+          facContainer.innerHTML = (hospital.facilities || []).map(f => `
+            <div class="facility-box">
+              <span class="f-icon">${f.icon || '✓'}</span>
+              <div>
+                <strong>${f.name}</strong>
+                <small>${f.verified ? '✓ Verified Facility' : 'Hospital Facility'}</small>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        // Consultation Modes
+        const modesContainer = document.getElementById("consultationModesContainer");
+        if (modesContainer) {
+          modesContainer.innerHTML = (hospital.consultation_modes || []).map(m => `
+            <div style="padding:12px;background:var(--cream-soft);border-radius:var(--radius-md);border:1px solid var(--cream-border);display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong style="font-size:13.5px;color:var(--ink-900);display:block">${m.name}</strong>
+                <span class="badge badge-wait" style="font-size:11px;margin-top:2px">${m.badge || 'OPD'}</span>
+              </div>
+              <strong style="font-size:14px;color:var(--lavender-700)">${m.fee || '₹500'}</strong>
+            </div>
+          `).join("");
+        }
+      } catch (err) {
+        console.error("Error loading hospital:", err);
+      }
+    });
+  </script>
+</body>
+</html>

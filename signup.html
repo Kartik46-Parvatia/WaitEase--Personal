@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Registration — WaitEase Hospital Discovery</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <section class="hero-auth page">
+    <!-- Left Hero Column -->
+    <div class="hero-copy">
+      <a class="brand" href="index.html" style="color:var(--ink-900);margin:0">
+        <img class="logo-mark" src="assets/logo-icon.png" alt="WaitEase Logo">
+        <div>
+          <strong>WaitEase</strong>
+          <small style="color:var(--lavender-600);font-weight:700">Hospital Discovery &amp; Care</small>
+        </div>
+      </a>
+
+      <div style="margin-top:48px">
+        <span class="city-badge-pill" style="margin-bottom:12px">📍 All-India Hospital Platform</span>
+        <span class="kicker kicker-green">Quick &amp; Private Intake</span>
+        <h1 style="margin-top:16px">Create your patient profile for seamless consultations.</h1>
+        <p class="slate" style="margin-top:16px;max-width:480px;font-size:1.1rem;line-height:1.6">
+          Your profile connects you to accredited hospitals across India, preserves consultation requests, and keeps you synchronized with live queue tokens.
+        </p>
+
+        <div class="card" style="margin-top:32px;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px)">
+          <span class="kicker">Why register?</span>
+          <p style="margin-top:8px;font-weight:600;font-size:14px;color:var(--ink-800)">
+            Receive in-app alerts when your turn is near, protect your spot during step-outs, and review hospital consultation histories.
+          </p>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <span class="badge badge-ok">✓ Live Queue In-App Alerts</span>
+            <span class="badge badge-wait">✓ 20-Min Protected Hold</span>
+            <span class="badge badge-ok">✓ Digital OPD Visits</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Signup Card -->
+    <div style="display:flex;align-items:center;justify-content:center;padding:24px 0">
+      <form class="auth-panel" style="max-width:580px;margin:20px 36px 20px 0" id="regForm">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="kicker">New Patient</span>
+          <span class="badge badge-ok">Step 1 of 2: Account</span>
+        </div>
+        <h2 style="margin-top:10px">Patient Registration</h2>
+        <p class="muted" style="font-size:13.5px;margin-top:2px">Please provide your details. Routine sign-in will use these account credentials.</p>
+
+        <!-- Error Banner -->
+        <div id="signupError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 14px;border-radius:8px;font-size:13.5px;margin-top:14px"></div>
+
+        <!-- Form Fields -->
+        <div class="field" style="margin-top:18px">
+          <span>Full Name *</span>
+          <input type="text" id="pName" placeholder="e.g. Priyanshu Mehta" required>
+        </div>
+
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:12px">
+          <label class="field">
+            <span>Mobile Phone (10 Digits) *</span>
+            <input type="tel" id="pPhone" placeholder="e.g. 9825012345" required>
+          </label>
+          <label class="field">
+            <span>Email Address *</span>
+            <input type="email" id="pEmail" placeholder="name@domain.com (any email)" required>
+          </label>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <span>Choose Password *</span>
+          <input type="password" id="pPassword" placeholder="Minimum 6 characters" minlength="6" required>
+        </div>
+
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:12px">
+          <label class="field">
+            <span>State *</span>
+            <select id="pState" required>
+              <option value="Gujarat" selected>Gujarat</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Other">Other State / UT</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>City *</span>
+            <input type="text" id="pCity" value="Ahmedabad" placeholder="e.g. Ahmedabad" required>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" style="margin-top:22px" type="submit" id="submitBtn">
+          Create Account &amp; Continue &rarr;
+        </button>
+
+        <p class="center muted" style="margin-top:18px;font-size:13.5px">
+          Already registered? <a href="login.html" style="color:var(--lavender-600);font-weight:700">Sign in to your account</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Complete Site Footer -->
+  <footer class="site-foot" style="background:#ffffff;border-top:1px solid var(--cream-border);padding:24px 48px;margin-top:auto">
+    <div style="max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+        <div>
+          <strong style="color:var(--ink-900);font-size:14.5px">WaitEase Hospital Discovery &amp; Care Platform</strong>
+          <p class="muted" style="font-size:12px;margin-top:2px">All 36 States &amp; UTs of India · Verified Hospital Network</p>
+        </div>
+        <div style="display:flex;gap:16px;font-size:13px">
+          <a href="index.html" style="color:var(--ink-700)">Home</a>
+          <a href="login.html" style="color:var(--ink-700)">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("regForm");
+      const errorDiv = document.getElementById("signupError");
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (form) {
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          errorDiv.style.display = "none";
+
+          const name = document.getElementById("pName").value.trim();
+          const phone = document.getElementById("pPhone").value.trim();
+          const email = document.getElementById("pEmail").value.trim();
+          const password = document.getElementById("pPassword").value;
+          const state = document.getElementById("pState").value;
+          const city = document.getElementById("pCity").value.trim();
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Creating Account...";
+
+          try {
+            await API.register({
+              name,
+              phone,
+              email,
+              password,
+              preferred_state: state,
+              preferred_city: city
+            });
+
+            // Redirect to optional health profile setup
+            window.location.href = "health-profile.html";
+          } catch (err) {
+            errorDiv.textContent = err.message || "Registration failed. Please check your inputs.";
+            errorDiv.style.display = "block";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Create Account & Continue →";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
