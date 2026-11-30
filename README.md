@@ -3,17 +3,16 @@
 </p>
 
 <p align="center">
-  <a href="https://img.shields.io/badge/PixelRush-2026-1F6F64?style=flat-square"><img src="https://img.shields.io/badge/PixelRush-2026-1F6F64?style=flat-square" alt="PixelRush 2026" /></a>
-  <a href="https://img.shields.io/badge/CodingGita-Case%20Study%2005-C46B52?style=flat-square"><img src="https://img.shields.io/badge/CodingGita-Case%20Study%2005-C46B52?style=flat-square" alt="CodingGita Case Study 05" /></a>
-  <a href="https://img.shields.io/badge/Format-Figma%20%2B%20HTML%2FCSS-2A3030?style=flat-square"><img src="https://img.shields.io/badge/Format-Figma%20%2B%20HTML%2FCSS-2A3030?style=flat-square" alt="Figma plus HTML and CSS" /></a>
-  <a href="https://img.shields.io/badge/Dates-5%E2%80%936%20Oct%202026-E8D5C8?style=flat-square&labelColor=F7F1EA"><img src="https://img.shields.io/badge/Dates-5%E2%80%936%20Oct%202026-E8D5C8?style=flat-square&labelColor=F7F1EA" alt="5 to 6 October 2026" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/WaitEase-Healthcare%20Platform-1F6F64?style=flat-square" alt="WaitEase Healthcare Platform" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/Full--Stack-Node.js%20%7C%20SQLite%20%7C%20Vanilla%20JS-C46B52?style=flat-square" alt="Full-Stack Node.js and SQLite" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/Coverage-All%2036%20States%20%26%20UTs-2A3030?style=flat-square" alt="Coverage: All 36 States and UTs" /></a>
 </p>
 
 <h1 align="center">WaitEase</h1>
 
 <p align="center">
   Patient waiting, made transparent.<br />
-  PixelRush 2026 · CodingGita · Case Study 05, CalmWait
+  Hospital Discovery, Consultation Booking &amp; Live OPD Queue Platform
 </p>
 
 WaitEase is a patient waiting experience for hospitals, clinics, and diagnostic centres. A queue token tells someone where they stand. It does not tell them how long the wait may last, why it slipped, whether the doctor is free, or if they can step out and still keep their place. WaitEase covers that whole visit, from arrival to “you are done.”
@@ -163,7 +162,7 @@ python3 WaitEase/scripts/build_readme_assets.py
 
 ## Figma, then code
 
-PixelRush is design first. The Figma file is the blueprint. The prototype is the visit. HTML and CSS are that same visit, built.
+WaitEase is design first. The Figma file is the blueprint. The prototype is the visit. HTML and CSS are that same visit, built.
 
 ### Design · laptop, tablet, mobile
 
@@ -229,7 +228,6 @@ WaitEase/
   assets/waitease-vitals.gif               looping ECG strip
   assets/waitease-mark.png                 teal cross mark
   scripts/build_readme_assets.py           rebuilds the GIFs and the mark
-  brief/PixelRush-PS-05-CalmWait.pdf       PixelRush case study 05
 ```
 
 Pillow is the only dependency for the art. Run it from the repository root:
@@ -251,8 +249,7 @@ The Figma file is the blueprint. The prototype is the visit a patient actually t
 
 <p align="center">
   <b>WaitEase</b><br />
-  PixelRush · First, design. Then, build.<br />
-  5–6 October 2026 · CodingGita UI/UX + Frontend Hackathon
+  Hospital Discovery, OPD Queue &amp; Consultation Platform
 </p>
 
 
