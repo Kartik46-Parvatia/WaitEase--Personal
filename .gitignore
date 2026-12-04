@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Database files
+data/waitease.db
+data/waitease.db-shm
+data/waitease.db-wal
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
